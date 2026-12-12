@@ -1,0 +1,11 @@
+.venv
+medusa/node_modules
+medusa/.medusa
+medusa/.env
+medusa/.worstcart-store.json
+bench
+research
+runs
+**/__pycache__
+.env
+.env.*
