@@ -81,6 +81,9 @@ def to_model(cs: CompiledSale, catalog: Catalog) -> tuple[list[Promotion], Spec]
         if p.type == "standard" and p.target == "items" and p.allocation == "each" and p.max_quantity is None:
             promos[-1].max_quantity = 10
     s = cs.spec
+    if not s.min_spend_after_discount and any(p.min_item_subtotal for p in promos):
+        s.min_spend_after_discount = True
+        s.assumptions.append("A 'minimum order' means what the shopper actually pays after discounts")
     spec = Spec(margin_floor_pct=Fraction(str(s.margin_floor_pct)) if s.margin_floor_pct is not None else Fraction(0),
                 max_discount_pct=Fraction(str(s.max_discount_pct)) if s.max_discount_pct is not None else None,
                 min_spend_after_discount=s.min_spend_after_discount,
