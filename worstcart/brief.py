@@ -1,6 +1,6 @@
 """Sale brief -> promotions + spec.
 
-AI path: Claude reads the messy brief (banner copy, T&Cs, discount list) and returns a schema-validated
+AI path: an LLM (Claude via the Anthropic API, or an OpenAI model) reads the messy brief (banner copy, T&Cs, discount list) and returns a schema-validated
 structure. Fallback path: a deterministic pattern reader for common phrasings, used when no API key is
 configured or the model call fails. Either way the merchant reviews the result before anything is checked,
 and unit costs are never sent to the model.
@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from .model import Catalog, Promotion, Spec
 
 MODEL = os.environ.get("WORSTCART_MODEL", "claude-opus-5-5")
+OPENAI_MODEL = os.environ.get("WORSTCART_OPENAI_MODEL", "")   # set to a model your OpenAI key can use
 
 
 class PromoOut(BaseModel):
@@ -107,6 +108,33 @@ def compile_with_claude(brief: str, catalog: Catalog) -> CompiledSale:
     return resp.parsed_output
 
 
+def compile_with_openai(brief: str, catalog: Catalog) -> CompiledSale:
+    from openai import OpenAI
+    if not OPENAI_MODEL:
+        raise RuntimeError("set WORSTCART_OPENAI_MODEL")
+    resp = OpenAI().responses.parse(
+        model=OPENAI_MODEL,
+        instructions=SYSTEM,
+        input=f"Catalog:\n{catalog_for_prompt(catalog)}\n\nSale brief:\n{brief}",
+        text_format=CompiledSale,
+    )
+    if resp.output_parsed is None:
+        raise RuntimeError("model returned no usable output")
+    return resp.output_parsed
+
+
+def ai_reader() -> str | None:
+    """Which AI reader to use: WORSTCART_READER (claude | openai | rules), else whichever key is configured."""
+    pick = os.environ.get("WORSTCART_READER", "").lower()
+    if pick in ("claude", "openai", "rules"):
+        return None if pick == "rules" else pick
+    if os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"):
+        return "claude"
+    if os.environ.get("OPENAI_API_KEY") and OPENAI_MODEL:
+        return "openai"
+    return None
+
+
 # ---------------- deterministic fallback ----------------
 _NUM = r"(\d+(?:\.\d+)?)"
 
@@ -181,13 +209,15 @@ def compile_with_rules(brief: str, catalog: Catalog) -> CompiledSale:
 
 def compile_brief(brief: str, catalog: Catalog, use_ai: bool | None = None) -> tuple[list[Promotion], Spec, str]:
     """Returns (promotions, spec, engine) where engine says which reader produced them."""
-    if use_ai is None:
-        use_ai = bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
-    if use_ai:
+    which = ai_reader() if use_ai is None else ("claude" if use_ai is True else (use_ai or None))
+    if which:
         try:
-            cs = compile_with_claude(brief, catalog)
+            if which == "openai":
+                cs, label = compile_with_openai(brief, catalog), f"openai ({OPENAI_MODEL})"
+            else:
+                cs, label = compile_with_claude(brief, catalog), f"claude ({MODEL})"
             promos, spec = to_model(cs, catalog)
-            return promos, spec, f"claude ({MODEL})"
+            return promos, spec, label
         except Exception as e:  # fall back, but say so
             cs = compile_with_rules(brief, catalog)
             cs.spec.assumptions.append(f"AI reader unavailable ({type(e).__name__}); used pattern reader")

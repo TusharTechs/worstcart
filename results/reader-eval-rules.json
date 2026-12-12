@@ -1,0 +1,390 @@
+{
+ "reader": "rules",
+ "engines": [
+  "pattern reader"
+ ],
+ "cases": 20,
+ "correct": 8,
+ "carts_compared_per_case": 329,
+ "seconds": 0.2,
+ "rows": [
+  {
+   "id": "R01",
+   "title": "Diwali demo",
+   "engine": "pattern reader",
+   "correct": true,
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT100: 10% off on the order (across)",
+    "FLAT300: ₹300 off on the order when items ≥ ₹999 (across)",
+    "PCT502: 50% off on sport-socks-3 (each, max 10 units)",
+    "B2G1: buy 2 of [classic-tee, canvas-cap], get 1 of [tote-bag] free"
+   ],
+   "got_max_discount_pct": 50.0,
+   "seconds": 0.04
+  },
+  {
+   "id": "R02",
+   "title": "Weekend B2G1",
+   "engine": "pattern reader",
+   "correct": true,
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "B2G1: buy 2 of [classic-tee], get 1 of [classic-tee] free",
+    "PCT151: 15% off on the order (across)",
+    "FLAT200: ₹200 off on the order when items ≥ ₹1499 (across)"
+   ],
+   "got_max_discount_pct": 40.0,
+   "seconds": 0.03
+  },
+  {
+   "id": "R03",
+   "title": "Two categories",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": false,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 399.2
+   },
+   "got": [
+    "PCT200: 20% off on zip-hoodie, runner-sneakers (each, max 10 units)",
+    "PCT201: 20% off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "R04",
+   "title": "Hinglish",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": false,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 324.35
+   },
+   "got": [
+    "PCT300: 30% off on canvas-cap (each, max 10 units)",
+    "PCT351: 35% off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "R05",
+   "title": "T&C noise",
+   "engine": "pattern reader",
+   "correct": true,
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT250: 25% off on runner-sneakers (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "R06",
+   "title": "Buy 3 get 1",
+   "engine": "pattern reader",
+   "correct": true,
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "B3G1: buy 3 of [sport-socks-3], get 1 of [sport-socks-3] free"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "R07",
+   "title": "Fixed per item",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "zip-hoodie": 2
+    },
+    "expected_total": 3798.0,
+    "got_total": 3898.0
+   },
+   "got": [
+    "FLAT100: ₹100 off on zip-hoodie (each, max 1 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "R08",
+   "title": "Spend threshold %",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 449.1
+   },
+   "got": [
+    "PCT100: 10% off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "R09",
+   "title": "Collection by name",
+   "engine": "pattern reader",
+   "correct": true,
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT150: 15% off on classic-tee, zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "R10",
+   "title": "Two item levels",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "tote-bag": 1
+    },
+    "expected_total": 89.4,
+    "got_total": 59.6
+   },
+   "got": [
+    "PCT600: 60% off on canvas-cap, tote-bag (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 60.0,
+   "seconds": 0.0
+  },
+  {
+   "id": "R11",
+   "title": "Cross buy-get",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "sport-socks-3": 1
+    },
+    "expected_total": 299.0,
+    "got_total": 149.5
+   },
+   "got": [
+    "PCT500: 50% off on sport-socks-3, canvas-cap, tote-bag (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "R12",
+   "title": "Flat plus sitewide",
+   "engine": "pattern reader",
+   "correct": true,
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "FLAT500: ₹500 off on the order when items ≥ ₹3000 (across)",
+    "PCT51: 5% off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.03
+  },
+  {
+   "id": "R13",
+   "title": "Everything else",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 449.1,
+    "got_total": 369.26
+   },
+   "got": [
+    "PCT260: 26% off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "R14",
+   "title": "Capped quantity",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 449.0
+   },
+   "got": [
+    "FLAT50: ₹50 off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "R15",
+   "title": "Single item %",
+   "engine": "pattern reader",
+   "correct": true,
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT120: 12% off on classic-tee (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "R16",
+   "title": "Cross product free",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "canvas-cap": 1,
+     "zip-hoodie": 1
+    },
+    "expected_total": 1999.0,
+    "got_total": 2398.0
+   },
+   "got": [],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "R17",
+   "title": "Only a threshold",
+   "engine": "pattern reader",
+   "correct": true,
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "FLAT150: ₹150 off on the order when items ≥ ₹999 (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.02
+  },
+  {
+   "id": "R18",
+   "title": "Item % with minimum",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1,
+     "canvas-cap": 1
+    },
+    "expected_total": 778.3,
+    "got_total": 898.0
+   },
+   "got": [],
+   "got_max_discount_pct": 30.0,
+   "seconds": 0.0
+  },
+  {
+   "id": "R19",
+   "title": "Stacked order offers",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 409.18,
+    "got_total": 499.0
+   },
+   "got": [
+    "PCT180: 18% off on the order when items ≥ ₹1199 (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "R20",
+   "title": "Second pair",
+   "engine": "pattern reader",
+   "correct": false,
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "runner-sneakers": 1
+    },
+    "expected_total": 3499.0,
+    "got_total": 2799.2
+   },
+   "got": [
+    "PCT200: 20% off on runner-sneakers (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  }
+ ]
+}

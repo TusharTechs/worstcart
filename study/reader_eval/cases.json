@@ -1,0 +1,566 @@
+{
+ "what": "Hand-labelled answer key for the sale-brief reader (synthetic demo catalog). Scored by pricing equivalence, not by field names.",
+ "cases": [
+  {
+   "id": "R01",
+   "title": "Diwali demo",
+   "brief": "DIWALI DHAMAKA — up to 50% off!\n10% off everything sitewide.\nFlat ₹300 off on orders above ₹999.\nSocks: 50% off.\nBuy 2 tees or caps, get 1 tote free.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "order",
+     "method": "percentage",
+     "value": 10,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": null
+    },
+    {
+     "name": "B",
+     "type": "standard",
+     "target": "order",
+     "method": "fixed",
+     "value": 300,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": 999
+    },
+    {
+     "name": "C",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 50,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "sport-socks-3"
+     ],
+     "min_item_subtotal": null
+    },
+    {
+     "name": "D",
+     "type": "buyget",
+     "target": "items",
+     "method": "percentage",
+     "value": 100,
+     "allocation": "each",
+     "max_quantity": 1,
+     "target_products": [
+      "tote-bag"
+     ],
+     "buy_products": [
+      "classic-tee",
+      "canvas-cap"
+     ],
+     "buy_min_qty": 2,
+     "apply_qty": 1
+    }
+   ],
+   "expected_max_discount_pct": 50
+  },
+  {
+   "id": "R02",
+   "title": "Weekend B2G1",
+   "brief": "WEEKEND ONLY — up to 40% off\nBuy 2 tees, get 1 free.\n15% off everything.\n₹200 off orders above ₹1499.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "buyget",
+     "target": "items",
+     "method": "percentage",
+     "value": 100,
+     "allocation": "each",
+     "max_quantity": 1,
+     "target_products": [
+      "classic-tee"
+     ],
+     "buy_products": [
+      "classic-tee"
+     ],
+     "buy_min_qty": 2,
+     "apply_qty": 1
+    },
+    {
+     "name": "B",
+     "type": "standard",
+     "target": "order",
+     "method": "percentage",
+     "value": 15,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": null
+    },
+    {
+     "name": "C",
+     "type": "standard",
+     "target": "order",
+     "method": "fixed",
+     "value": 200,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": 1499
+    }
+   ],
+   "expected_max_discount_pct": 40
+  },
+  {
+   "id": "R03",
+   "title": "Two categories",
+   "brief": "Flat 20% off on all hoodies and sneakers. We never give more than 20% off.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 20,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "zip-hoodie",
+      "runner-sneakers"
+     ],
+     "min_item_subtotal": null
+    }
+   ],
+   "expected_max_discount_pct": 20
+  },
+  {
+   "id": "R04",
+   "title": "Hinglish",
+   "brief": "Sale sale sale! Saare caps pe 30% off, aur ₹1999 se upar ke orders pe ₹250 ka discount. Max 35% off.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 30,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "canvas-cap"
+     ],
+     "min_item_subtotal": null
+    },
+    {
+     "name": "B",
+     "type": "standard",
+     "target": "order",
+     "method": "fixed",
+     "value": 250,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": 1999
+    }
+   ],
+   "expected_max_discount_pct": 35
+  },
+  {
+   "id": "R05",
+   "title": "T&C noise",
+   "brief": "END OF SEASON\nGet 25% off sneakers.\nOffer valid till 31 Oct while stocks last. Gift wrap is never discounted.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 25,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "runner-sneakers"
+     ],
+     "min_item_subtotal": null
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R06",
+   "title": "Buy 3 get 1",
+   "brief": "Stock up: buy 3 sock packs, get 1 more free!",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "buyget",
+     "target": "items",
+     "method": "percentage",
+     "value": 100,
+     "allocation": "each",
+     "max_quantity": 1,
+     "target_products": [
+      "sport-socks-3"
+     ],
+     "buy_products": [
+      "sport-socks-3"
+     ],
+     "buy_min_qty": 3,
+     "apply_qty": 1
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R07",
+   "title": "Fixed per item",
+   "brief": "₹100 off on every zip hoodie.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "fixed",
+     "value": 100,
+     "allocation": "each",
+     "max_quantity": 10,
+     "target_products": [
+      "zip-hoodie"
+     ],
+     "min_item_subtotal": null
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R08",
+   "title": "Spend threshold %",
+   "brief": "Spend ₹2,500 or more and get 10% off your whole cart.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "order",
+     "method": "percentage",
+     "value": 10,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": 2500
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R09",
+   "title": "Collection by name",
+   "brief": "Monsoon deal: 15% off our tees and hoodies.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 15,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "classic-tee",
+      "zip-hoodie"
+     ],
+     "min_item_subtotal": null
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R10",
+   "title": "Two item levels",
+   "brief": "Up to 60% off! Caps 60% off, tote bags 40% off.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 60,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "canvas-cap"
+     ],
+     "min_item_subtotal": null
+    },
+    {
+     "name": "B",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 40,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "tote-bag"
+     ],
+     "min_item_subtotal": null
+    }
+   ],
+   "expected_max_discount_pct": 60
+  },
+  {
+   "id": "R11",
+   "title": "Cross buy-get",
+   "brief": "Buy any 2 caps or sock packs, get a tote bag at 50% off.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "buyget",
+     "target": "items",
+     "method": "percentage",
+     "value": 50,
+     "allocation": "each",
+     "max_quantity": 1,
+     "target_products": [
+      "tote-bag"
+     ],
+     "buy_products": [
+      "canvas-cap",
+      "sport-socks-3"
+     ],
+     "buy_min_qty": 2,
+     "apply_qty": 1
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R12",
+   "title": "Flat plus sitewide",
+   "brief": "Flat ₹500 off on orders over ₹3,000. Plus an extra 5% off sitewide.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "order",
+     "method": "fixed",
+     "value": 500,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": 3000
+    },
+    {
+     "name": "B",
+     "type": "standard",
+     "target": "order",
+     "method": "percentage",
+     "value": 5,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": null
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R13",
+   "title": "Everything else",
+   "brief": "Republic Day: 26% off sneakers and 10% off everything else.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 26,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "runner-sneakers"
+     ],
+     "min_item_subtotal": null
+    },
+    {
+     "name": "B",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 10,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "classic-tee",
+      "sport-socks-3",
+      "zip-hoodie",
+      "canvas-cap",
+      "tote-bag"
+     ],
+     "min_item_subtotal": null
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R14",
+   "title": "Capped quantity",
+   "brief": "₹50 off every sock pack, max 4 packs per order.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "fixed",
+     "value": 50,
+     "allocation": "each",
+     "max_quantity": 4,
+     "target_products": [
+      "sport-socks-3"
+     ],
+     "min_item_subtotal": null
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R15",
+   "title": "Single item %",
+   "brief": "Students: 12% off tees.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 12,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "classic-tee"
+     ],
+     "min_item_subtotal": null
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R16",
+   "title": "Cross product free",
+   "brief": "Buy 1 hoodie, get a cap free.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "buyget",
+     "target": "items",
+     "method": "percentage",
+     "value": 100,
+     "allocation": "each",
+     "max_quantity": 1,
+     "target_products": [
+      "canvas-cap"
+     ],
+     "buy_products": [
+      "zip-hoodie"
+     ],
+     "buy_min_qty": 1,
+     "apply_qty": 1
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R17",
+   "title": "Only a threshold",
+   "brief": "No percentage deals this week. Just ₹150 off on orders above ₹999.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "order",
+     "method": "fixed",
+     "value": 150,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": 999
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R18",
+   "title": "Item % with minimum",
+   "brief": "Up to 30% off: 30% off totes and caps when your cart is ₹799 or more.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "items",
+     "method": "percentage",
+     "value": 30,
+     "allocation": "each",
+     "max_quantity": null,
+     "target_products": [
+      "tote-bag",
+      "canvas-cap"
+     ],
+     "min_item_subtotal": 799
+    }
+   ],
+   "expected_max_discount_pct": 30
+  },
+  {
+   "id": "R19",
+   "title": "Stacked order offers",
+   "brief": "Sitewide 18% off + extra ₹100 off above ₹1,199",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "standard",
+     "target": "order",
+     "method": "percentage",
+     "value": 18,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": null
+    },
+    {
+     "name": "B",
+     "type": "standard",
+     "target": "order",
+     "method": "fixed",
+     "value": 100,
+     "allocation": "across",
+     "max_quantity": null,
+     "target_products": null,
+     "min_item_subtotal": 1199
+    }
+   ],
+   "expected_max_discount_pct": null
+  },
+  {
+   "id": "R20",
+   "title": "Second pair",
+   "brief": "Buy one pair of sneakers, get a second pair at 20% off.",
+   "expected_promotions": [
+    {
+     "name": "A",
+     "type": "buyget",
+     "target": "items",
+     "method": "percentage",
+     "value": 20,
+     "allocation": "each",
+     "max_quantity": 1,
+     "target_products": [
+      "runner-sneakers"
+     ],
+     "buy_products": [
+      "runner-sneakers"
+     ],
+     "buy_min_qty": 1,
+     "apply_qty": 1
+    }
+   ],
+   "expected_max_discount_pct": null
+  }
+ ]
+}
