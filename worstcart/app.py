@@ -1,0 +1,108 @@
+"""Web app + JSON API + remote MCP endpoint, one process."""
+from __future__ import annotations
+
+import json
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any, Optional
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from . import service
+from .mcp_server import mcp
+
+WEB = Path(__file__).parent / "web"
+RESULTS = Path(__file__).resolve().parent.parent / "results"
+
+mcp_app = mcp.streamable_http_app(streamable_http_path="/", stateless_http=True, json_response=True,
+                                  host="0.0.0.0")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with mcp.session_manager.run():
+        yield
+
+
+app = FastAPI(title="WorstCart", lifespan=lifespan)
+app.mount("/mcp", mcp_app)
+app.mount("/static", StaticFiles(directory=WEB), name="static")
+
+
+class CheckIn(BaseModel):
+    brief: Optional[str] = None
+    promotions: Optional[list[dict[str, Any]]] = None
+    spec: Optional[dict[str, Any]] = None
+
+
+class ReplayIn(BaseModel):
+    run_id: str
+    kind: str
+    which: str = "smallest"
+
+
+class FixIn(BaseModel):
+    run_id: str
+
+
+class ReplayCartIn(BaseModel):
+    promotions: list[dict[str, Any]]
+    cart: dict[str, int]
+
+
+@app.get("/")
+def index():
+    return FileResponse(WEB / "index.html")
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True}
+
+
+@app.get("/api/catalog")
+def catalog():
+    return [{"handle": p.handle, "title": p.title, "price": float(p.price), "cost": float(p.cost),
+             "collection": p.collection, "discountable": p.discountable} for p in service.CATALOG.products]
+
+
+@app.get("/api/stats")
+def stats():
+    out = {}
+    for name in ("fidelity-1000.json", "benchmark.json"):
+        f = RESULTS / name
+        if f.exists():
+            out[name.split(".")[0]] = json.loads(f.read_text()).get("summary")
+    return out
+
+
+@app.post("/api/check")
+def check(body: CheckIn):
+    if not body.brief and body.promotions is None:
+        raise HTTPException(400, "Give a sale brief or promotions")
+    return service.check(brief=body.brief, promotions=body.promotions, spec=body.spec)
+
+
+@app.post("/api/replay")
+def replay(body: ReplayIn):
+    if body.run_id not in service.RUNS:
+        raise HTTPException(404, "Run expired; check the sale again")
+    try:
+        return service.replay_finding(body.run_id, body.kind, body.which)
+    except Exception as e:  # referee down etc.
+        return JSONResponse({"error": f"Checkout unavailable: {type(e).__name__}"}, status_code=503)
+
+
+@app.post("/api/replay-cart")
+def replay_cart(body: ReplayCartIn):
+    return service.replay(body.promotions, body.cart)
+
+
+@app.post("/api/fixes")
+def fixes(body: FixIn):
+    if body.run_id not in service.RUNS:
+        raise HTTPException(404, "Run expired; check the sale again")
+    return service.fixes(run_id=body.run_id)

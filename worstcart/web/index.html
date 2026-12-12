@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorstCart — find the cart that breaks your sale</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">⟂</span> WorstCart</div>
+  <div class="tag">Find the cart where your sale loses money or breaks its promise — and prove it on a real checkout.</div>
+</header>
+
+<main>
+  <section class="input card">
+    <div class="row-head">
+      <h2>1 · Paste the sale</h2>
+      <div class="chips" id="examples"></div>
+    </div>
+    <textarea id="brief" spellcheck="false"></textarea>
+    <div class="controls">
+      <label>Margin floor <input id="floor" type="number" min="0" max="80" step="1" value="0">%</label>
+      <button id="go" class="primary">Find the worst cart</button>
+      <span class="hint">Store: synthetic demo catalog on a self-hosted Medusa 2.23 checkout. <a href="#" id="show-catalog">See catalog</a></span>
+    </div>
+    <div id="catalog" class="catalog hidden"></div>
+  </section>
+
+  <section id="out" class="hidden">
+    <div id="verdict" class="verdict"></div>
+    <div class="card">
+      <h2>2 · What WorstCart read <span class="muted" id="reader"></span></h2>
+      <ul id="promos" class="promos"></ul>
+      <div id="spec" class="spec"></div>
+    </div>
+    <div id="findings"></div>
+    <div class="card" id="fixcard">
+      <h2>4 · Safe fixes <span class="muted">each one re-proved by the same search</span></h2>
+      <button id="fixbtn">Propose fixes</button>
+      <div id="fixes"></div>
+    </div>
+    <div class="bounds" id="bounds"></div>
+  </section>
+
+  <section class="card proof" id="proof">
+    <h2>Why trust it</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+</main>
+
+<footer>
+  WorstCart · demo data is synthetic (made-up products, prices and costs) · checks are deterministic; AI only reads the brief and explains fixes ·
+  <a href="https://github.com/medusajs/medusa" target="_blank" rel="noopener">Medusa</a> is MIT-licensed open source
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
