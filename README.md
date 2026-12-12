@@ -24,8 +24,8 @@ match to 13 decimal places). Then **Propose fixes** returns ranked edits, each r
 example *"Remove FLAT300 + exclude socks from the 10% sitewide offer: keeps 64% of everyday-basket savings, passes every check."*
 
 Over a whole campaign it adds up: on 10,000 simulated Diwali orders (stated basket assumptions, synthetic
-catalog), **21% of orders break one of the owner's rules** and **₹28,886 per 1,000 orders** is given away against
-them (₹19.6k–₹39.5k across basket-size assumptions). With WorstCart's verified fix, 0 orders break a rule and
+catalog), **21% of orders break one of the owner's rules** and **₹28,886 per 1,000 orders** goes out in discounts
+those rules don't allow (mostly the ₹300 offer paying out on orders under ₹999; below-cost loss alone is ₹12) (₹19.6k–₹39.5k across basket-size assumptions). With WorstCart's verified fix, 0 orders break a rule and
 shoppers still save ₹231 per order on average. 40 of 40 sampled orders re-priced on live Medusa agree.
 [`study/campaign/run.py`](study/campaign/run.py) · [`results/campaign.json`](results/campaign.json)
 
@@ -61,7 +61,8 @@ pins the body to that schema.
 |---|---|---|
 | WorstCart prices carts exactly like Medusa | **1,000 / 1,000** random carts over 50 random sales match live Medusa 2.23.2 (95% CI 99.6–100%) | `python -m worstcart.fidelity` |
 | It finds real engine bugs, not just ours | Blind 480-cart runs on two real releases find **5 of 6** known Medusa pricing bugs: 3 fixed ones vanish on the fixed release, 2 are still open in 2.23.2, 1 missed | [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
-| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (24 tests, CI) |
+| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (29 tests, CI) |
+| It won't silently misread a pasted sale | The built-in reader reads 8/20 labelled briefs and 7/16 **held-out** briefs (written blind by a separate agent) exactly; every other brief is flagged *needs review* and never called safe. Scored by pricing equivalence over all 329 carts ≤4 items. Held-out silent misreads: **1 of 16** on first run, 0 after a general fix (the set has now been seen) | [`study/reader_eval`](study/reader_eval/run.py) |
 | It doesn't cry wolf | 48 sales written blind by an AI marketing agent told the owner's rules: 0 break a rule and WorstCart raises 0 false alarms (the study exposed one false-alarm class, now fixed) | [`study/agent_sales`](study/agent_sales/README.md) |
 | "No violation" means something | Every verdict states its bounds: every cart up to 8 items over all product classes, plus a deep search up to 200 items | shown under every result |
 

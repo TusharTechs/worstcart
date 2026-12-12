@@ -56,11 +56,17 @@ function render(run) {
   if (bad.length) {
     v.className = "verdict bad";
     v.innerHTML = `This sale fails ${bad.length} check${bad.length > 1 ? "s" : ""}.<small>WorstCart searched ${run.evaluations.toLocaleString()} carts in ${run.search_seconds}s and found the exact carts below.</small>`;
+  } else if (run.reading && run.reading.status === "uncertain") {
+    v.className = "verdict warn";
+    v.innerHTML = `Needs review: WorstCart could not fully read this brief, so it will not call the sale safe.<small>Check the promotions below, rephrase the lines listed, or pass exact promotions over the API/MCP.</small>`;
   } else {
     v.className = "verdict ok";
     v.innerHTML = `No merchant or shopper violation within bounds.<small>${esc(run.bounds)}${eng.length ? " · engine notes below" : ""}</small>`;
   }
   $("#reader").textContent = `(read by ${run.reader})`;
+  const ur = (run.reading && run.reading.unread) || [];
+  $("#unread").innerHTML = ur.length ? `<b>Not fully read</b> (any offer, amount or limit on these lines is not represented exactly below):<ul>${ur.map((l) => `<li>“${esc(l)}”</li>`).join("")}</ul>` : "";
+  $("#unread").classList.toggle("hidden", !ur.length);
   $("#promos").innerHTML = run.promotions.map((p) => `<li>${esc(p.summary)}${p.promise ? `<div class="src">from: “${esc(p.promise)}”</div>` : ""}</li>`).join("") || "<li>No promotions found in the brief.</li>";
   const sp = run.spec, bits = [];
   bits.push(`margin floor ${sp.margin_floor_pct ?? 0}%`);
@@ -148,7 +154,7 @@ async function loadStats() {
     $("#stats").innerHTML = items.join("");
     const f = s["fidelity-1000"], b = s.benchmark, c = s.campaign && s.campaign.scenarios && s.campaign.scenarios.base;
     $("#heronums").innerHTML = [
-      c && `<div><b class="bad">₹${Math.round(c.as_written.per_1000_orders.leak).toLocaleString("en-IN")}</b><span>given away against the owner's rules per 1,000 orders of the Diwali sale (simulated campaign; ${Math.round(c.as_written.share_breaking * 100)}% of orders break a rule)</span></div>`,
+      c && `<div><b class="bad">₹${Math.round(c.as_written.per_1000_orders.leak).toLocaleString("en-IN")}</b><span>per 1,000 orders in discounts the owner's own rules don't allow, from the Diwali sale (simulated campaign; ${Math.round(c.as_written.share_breaking * 100)}% of orders break a rule)</span></div>`,
       f && `<div><b>${f.agree.toLocaleString()} / ${f.n.toLocaleString()}</b><span>random carts priced exactly like the live Medusa checkout</span></div>`,
       b && `<div><b>${esc(b.headline)}</b><span>known Medusa pricing bugs found blind, 2 still open in the latest release</span></div>`,
       `<div><b>4 MCP tools</b><span>so an AI agent cannot launch a sale that fails</span></div>`,

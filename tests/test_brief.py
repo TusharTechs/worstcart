@@ -29,3 +29,24 @@ def test_costs_never_in_prompt():
     from worstcart.brief import catalog_for_prompt
     text = catalog_for_prompt(C)
     assert "210" not in text and "cost" not in text.lower()
+
+
+def test_reader_fails_safe_instead_of_misreading():
+    from worstcart import service
+    # two offers on one line: the pattern reader cannot map both, so the sale must not be called safe
+    r = service.check(brief="Sitewide 18% off + extra ₹100 off above ₹1,199")
+    assert r["reading"]["status"] == "uncertain" and r["reading"]["unread"]
+    assert r["verdict"].startswith("NEEDS REVIEW") or r["verdict"] == "VIOLATION"
+    r = service.check(brief="Get 25% off on our Zip Hoodie! Discount applies on a maximum of 2 hoodies per order.")
+    assert r["reading"]["status"] == "uncertain"
+
+
+def test_demo_briefs_read_completely():
+    import re
+    from pathlib import Path
+    from worstcart import service
+    js = (Path(__file__).resolve().parent.parent / "worstcart" / "web" / "app.js").read_text()
+    examples = re.findall(r'"[^"]+": `([^`]+)`', js[:js.index("};")])
+    assert len(examples) == 3
+    for b in examples:
+        assert service.check(brief=b)["reading"]["status"] == "complete", b

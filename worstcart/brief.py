@@ -42,6 +42,7 @@ class SpecOut(BaseModel):
     min_spend_after_discount: bool = Field(False, description="True if a minimum-spend offer is promised on the amount actually paid")
     promises: list[str] = Field(default_factory=list, description="Shopper-facing promises quoted from the banner")
     assumptions: list[str] = Field(default_factory=list, description="Anything ambiguous you had to assume")
+    unread: list[str] = Field(default_factory=list, description="Phrases with an offer, number or limit you could not map exactly; empty only if every offer in the brief is represented")
 
 
 class CompiledSale(BaseModel):
@@ -88,7 +89,7 @@ def to_model(cs: CompiledSale, catalog: Catalog) -> tuple[list[Promotion], Spec]
     spec = Spec(margin_floor_pct=Fraction(str(s.margin_floor_pct)) if s.margin_floor_pct is not None else Fraction(0),
                 max_discount_pct=Fraction(str(s.max_discount_pct)) if s.max_discount_pct is not None else None,
                 min_spend_after_discount=s.min_spend_after_discount,
-                notes=s.promises + [f"Assumed: {a}" for a in s.assumptions])
+                notes=s.promises + [f"Assumed: {a}" for a in s.assumptions], unread=list(s.unread))
     return promos, spec
 
 
@@ -153,23 +154,32 @@ def _match_products(text: str, catalog: Catalog) -> Optional[list[str]]:
     return hits or None
 
 
+_ATOMS = [r"\d+(?:\.\d+)?\s*%", r"(?:₹|rs\.?|inr)\s*\d[\d,]*(?:\.\d+)?", r"\d[\d,]*\s*(?:rs|inr|rupees)\b",
+           r"\bbuy\b", r"\bfree\b",
+           r"\b(?:max(?:imum)?|at most|up to|limit(?:ed)? to)\s+(?:of\s+)?\d+\s*(?!%|\d)(?:units?|pcs|pieces|items|packs?|pairs?|[a-z]+)"]
+_CAUTION = re.compile(r"\b(?:never|max(?:imum)?|at most|not more than|no more than|up to|except|excluding|else|other than|but not)\b")
+
+
+def _atoms(line: str) -> int:
+    low = line.lower()
+    return sum(len(re.findall(a, low)) for a in _ATOMS)
+
+
 def compile_with_rules(brief: str, catalog: Catalog) -> CompiledSale:
+    """Pattern reader. Fails safe: any line whose offers, amounts or limits are not all used by the reading is
+    reported in spec.unread, and WorstCart then refuses to call the sale safe until a person checks it."""
     promos: list[PromoOut] = []
     spec = SpecOut(assumptions=["Read with the built-in pattern reader (no AI key configured)"])
-    for raw in re.split(r"[\n;•]+|(?<=[.!])\s+", brief):
-        line = raw.strip()
-        low = line.lower().replace(",", "")
-        if not line:
-            continue
+    def one(line: str, low: str) -> None:
         m = re.search(r"up to " + _NUM + r"\s*% off", low) or re.search(r"never more than " + _NUM + r"\s*%", low)
         if m:
             spec.max_discount_pct = float(m.group(1))
             spec.promises.append(line)
-            continue
+            return
         m = re.search(r"margin (?:floor|of at least|≥|>=)\s*" + _NUM + r"\s*%", low)
         if m:
             spec.margin_floor_pct = float(m.group(1))
-            continue
+            return
         mins = re.search(r"(?:above|over|on orders of|min(?:imum)?(?: spend)?(?: of)?)\s*(?:rs\.?|inr|₹)?\s*" + _NUM, low)
         minv = float(mins.group(1)) if mins else None
         if minv is not None and re.search(r"(?:pay|paid|after discount)", low):
@@ -185,7 +195,7 @@ def compile_with_rules(brief: str, catalog: Catalog) -> CompiledSale:
                                    value=val, allocation="each", max_quantity=int(m.group(3)), target_products=get_p,
                                    buy_products=buy_p or catalog.handles, buy_min_qty=int(m.group(1)),
                                    apply_qty=int(m.group(3)), source_text=line))
-            continue
+            return
         m = re.search(_NUM + r"\s*% off", low)
         if m:
             prods = None if re.search(r"everything|sitewide|site-wide|entire|whole|all products|your order|cart", low) \
@@ -195,7 +205,7 @@ def compile_with_rules(brief: str, catalog: Catalog) -> CompiledSale:
                                    value=float(m.group(1)), allocation="across" if prods is None else "each",
                                    max_quantity=None if prods is None else 10, target_products=prods,
                                    min_item_subtotal=minv, source_text=line))
-            continue
+            return
         m = re.search(r"(?:rs\.?|inr|₹)\s*" + _NUM + r"\s*off", low) or re.search(_NUM + r"\s*(?:rs|inr|rupees)\s*off", low)
         if m:
             prods = None if re.search(r"order|cart|everything|sitewide", low) else _match_products(line, catalog)
@@ -204,6 +214,24 @@ def compile_with_rules(brief: str, catalog: Catalog) -> CompiledSale:
                                    allocation="across" if prods is None else "each",
                                    max_quantity=None if prods is None else 1, target_products=prods,
                                    min_item_subtotal=minv, source_text=line))
+
+
+    for raw in re.split(r"[\n;•]+|(?<=[.!])\s+", brief):
+        line = raw.strip()
+        low = line.lower().replace(",", "")
+        if not line:
+            continue
+        n0, max0, margin0 = len(promos), spec.max_discount_pct, spec.margin_floor_pct
+        one(line, low)
+        made = promos[n0:]
+        used = (spec.max_discount_pct != max0) + (spec.margin_floor_pct != margin0)
+        for p in made:
+            used += 2 if p.type == "buyget" else 1 + (p.min_item_subtotal is not None)
+        ambiguous = (made and _CAUTION.search(low)) or any(
+            p.method == "fixed" and p.target == "items" and p.max_quantity == 1 and re.search(r"\b(?:every|each|per)\b", low)
+            for p in made)
+        if _atoms(line) > used or ambiguous:
+            spec.unread.append(line)
     return CompiledSale(promotions=promos, spec=spec)
 
 

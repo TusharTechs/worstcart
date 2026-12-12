@@ -4,7 +4,8 @@ A reading is correct when its promotions price EVERY cart of up to 4 items (all 
 catalog) exactly like the answer key's promotions on WorstCart's Medusa model, and its banner promise
 ("up to X% off") matches. Names, field order and harmless representation choices do not matter.
 
-Usage: python study/reader_eval/run.py rules|openai|claude   -> results/reader-eval-<reader>.json
+Also counts silent misreads: wrong readings the reader did NOT flag for review (the dangerous kind).
+Usage: python study/reader_eval/run.py rules|openai|claude [--set cases|heldout] -> results/reader-eval-<reader>[-heldout].json
 """
 from __future__ import annotations
 
@@ -49,7 +50,7 @@ def same_pricing(pa, pb) -> tuple[bool, dict | None]:
 
 
 def main(reader: str):
-    cases = json.loads((Path(__file__).parent / "cases.json").read_text())["cases"]
+    cases = json.loads((Path(__file__).parent / f"{SET}.json").read_text())["cases"]
     rows, t0 = [], time.time()
     for case in cases:
         gp, gs = gold(case)
@@ -63,18 +64,26 @@ def main(reader: str):
         invalid = [m for p in promos for m in p.medusa_problems()]
         eq, diff = same_pricing(gp, promos)
         banner = (spec.max_discount_pct == gs.max_discount_pct)
-        rows.append({"id": case["id"], "title": case["title"], "engine": engine, "correct": eq and banner and not invalid,
+        ok = eq and banner and not invalid
+        flagged = bool(spec.unread)
+        rows.append({"id": case["id"], "title": case["title"], "engine": engine, "correct": ok,
+                     "flagged_for_review": flagged, "silent_misread": (not ok) and not flagged, "unread": spec.unread,
                      "promotions_equivalent": eq, "banner_matches": banner, "medusa_valid": not invalid,
                      "first_difference": diff, "got": [p.describe() for p in promos],
                      "got_max_discount_pct": None if spec.max_discount_pct is None else float(spec.max_discount_pct),
                      "seconds": round(time.time() - t, 2)})
-        print(case["id"], "OK " if rows[-1]["correct"] else "BAD", case["title"], "|", engine)
+        print(case["id"], "OK " if ok else ("FLAGGED" if flagged else "SILENT-MISREAD"), "(flagged)" if ok and flagged else "", case["title"], "|", engine)
     n_ok = sum(r["correct"] for r in rows)
-    out = {"reader": reader, "engines": sorted({r.get("engine", "error") for r in rows}), "cases": len(rows), "correct": n_ok,
+    silent = sum(r.get("silent_misread", True) for r in rows)
+    false_flags = sum(r["correct"] and r.get("flagged_for_review", False) for r in rows)
+    out = {"reader": reader, "set": SET, "silent_misreads": silent, "correct_but_flagged": false_flags, "engines": sorted({r.get("engine", "error") for r in rows}), "cases": len(rows), "correct": n_ok,
            "carts_compared_per_case": len(CARTS), "seconds": round(time.time() - t0, 1), "rows": rows}
-    (ROOT / "results" / f"reader-eval-{reader}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    print(f"{reader}: {n_ok}/{len(rows)} correct")
+    (ROOT / "results" / f"reader-eval-{reader}{'' if SET == 'cases' else '-' + SET}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print(f"{reader} on {SET}: {n_ok}/{len(rows)} correct, {silent} silent misreads, {false_flags} correct-but-flagged")
 
 
+SET = "cases"
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "rules")
+    if "--set" in sys.argv:
+        SET = sys.argv[sys.argv.index("--set") + 1]
+    main(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "rules")

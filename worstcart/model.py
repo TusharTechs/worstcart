@@ -101,6 +101,7 @@ class Spec:
     min_spend_after_discount: bool = False                 # a min-spend offer requires paying >= the minimum
     whole_paise: bool = True                               # money on the checkout must be whole paise
     notes: list[str] = field(default_factory=list)
+    unread: list[str] = field(default_factory=list)          # brief lines the reader could not fully map (fail-safe)
 
 
 @dataclass

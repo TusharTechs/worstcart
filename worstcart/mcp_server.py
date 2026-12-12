@@ -39,7 +39,8 @@ def _signed(result: dict, what: str, task_input: dict, requester: str, t0: str) 
 def _compact(run: dict) -> dict:
     return {
         "run_id": run["run_id"], "verdict": run["verdict"], "bounds": run["bounds"],
-        "reader": run["reader"], "promotions": [p["summary"] for p in run["promotions"]],
+        "reader": run["reader"], "reading": run.get("reading"),
+        "promotions": [p["summary"] for p in run["promotions"]],
         "checks": run["spec"],
         "promotions_json": [{k: v for k, v in p.items() if k != "summary"} for p in run["promotions"]],
         "problems": [{"check": f["worst"]["label"], "side": f["worst"]["side"],

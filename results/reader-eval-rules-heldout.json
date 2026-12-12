@@ -1,0 +1,377 @@
+{
+ "reader": "rules",
+ "set": "heldout",
+ "silent_misreads": 0,
+ "correct_but_flagged": 0,
+ "engines": [
+  "pattern reader"
+ ],
+ "cases": 16,
+ "correct": 7,
+ "carts_compared_per_case": 329,
+ "seconds": 0.1,
+ "rows": [
+  {
+   "id": "H01",
+   "title": "Monsoon sitewide 20%",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT200: 20% off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.02
+  },
+  {
+   "id": "H02",
+   "title": "Flat 300 above 1499",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "FLAT300: ₹300 off on the order when items ≥ ₹1499 (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "H03",
+   "title": "Hoodie 25% capped 2 units",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Discount applies on a maximum of 2 hoodies per order"
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "zip-hoodie": 3
+    },
+    "expected_total": 4997.5,
+    "got_total": 4497.75
+   },
+   "got": [
+    "PCT250: 25% off on zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "H04",
+   "title": "Tee BOGO",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "B1G1: buy 1 of [classic-tee], get 1 of [classic-tee] free"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "H05",
+   "title": "Diwali sneakers + order fixed (Hinglish)",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Plus ₹999 se upar ke har order pe extra ₹100 off."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 399.0
+   },
+   "got": [
+    "PCT400: 40% off on runner-sneakers (each, max 10 units)",
+    "FLAT100: ₹100 off on the order (across)"
+   ],
+   "got_max_discount_pct": 40.0,
+   "seconds": 0.0
+  },
+  {
+   "id": "H06",
+   "title": "Accessories multi-offer line",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Sport Socks 30% off | Canvas Cap 20% off | Tote Bag ₹40 off."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": false,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "sport-socks-3": 1
+    },
+    "expected_total": 209.3,
+    "got_total": 146.51
+   },
+   "got": [
+    "PCT300: 30% off on sport-socks-3, canvas-cap, tote-bag, gift-wrap (each, max 10 units)",
+    "PCT301: 30% off on sport-socks-3, canvas-cap, tote-bag (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "H07",
+   "title": "Buy 2 socks, cap half off",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "B2G1: buy 2 of [sport-socks-3], get 1 of [canvas-cap] 50% off"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "H08",
+   "title": "Sneakers 15% above 3000",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT150: 15% off on runner-sneakers when items ≥ ₹3000 (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "H09",
+   "title": "EOSS tee + hoodie (Hinglish)",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "End of Season Sale — 50% tak OFF!",
+    "Classic Tee ab 50% off pe, aur Zip Hoodie pe 30% off."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": false,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "zip-hoodie": 1
+    },
+    "expected_total": 1399.3,
+    "got_total": 999.5
+   },
+   "got": [
+    "PCT500: 50% off on classic-tee, zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "H10",
+   "title": "Free tote above 2499",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "FREE Tote Bag on carts above ₹2,499!",
+    "Add one Tote Bag to your cart and it's free (limit 1 free tote per order)."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "runner-sneakers": 1,
+     "tote-bag": 1
+    },
+    "expected_total": 3499.0,
+    "got_total": 3648.0
+   },
+   "got": [],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "H11",
+   "title": "Welcome 150 noisy T&C",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "FLAT150: ₹150 off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.02
+  },
+  {
+   "id": "H12",
+   "title": "Buy 3 tees get 4th free",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Buy 3 Classic Tees, get the 4th Classic Tee FREE."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 4
+    },
+    "expected_total": 1497.0,
+    "got_total": 1996.0
+   },
+   "got": [],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "H13",
+   "title": "Mega weekend stacked, max 60",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "MEGA WEEKEND ⚡ Max 60% OFF!",
+    "Zip Hoodie 60% off, Runner Sneakers ₹500 off, and extra 5% off on orders above ₹4,000."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": false,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 199.6
+   },
+   "got": [
+    "PCT600: 60% off on the order (across)",
+    "PCT601: 60% off on zip-hoodie, runner-sneakers when items ≥ ₹4000 (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "H14",
+   "title": "Hoodie gets free socks",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Winter combo: Buy any Zip Hoodie and get a Sport Socks (3-pack) absolutely FREE!"
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "zip-hoodie": 1,
+     "sport-socks-3": 1
+    },
+    "expected_total": 1999.0,
+    "got_total": 2298.0
+   },
+   "got": [],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "H15",
+   "title": "Cap fixed off capped 3 (Hinglish)",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Cap lover? Canvas Cap pe ₹100 ki seedhi chhoot!",
+    "Ek order mein max 3 caps tak discount milega, uske baad full price."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "canvas-cap": 1
+    },
+    "expected_total": 299.0,
+    "got_total": 399.0
+   },
+   "got": [],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "H16",
+   "title": "Accessories above 799 + apparel 15",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT200: 20% off on sport-socks-3, canvas-cap, tote-bag, gift-wrap when items ≥ ₹799 (each, max 10 units)",
+    "PCT151: 15% off on classic-tee, zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 20.0,
+   "seconds": 0.01
+  }
+ ]
+}

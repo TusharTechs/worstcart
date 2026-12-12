@@ -122,7 +122,9 @@ def check(brief: str | None = None, promotions: list[dict] | None = None, spec: 
     out = {
         "run_id": run_id, "reader": reader, "brief": brief,
         "promotions": [promo_to_dict(p) for p in promos], "spec": spec_to_dict(sp),
-        "verdict": r.verdict, "bounds": r.bounds, "evaluations": r.evaluations,
+        "verdict": ("NEEDS REVIEW: the brief was not fully read" if sp.unread and not r.findings else r.verdict),
+        "reading": {"status": "uncertain" if sp.unread else "complete", "unread": sp.unread},
+        "bounds": r.bounds, "evaluations": r.evaluations,
         "search_seconds": round(r.seconds, 2), "classes": r.classes,
         "findings": [{"worst": finding_view(r.findings[k]), "smallest": finding_view(r.smallest[k])} for k in kinds],
         "seconds": round(time.time() - t0, 2),
