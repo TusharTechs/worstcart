@@ -17,19 +17,33 @@ checks out that cart through Medusa's own Store API, and shows the charged total
 match to 13 decimal places). Then **Propose fixes** returns ranked edits, each re-proved by the same search, for
 example *"Remove FLAT300 + exclude socks from the 10% sitewide offer: keeps 64% of everyday-basket savings, passes every check."*
 
+**Watch it:** [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) (2 min, recorded from the real app) ·
+**Deck:** [`pitch/WorstCart-deck.pdf`](pitch/WorstCart-deck.pdf)
+
+## A real AI agent hits the gate
+
+A headless Claude Code agent, allowed only WorstCart's four MCP tools, was asked to launch that Diwali sale on the
+live Medusa store ([task](study/agent_demo/task.md), [full transcript](study/agent_demo/transcript.json)).
+In 10 turns and 74 seconds it ran `verify_promotion` (3 rules broken, exact carts attached), replayed each cart on
+Medusa (exact match), took a verified fix from `propose_fixes`, and launched the revised sale through
+`create_promotion`, which re-checked it first. It then told the owner which store copy to change.
+Its first run ([transcript](study/agent_demo/transcript-run1.json)) found two bugs in WorstCart itself, both fixed.
+
 ## Why trust it
 
 | Claim | Evidence | Reproduce |
 |---|---|---|
 | WorstCart prices carts exactly like Medusa | **1,000 / 1,000** random carts over 50 random sales match live Medusa 2.23.2 (95% CI 99.6–100%) | `python -m worstcart.fidelity` |
 | It finds real engine bugs, not just ours | Blind 480-cart runs on two real releases find **5 of 6** known Medusa pricing bugs: 3 fixed ones vanish on the fixed release, 2 are still open in 2.23.2, 1 missed | [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
-| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` |
+| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (24 tests, CI) |
+| It doesn't cry wolf | 48 sales written blind by an AI marketing agent told the owner's rules: 0 break a rule and WorstCart raises 0 false alarms (the study exposed one false-alarm class, now fixed) | [`study/agent_sales`](study/agent_sales/README.md) |
 | "No violation" means something | Every verdict states its bounds: every cart up to 8 items over all product classes, plus a deep search up to 200 items | shown under every result |
 
 ## How it works
 
-1. **Read the sale.** Claude turns the brief into exact promotion objects and the promises to check
-   (structured outputs). With no API key, a built-in pattern reader does it. Unit costs are never sent to the AI.
+1. **Read the sale.** A built-in pattern reader turns the brief into exact promotion objects and the promises to
+   check; with an Anthropic key set, Claude does it instead (structured outputs; not yet exercised in our runs).
+   Agents can skip this and pass exact promotions. Unit costs are never sent to an AI.
 2. **Model the checkout exactly.** `worstcart/medusa_profile.py` re-implements Medusa's promotion order,
    allocation and buy-get logic in exact fractions, including its quirks (a ₹300 fixed discount runs before a
    50% one because Medusa sorts by raw value; totals aren't rounded to paise).
@@ -53,11 +67,18 @@ WorstCart is an MCP server, so an agent can check a sale before it launches it.
 | `replay_on_checkout` | price the failing cart on live Medusa |
 | `create_promotion` | creates the promotions **only if** verification passes; otherwise returns the blocking cart |
 
-Local (stdio): `python -m worstcart.mcp_server`. Remote: streamable HTTP at `/mcp/` on the web app.
+Local (stdio): `python -m worstcart.mcp_server`, or open this repo in Claude Code: `.mcp.json` registers it.
+Remote: streamable HTTP at `/mcp/` on the web app. Sales Medusa could not create (for example an order-level
+discount limited to some products) are rejected up front with the reason.
 
 ## Run it
 
-**Everything in Docker (one VM):**
+**One container (any single-container host, serves on `$PORT`, default 7860):**
+```bash
+docker build -f deploy/single/Dockerfile -t worstcart . && docker run -p 7860:7860 worstcart
+```
+
+**Everything in Docker Compose (one VM):**
 ```bash
 cp .env.example .env    # replace each value, e.g. openssl rand -hex 32
 docker compose up -d --build
