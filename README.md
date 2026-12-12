@@ -22,7 +22,7 @@ example *"Remove FLAT300 + exclude socks from the 10% sitewide offer: keeps 64% 
 | Claim | Evidence | Reproduce |
 |---|---|---|
 | WorstCart prices carts exactly like Medusa | **1,000 / 1,000** random carts over 50 random sales match live Medusa 2.23.2 (95% CI 99.6–100%) | `python -m worstcart.fidelity` |
-| It finds real engine bugs, not just ours | Blind 480-cart runs on two real releases find **5 of 6** known Medusa promotion bugs: 3 fixed ones vanish on the fixed release, 2 are still open in 2.23.2, 1 missed | [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
+| It finds real engine bugs, not just ours | Blind 480-cart runs on two real releases find **5 of 6** known Medusa pricing bugs: 3 fixed ones vanish on the fixed release, 2 are still open in 2.23.2, 1 missed | [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
 | The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` |
 | "No violation" means something | Every verdict states its bounds: every cart up to 8 items over all product classes, plus a deep search up to 200 items | shown under every result |
 

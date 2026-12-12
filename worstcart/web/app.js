@@ -149,7 +149,7 @@ async function loadStats() {
     const f = s["fidelity-1000"], b = s.benchmark;
     $("#heronums").innerHTML = [
       f && `<div><b>${f.agree.toLocaleString()} / ${f.n.toLocaleString()}</b><span>random carts priced exactly like the live Medusa checkout</span></div>`,
-      b && `<div><b>${esc(b.headline)}</b><span>known Medusa promotion bugs found blind, 2 still open in the latest release</span></div>`,
+      b && `<div><b>${esc(b.headline)}</b><span>known Medusa pricing bugs found blind, 2 still open in the latest release</span></div>`,
       `<div><b>0.7 s</b><span>to search 13,480 carts for the Diwali sale</span></div>`,
       `<div><b>4 MCP tools</b><span>so an AI agent cannot launch a sale that fails</span></div>`,
     ].filter(Boolean).join("");

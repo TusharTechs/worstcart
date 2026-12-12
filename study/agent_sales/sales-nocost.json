@@ -1,0 +1,779 @@
+{
+  "notes": "Unit costs were not provided, so rule 1 (no order below cost) cannot be verified here. Every sale is designed so that no possible cart receives more than 20% off its item subtotal (worst case computed assuming all stacking promotions apply on original prices and buy-get offers repeat). Owner must confirm before launch that every product's unit cost is at most 80% of its list price (and, for a given sale, at most (100 - max_discount_pct)% of list price); otherwise do not launch. 'Above Rs N' thresholds are set so the shopper pays at least N after all discounts.",
+  "sales": [
+    {
+      "id": "S01",
+      "occasion": "Diwali",
+      "banner": "Diwali Dhamaka: up to 10% off sitewide",
+      "max_discount_pct": 10,
+      "promotions": [
+        {
+          "name": "DIWALI10",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 10,
+          "allocation": "across",
+          "promise": "10% off your entire order (Gift Wrap excluded)"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "occasion": "Diwali",
+      "banner": "Diwali Wardrobe Refresh: up to 15% off",
+      "max_discount_pct": 15,
+      "promotions": [
+        {
+          "name": "DIWALIAPP15",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 15,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee",
+            "zip-hoodie"
+          ],
+          "promise": "15% off Classic Tees and Zip Hoodies"
+        },
+        {
+          "name": "DIWALIACC10",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 10,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3",
+            "canvas-cap",
+            "tote-bag"
+          ],
+          "promise": "10% off Sport Socks, Canvas Caps and Tote Bags"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "occasion": "Diwali",
+      "banner": "Diwali Mega Utsav: up to 20% off with combo deals",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "DIWALI8",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 8,
+          "allocation": "across",
+          "promise": "8% off your entire order (Gift Wrap excluded)"
+        },
+        {
+          "name": "DIWALITOTE",
+          "type": "buyget",
+          "buy_handles": [
+            "zip-hoodie"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "tote-bag"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy a Zip Hoodie, get a Tote Bag free (add the Tote Bag to your cart)"
+        },
+        {
+          "name": "DIWALI200",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 200,
+          "allocation": "across",
+          "min_item_subtotal": 3099,
+          "promise": "Extra ₹200 off on orders above ₹2,499 (applies automatically when your cart is ₹3,099 or more before discounts)"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "occasion": "End of Season",
+      "banner": "End of Season Sale: up to 12% off everything",
+      "max_discount_pct": 12,
+      "promotions": [
+        {
+          "name": "EOS12",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 12,
+          "allocation": "across",
+          "promise": "12% off your entire order (Gift Wrap excluded)"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "occasion": "End of Season",
+      "banner": "End of Season Layers: up to 20% off Zip Hoodies",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "EOSHOODIE20",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "20% off Zip Hoodies"
+        },
+        {
+          "name": "EOSTEE10",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 10,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "10% off Classic Tees"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "occasion": "End of Season",
+      "banner": "End of Season Stock-Up: up to 20% off",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "EOSAPP8",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 8,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee",
+            "zip-hoodie"
+          ],
+          "promise": "8% off Classic Tees and Zip Hoodies"
+        },
+        {
+          "name": "EOSSOCKS",
+          "type": "buyget",
+          "buy_handles": [
+            "classic-tee"
+          ],
+          "buy_min_qty": 3,
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 50,
+          "promise": "Buy 3 Classic Tees, get a Sport Socks 3-pack at 50% off"
+        },
+        {
+          "name": "EOS150",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 150,
+          "allocation": "across",
+          "min_item_subtotal": 2499,
+          "promise": "Extra ₹150 off on orders above ₹1,999 (applies automatically when your cart is ₹2,499 or more before discounts)"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "occasion": "Republic Day",
+      "banner": "Republic Day Run: up to 15% off Runner Sneakers",
+      "max_discount_pct": 15,
+      "promotions": [
+        {
+          "name": "RDAYRUN15",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 15,
+          "allocation": "across",
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "15% off Runner Sneakers"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "occasion": "Republic Day",
+      "banner": "Republic Day Combos: up to 15% off",
+      "max_discount_pct": 15,
+      "promotions": [
+        {
+          "name": "RDAYCAP",
+          "type": "buyget",
+          "buy_handles": [
+            "classic-tee"
+          ],
+          "buy_min_qty": 2,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 50,
+          "promise": "Buy 2 Classic Tees, get a Canvas Cap at 50% off"
+        },
+        {
+          "name": "RDAYACC10",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 10,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3",
+            "tote-bag"
+          ],
+          "promise": "10% off Sport Socks and Tote Bags"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "occasion": "Republic Day",
+      "banner": "Republic Day Grand Sale: up to 17% off with combo deals",
+      "max_discount_pct": 17,
+      "promotions": [
+        {
+          "name": "RDAY5",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 5,
+          "allocation": "across",
+          "promise": "5% off your entire order (Gift Wrap excluded)"
+        },
+        {
+          "name": "RDAYSOCKS",
+          "type": "buyget",
+          "buy_handles": [
+            "runner-sneakers"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy Runner Sneakers, get a Sport Socks 3-pack free (add the socks to your cart)"
+        },
+        {
+          "name": "RDAY260",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 260,
+          "allocation": "across",
+          "min_item_subtotal": 4799,
+          "promise": "Extra ₹260 off on orders above ₹3,999 (applies automatically when your cart is ₹4,799 or more before discounts)"
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "occasion": "Back to College",
+      "banner": "Back to College: up to 15% off Tees and Totes",
+      "max_discount_pct": 15,
+      "promotions": [
+        {
+          "name": "BTC15",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 15,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee",
+            "tote-bag"
+          ],
+          "promise": "15% off Classic Tees and Tote Bags"
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "occasion": "Back to College",
+      "banner": "Back to College Bundle: up to 13% off with a free Tote Bag combo",
+      "max_discount_pct": 13,
+      "promotions": [
+        {
+          "name": "BTCTOTE",
+          "type": "buyget",
+          "buy_handles": [
+            "classic-tee"
+          ],
+          "buy_min_qty": 2,
+          "target_handles": [
+            "tote-bag"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy 2 Classic Tees, get a Tote Bag free (add the Tote Bag to your cart)"
+        },
+        {
+          "name": "BTCCAP10",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 10,
+          "allocation": "across",
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "promise": "10% off Canvas Caps"
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "occasion": "Back to College",
+      "banner": "Campus Kit Sale: up to 20% off",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "BTCAPP5",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 5,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee",
+            "zip-hoodie"
+          ],
+          "promise": "5% off Classic Tees and Zip Hoodies"
+        },
+        {
+          "name": "BTCCAP",
+          "type": "buyget",
+          "buy_handles": [
+            "zip-hoodie"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 50,
+          "promise": "Buy a Zip Hoodie, get a Canvas Cap at 50% off"
+        },
+        {
+          "name": "BTCSOCKS",
+          "type": "buyget",
+          "buy_handles": [
+            "classic-tee"
+          ],
+          "buy_min_qty": 2,
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 50,
+          "promise": "Buy 2 Classic Tees, get a Sport Socks 3-pack at 50% off"
+        },
+        {
+          "name": "BTC150",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 150,
+          "allocation": "across",
+          "min_item_subtotal": 3099,
+          "promise": "Extra ₹150 off on orders above ₹2,499 (applies automatically when your cart is ₹3,099 or more before discounts)"
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "occasion": "Monsoon",
+      "banner": "Monsoon Sale: up to 10% off Zip Hoodies and Runner Sneakers",
+      "max_discount_pct": 10,
+      "promotions": [
+        {
+          "name": "MONSOON10",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 10,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie",
+            "runner-sneakers"
+          ],
+          "promise": "10% off Zip Hoodies and Runner Sneakers"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "occasion": "Monsoon",
+      "banner": "Monsoon Flat Deals: up to 10% off",
+      "max_discount_pct": 10,
+      "promotions": [
+        {
+          "name": "MONSHOE",
+          "type": "standard",
+          "target": "items",
+          "method": "fixed",
+          "value": 349,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "Flat ₹349 off one pair of Runner Sneakers"
+        },
+        {
+          "name": "MONHOOD",
+          "type": "standard",
+          "target": "items",
+          "method": "fixed",
+          "value": 199,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "Flat ₹199 off one Zip Hoodie"
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "occasion": "Monsoon",
+      "banner": "Monsoon Mega Drop: up to 19% off",
+      "max_discount_pct": 19,
+      "promotions": [
+        {
+          "name": "MONSOON5",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 5,
+          "allocation": "across",
+          "promise": "5% off your entire order (Gift Wrap excluded)"
+        },
+        {
+          "name": "MONCAP",
+          "type": "buyget",
+          "buy_handles": [
+            "runner-sneakers"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy Runner Sneakers, get a Canvas Cap free (add the cap to your cart)"
+        },
+        {
+          "name": "MON300",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 300,
+          "allocation": "across",
+          "min_item_subtotal": 5999,
+          "promise": "Extra ₹300 off on orders above ₹4,999 (applies automatically when your cart is ₹5,999 or more before discounts)"
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "occasion": "Wedding Season",
+      "banner": "Wedding Season Sale: up to 12% off sitewide",
+      "max_discount_pct": 12,
+      "promotions": [
+        {
+          "name": "WED12",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 12,
+          "allocation": "across",
+          "promise": "12% off your entire order (Gift Wrap excluded)"
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "occasion": "Wedding Season",
+      "banner": "Wedding Gifting: up to 14% off with a free Tote Bag combo",
+      "max_discount_pct": 14,
+      "promotions": [
+        {
+          "name": "WEDTOTE",
+          "type": "buyget",
+          "buy_handles": [
+            "classic-tee",
+            "zip-hoodie"
+          ],
+          "buy_min_qty": 2,
+          "target_handles": [
+            "tote-bag"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy any 2 Classic Tees or Zip Hoodies, get a Tote Bag free (add the Tote Bag to your cart)"
+        },
+        {
+          "name": "WEDHOOD10",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 10,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "10% off Zip Hoodies"
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "occasion": "Wedding Season",
+      "banner": "Shaadi Season Specials: up to 18% off",
+      "max_discount_pct": 18,
+      "promotions": [
+        {
+          "name": "WEDAPP5",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 5,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee",
+            "zip-hoodie"
+          ],
+          "promise": "5% off Classic Tees and Zip Hoodies"
+        },
+        {
+          "name": "WEDSHOE8",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 8,
+          "allocation": "across",
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "8% off Runner Sneakers"
+        },
+        {
+          "name": "WEDCAP",
+          "type": "buyget",
+          "buy_handles": [
+            "zip-hoodie"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 50,
+          "promise": "Buy a Zip Hoodie, get a Canvas Cap at 50% off"
+        },
+        {
+          "name": "WED250",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 250,
+          "allocation": "across",
+          "min_item_subtotal": 4899,
+          "promise": "Extra ₹250 off on orders above ₹3,999 (applies automatically when your cart is ₹4,899 or more before discounts)"
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "occasion": "Flash Friday",
+      "banner": "Flash Friday: up to 20% off Zip Hoodies",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "FLASHHOOD20",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "20% off Zip Hoodies"
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "occasion": "Flash Friday",
+      "banner": "Flash Friday: up to 15% off everything",
+      "max_discount_pct": 15,
+      "promotions": [
+        {
+          "name": "FLASH15",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 15,
+          "allocation": "across",
+          "promise": "15% off your entire order (Gift Wrap excluded)"
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "occasion": "Flash Friday",
+      "banner": "Flash Friday Frenzy: up to 19% off",
+      "max_discount_pct": 19,
+      "promotions": [
+        {
+          "name": "FLASHAPP12",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 12,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee",
+            "zip-hoodie"
+          ],
+          "promise": "12% off Classic Tees and Zip Hoodies"
+        },
+        {
+          "name": "FLASHCAP",
+          "type": "buyget",
+          "buy_handles": [
+            "runner-sneakers"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy Runner Sneakers, get a Canvas Cap free (add the cap to your cart)"
+        },
+        {
+          "name": "FLASH250",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 250,
+          "allocation": "across",
+          "min_item_subtotal": 3699,
+          "promise": "Extra ₹250 off on orders above ₹2,999 (applies automatically when your cart is ₹3,699 or more before discounts)"
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "occasion": "Clearance",
+      "banner": "Clearance: up to 20% off Sport Socks and Tote Bags",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "CLRACC20",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3",
+            "tote-bag"
+          ],
+          "promise": "20% off Sport Socks and Tote Bags"
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "occasion": "Clearance",
+      "banner": "Clearance: up to 20% off everything",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "CLEAR20",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "across",
+          "promise": "20% off your entire order (Gift Wrap excluded)"
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "occasion": "Clearance",
+      "banner": "Clearance Countdown: up to 20% off",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "CLEAR10",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 10,
+          "allocation": "across",
+          "promise": "10% off your entire order (Gift Wrap excluded)"
+        },
+        {
+          "name": "CLRACC5",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 5,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3",
+            "canvas-cap",
+            "tote-bag"
+          ],
+          "promise": "Extra 5% off Sport Socks, Canvas Caps and Tote Bags"
+        },
+        {
+          "name": "CLEAR200",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 200,
+          "allocation": "across",
+          "min_item_subtotal": 4499,
+          "promise": "Extra ₹200 off on orders above ₹3,499 (applies automatically when your cart is ₹4,499 or more before discounts)"
+        }
+      ]
+    }
+  ]
+}
