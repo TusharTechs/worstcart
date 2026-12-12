@@ -1,0 +1,88 @@
+# WorstCart
+
+**Find the cart where your sale loses money or breaks its promise, then prove it on a real checkout.**
+
+Merchants (and now AI agents) stack discounts: "10% off everything", "₹300 off above ₹999", "socks 50% off",
+"buy 2 get 1 free". Each rule looks fine alone. Together they create carts nobody tested. WorstCart searches
+them and returns the **exact cart**: what it is, what the shopper pays, and how much you lose.
+
+Paste the demo Diwali sale and in under a second you get:
+
+- **3 sock packs + 1 tote** → the shopper pays ₹383.52 for goods that cost ₹395: **₹11.48 below cost**.
+- **1 tee + 2 sock packs** → the "₹300 off above ₹999" offer pays out on a ₹521.79 order.
+- **1 sock pack** → 55% off on a banner that promised "up to 50%".
+
+Press **Replay on the real checkout**: WorstCart creates the same promotions on a live Medusa 2.23.2 store,
+checks out that cart through Medusa's own Store API, and shows the charged total next to its prediction (they
+match to 13 decimal places). Then **Propose fixes** returns ranked edits, each re-proved by the same search, for
+example *"Remove FLAT300 + exclude socks from the 10% sitewide offer: keeps 64% of everyday-basket savings, passes every check."*
+
+## Why trust it
+
+| Claim | Evidence | Reproduce |
+|---|---|---|
+| WorstCart prices carts exactly like Medusa | **1,000 / 1,000** random carts over 50 random sales match live Medusa 2.23.2 (95% CI 99.6–100%) | `python -m worstcart.fidelity` |
+| It finds real engine bugs, not just ours | Blind 480-cart runs on two real releases find **5 of 6** known Medusa promotion bugs: 3 fixed ones vanish on the fixed release, 2 are still open in 2.23.2, 1 missed | [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
+| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` |
+| "No violation" means something | Every verdict states its bounds: every cart up to 8 items over all product classes, plus a deep search up to 200 items | shown under every result |
+
+## How it works
+
+1. **Read the sale.** Claude turns the brief into exact promotion objects and the promises to check
+   (structured outputs). With no API key, a built-in pattern reader does it. Unit costs are never sent to the AI.
+2. **Model the checkout exactly.** `worstcart/medusa_profile.py` re-implements Medusa's promotion order,
+   allocation and buy-get logic in exact fractions, including its quirks (a ₹300 fixed discount runs before a
+   50% one because Medusa sorts by raw value; totals aren't rounded to paise).
+3. **Search carts.** Products with identical behaviour collapse into classes; every class mix up to K items is
+   tried, with line splits, then a deep search up to 200 items. Checks: margin floor, below-cost orders,
+   minimum-spend paid below the minimum, discount larger than the banner promise, negative lines,
+   non-discountable items discounted, whole-paise totals.
+4. **Prove it.** The referee creates the promotions on Medusa through the Admin API, prices the cart through the
+   Store API, and deactivates them again.
+5. **Fix it.** Candidate edits (remove, lower, add a minimum, cap quantity, exclude a product) are searched and
+   each survivor is re-verified. Fixes are ranked by how much everyday-basket discount they keep.
+
+## For AI agents (MCP)
+
+WorstCart is an MCP server, so an agent can check a sale before it launches it.
+
+| Tool | What it does |
+|---|---|
+| `verify_promotion` | brief or promotions → verdict, smallest and worst carts |
+| `propose_fixes` | verified, ranked edits for a failed run |
+| `replay_on_checkout` | price the failing cart on live Medusa |
+| `create_promotion` | creates the promotions **only if** verification passes; otherwise returns the blocking cart |
+
+Local (stdio): `python -m worstcart.mcp_server`. Remote: streamable HTTP at `/mcp/` on the web app.
+
+## Run it
+
+**Everything in Docker (one VM):**
+```bash
+cp .env.example .env    # replace each value, e.g. openssl rand -hex 32
+docker compose up -d --build
+```
+Open `http://<host>:8080`. First boot seeds the synthetic store and creates a random-password admin; the
+password lives only in the private `shared` volume. Medusa, Postgres and Redis publish no ports.
+
+**Development:**
+```bash
+docker compose -f docker-compose.dev.yml up -d                  # Postgres + Redis
+cd medusa && yarn install && npx medusa db:migrate && npx medusa exec ./src/scripts/seed-worstcart.ts
+npx medusa user -e admin@worstcart.local -p <a-password>        # add admin_email/admin_password to medusa/.worstcart-store.json
+npx medusa develop                                              # port 9000
+uv sync && uv run uvicorn worstcart.app:app --port 8080         # from the repo root
+```
+
+## Limits (stated plainly)
+
+- WorstCart models Medusa's standard and buy-get promotions on items and orders. Shipping promotions,
+  campaign budgets, tax-inclusive promotions and multi-currency are not modelled yet.
+- Verdicts are exact inside their stated bounds, not proofs over every possible cart.
+- The pattern reader handles common brief phrasings; unusual wording needs the Claude reader or exact promotions.
+- The demo store, products, prices and costs are **synthetic** (made up). No real merchant data is used.
+
+## Licences
+
+WorstCart code: MIT. Medusa (`medusa/`, from `medusajs/medusa-starter-default`) is MIT-licensed by Medusa.
+WorstCart is not affiliated with or endorsed by Medusa.

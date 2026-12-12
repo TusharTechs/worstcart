@@ -105,6 +105,8 @@ def check(brief: str | None = None, promotions: list[dict] | None = None, spec: 
         "seconds": round(time.time() - t0, 2),
     }
     RUNS[run_id] = {"promos": promos, "spec": sp, "result": out}
+    while len(RUNS) > 500:  # keep memory bounded on a public demo
+        RUNS.pop(next(iter(RUNS)))
     return out
 
 

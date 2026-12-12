@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
-from contextlib import asynccontextmanager
+import os
+import threading
+from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from typing import Any, Optional
 
@@ -30,6 +32,21 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="WorstCart", lifespan=lifespan)
 app.mount("/mcp", mcp_app)
 app.mount("/static", StaticFiles(directory=WEB), name="static")
+
+
+JOBS = threading.BoundedSemaphore(int(os.environ.get("WORSTCART_MAX_JOBS", "2")))
+MAX_BRIEF = 4000
+MAX_PROMOS = 8
+
+
+@contextmanager
+def job():
+    if not JOBS.acquire(blocking=False):
+        raise HTTPException(429, "WorstCart is busy with other searches; try again in a few seconds")
+    try:
+        yield
+    finally:
+        JOBS.release()
 
 
 class CheckIn(BaseModel):
@@ -83,7 +100,10 @@ def stats():
 def check(body: CheckIn):
     if not body.brief and body.promotions is None:
         raise HTTPException(400, "Give a sale brief or promotions")
-    return service.check(brief=body.brief, promotions=body.promotions, spec=body.spec)
+    if (body.brief and len(body.brief) > MAX_BRIEF) or (body.promotions and len(body.promotions) > MAX_PROMOS):
+        raise HTTPException(413, f"Keep the brief under {MAX_BRIEF} characters and {MAX_PROMOS} promotions")
+    with job():
+        return service.check(brief=body.brief, promotions=body.promotions, spec=body.spec)
 
 
 @app.post("/api/replay")
@@ -98,6 +118,8 @@ def replay(body: ReplayIn):
 
 @app.post("/api/replay-cart")
 def replay_cart(body: ReplayCartIn):
+    if len(body.promotions) > MAX_PROMOS or sum(body.cart.values()) > 200 or any(q < 0 for q in body.cart.values()):
+        raise HTTPException(413, "Cart or promotion list too large")
     return service.replay(body.promotions, body.cart)
 
 
@@ -105,4 +127,5 @@ def replay_cart(body: ReplayCartIn):
 def fixes(body: FixIn):
     if body.run_id not in service.RUNS:
         raise HTTPException(404, "Run expired; check the sale again")
-    return service.fixes(run_id=body.run_id)
+    with job():
+        return service.fixes(run_id=body.run_id)

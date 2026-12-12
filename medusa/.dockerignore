@@ -1,0 +1,5 @@
+node_modules
+.medusa
+.env
+.env.*
+.worstcart-store.json

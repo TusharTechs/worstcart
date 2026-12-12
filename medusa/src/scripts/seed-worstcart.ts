@@ -124,6 +124,6 @@ export default async function seedWorstCart({ container }: ExecArgs) {
       collection_id: p.collection_id,
     })),
   }
-  writeFileSync(".worstcart-store.json", JSON.stringify(out, null, 2))
+  writeFileSync(process.env.WORSTCART_STORE_FILE || ".worstcart-store.json", JSON.stringify(out, null, 2))
   logger.info(`WorstCart synthetic store seeded: ${products.length} products, region ${region.id}`)
 }
