@@ -12,9 +12,10 @@ RUN node .yarn/releases/yarn-4.12.0.cjs install --immutable
 COPY medusa/ ./
 RUN npx medusa build && ln -s /srv/medusa/node_modules .medusa/server/node_modules
 WORKDIR /srv/app
-RUN python3 -m venv /srv/venv && /srv/venv/bin/pip install --no-cache-dir "httpx>=0.27" "fastapi>=0.110" "uvicorn[standard]>=0.29" "pydantic>=2.7" "anthropic>=0.40" "mcp>=1.2"
+RUN python3 -m venv /srv/venv && /srv/venv/bin/pip install --no-cache-dir "httpx>=0.27" "fastapi>=0.110" "uvicorn[standard]>=0.29" "pydantic>=2.7" "anthropic>=0.40" "mcp==2.3.0"
 COPY worstcart ./worstcart
 COPY results ./results
+COPY study/agent_demo ./study/agent_demo
 COPY deploy/single/start.sh /usr/local/bin/worstcart-start
 RUN chmod +x /usr/local/bin/worstcart-start && mkdir -p /data && chown -R node:node /data /srv
 USER node
