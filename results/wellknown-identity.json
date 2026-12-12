@@ -1,0 +1,103 @@
+{
+ "what": "Live check of WorstCart's create_promotion gate deciding with Wellknown's public index (GET /api/v1/agents/{id}). Fixes created on the demo Medusa store were switched off right after.",
+ "checked_at": "2026-12-12T17:05:02+00:00",
+ "rows": [
+  {
+   "case": "made-up id",
+   "policy": "verify-if-given",
+   "agent_id": "ag_madeup000000",
+   "created": false,
+   "verdict": "NOT AUTHORISED",
+   "identity_reason": "'ag_madeup000000' is not a Wellknown record; an agent may not claim an identity it does not have",
+   "wellknown_record": {
+    "query": "ag_madeup000000",
+    "found": false
+   },
+   "receipt_requester": {
+    "agentId": "ag_unlisted",
+    "name": "mcp-client"
+   },
+   "receipt_valid": true
+  },
+  {
+   "case": "real listed agent, verified fix",
+   "policy": "verify-if-given",
+   "agent_id": "ag_qvq4cp95p7nz",
+   "created": true,
+   "verdict": "NO VIOLATION within bounds",
+   "identity_reason": "mcp-postgres-server (ag_qvq4cp95p7nz) found on Wellknown, unclaimed",
+   "wellknown_record": {
+    "query": "ag_qvq4cp95p7nz",
+    "found": true,
+    "id": "ag_qvq4cp95p7nz",
+    "handle": "mcp-postgres-server",
+    "kind": "mcp_server",
+    "claimed": false,
+    "status": "unknown"
+   },
+   "receipt_requester": {
+    "agentId": "ag_qvq4cp95p7nz",
+    "name": "mcp-postgres-server"
+   },
+   "receipt_valid": true
+  },
+  {
+   "case": "real listed agent, failing sale",
+   "policy": "verify-if-given",
+   "agent_id": "ag_qvq4cp95p7nz",
+   "created": false,
+   "verdict": "VIOLATION",
+   "identity_reason": "mcp-postgres-server (ag_qvq4cp95p7nz) found on Wellknown, unclaimed",
+   "wellknown_record": {
+    "query": "ag_qvq4cp95p7nz",
+    "found": true,
+    "id": "ag_qvq4cp95p7nz",
+    "handle": "mcp-postgres-server",
+    "kind": "mcp_server",
+    "claimed": false,
+    "status": "unknown"
+   },
+   "receipt_requester": {
+    "agentId": "ag_qvq4cp95p7nz",
+    "name": "mcp-postgres-server"
+   },
+   "receipt_valid": true
+  },
+  {
+   "case": "real but unclaimed agent, owner requires claimed",
+   "policy": "claimed",
+   "agent_id": "ag_qvq4cp95p7nz",
+   "created": false,
+   "verdict": "NOT AUTHORISED",
+   "identity_reason": "store policy 'claimed': mcp-postgres-server (ag_qvq4cp95p7nz) has not proven ownership on Wellknown",
+   "wellknown_record": {
+    "query": "ag_qvq4cp95p7nz",
+    "found": true,
+    "id": "ag_qvq4cp95p7nz",
+    "handle": "mcp-postgres-server",
+    "kind": "mcp_server",
+    "claimed": false,
+    "status": "unknown"
+   },
+   "receipt_requester": {
+    "agentId": "ag_qvq4cp95p7nz",
+    "name": "mcp-postgres-server"
+   },
+   "receipt_valid": true
+  },
+  {
+   "case": "anonymous, owner requires listed",
+   "policy": "listed",
+   "agent_id": null,
+   "created": false,
+   "verdict": "NOT AUTHORISED",
+   "identity_reason": "store policy 'listed': pass agent_id, your Wellknown record id (ag_...) or handle",
+   "wellknown_record": null,
+   "receipt_requester": {
+    "agentId": "ag_unlisted",
+    "name": "mcp-client"
+   },
+   "receipt_valid": true
+  }
+ ]
+}

@@ -41,6 +41,17 @@ Medusa (exact match), took a verified fix from `propose_fixes`, and launched the
 `create_promotion`, which re-checked it first. It then told the owner which store copy to change.
 Its first run ([transcript](study/agent_demo/transcript-run1.json)) found two bugs in WorstCart itself, both fixed.
 
+## Who may launch a sale: Wellknown identity, checked at decision time
+
+An agent calling `create_promotion` can pass `agent_id`, its [Wellknown](https://wellknown.network) record id or
+handle. WorstCart looks it up live on Wellknown's public index while deciding, and applies the store owner's
+`WORSTCART_AGENT_POLICY`: `verify-if-given` (default: a named identity must be real), `listed` (only agents with
+a Wellknown record), `claimed` (only agents whose ownership is proven), or `off`. If Wellknown can't be reached,
+a named identity is refused rather than guessed. The record id goes into the signed receipt as the requester.
+Checked live ([`results/wellknown-identity.json`](results/wellknown-identity.json)): a made-up id is refused; a real
+listed agent launches a verified fix but not the failing sale; the same agent is refused when the owner requires
+claimed agents; an anonymous caller is refused under `listed`.
+
 ## Signed decisions, in Wellknown's receipt format
 
 Every gate decision (`verify_promotion`, `create_promotion`, refusals included) returns a receipt in

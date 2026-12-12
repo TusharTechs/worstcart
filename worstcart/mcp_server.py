@@ -15,7 +15,7 @@ from typing import Any, Optional
 
 from mcp.server.mcpserver import MCPServer
 
-from . import receipts, service
+from . import identity, receipts, service
 
 mcp = MCPServer(
     name="worstcart",
@@ -27,10 +27,10 @@ mcp = MCPServer(
 )
 
 
-def _signed(result: dict, what: str, task_input: dict, requester: str, t0: str) -> dict:
+def _signed(result: dict, what: str, task_input: dict, requester: str, t0: str, requester_id: str | None = None) -> dict:
     """Attach a signed decision receipt (Wellknown v1 format). Never lets signing break the gate itself."""
     try:
-        result["receipt"] = receipts.issue(what, task_input, receipts.decision_of(result), requester, t0)
+        result["receipt"] = receipts.issue(what, task_input, receipts.decision_of(result), requester, t0, requester_id)
     except Exception as e:  # pragma: no cover
         result["receipt_error"] = str(e)[:200]
     return result
@@ -90,19 +90,33 @@ def replay_on_checkout(run_id: str, check: str = "margin_floor") -> dict:
 
 @mcp.tool()
 def create_promotion(promotions: list[dict[str, Any]], run_id: Optional[str] = None,
-                     margin_floor_pct: Optional[float] = None, max_discount_pct: Optional[float] = None) -> dict:
+                     margin_floor_pct: Optional[float] = None, max_discount_pct: Optional[float] = None,
+                     agent_id: Optional[str] = None) -> dict:
     """Create promotions on the store. Re-runs verification first and refuses if any merchant or shopper check fails.
     Pass the run_id from verify_promotion so the same owner rules (margin floor, banner promise, minimum spend) apply;
     promotions are exact objects (promotions_json from verify_promotion, or a fix's promotions from propose_fixes).
-    Every decision, refusal included, comes with a signed receipt."""
-    return _create(promotions, run_id, margin_floor_pct, max_discount_pct, "mcp-client")
+    agent_id: your Wellknown record id (ag_...) or handle, if you have one. It is looked up live on Wellknown; a
+    name that is not a real record is refused, and the store owner may require a listed or claimed agent.
+    Every decision, refusals included, comes with a signed receipt naming you."""
+    return _create(promotions, run_id, margin_floor_pct, max_discount_pct, "mcp-client", agent_id)
 
 
-def _create(promotions, run_id, margin_floor_pct, max_discount_pct, requester: str) -> dict:
+def _create(promotions, run_id, margin_floor_pct, max_discount_pct, requester: str, agent_id: str | None = None) -> dict:
     t0 = receipts._now()
-    r = _create_unsigned(promotions, run_id, margin_floor_pct, max_discount_pct)
-    rules = r.pop("_rules", None)
-    return _signed(r, "create_promotion", {"promotions": promotions, "rules": rules}, requester, t0)
+    who = identity.decide(agent_id)
+    rec = who.get("record") or {}
+    if rec.get("handle"):
+        requester = rec["handle"]
+    if not who["allowed"]:
+        r = {"created": False, "verdict": "NOT AUTHORISED", "reason": f"Blocked by WorstCart: {who['reason']}",
+             "identity": who}
+        rules = None
+    else:
+        r = _create_unsigned(promotions, run_id, margin_floor_pct, max_discount_pct)
+        r["identity"] = who
+        rules = r.pop("_rules", None)
+    return _signed(r, "create_promotion", {"promotions": promotions, "rules": rules, "agent_id": agent_id},
+                   requester, t0, rec.get("id"))
 
 
 def _create_unsigned(promotions, run_id, margin_floor_pct, max_discount_pct) -> dict:

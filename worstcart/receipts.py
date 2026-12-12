@@ -71,14 +71,15 @@ def _now() -> str:
 
 
 def issue(description: str, task_input: dict, decision: dict, requester: str = "anonymous",
-          requested_at: str | None = None) -> dict:
+          requested_at: str | None = None, requester_id: str | None = None) -> dict:
     """Sign a receipt for one gate decision. outcome is the task's outcome (the check ran), not the verdict."""
     body = {
         "version": "1",
         "nonce": secrets.token_urlsafe(12),
         "task": {"description": description[:200], "capability": CAPABILITY,
                  "inputHash": sha256(task_input), "outputHash": sha256(decision)},
-        "requester": {"agentId": "ag_unlisted", "name": requester[:80]},
+        "requester": {"agentId": requester_id if (requester_id or "").startswith("ag_") else "ag_unlisted",
+                      "name": requester[:80]},
         "provider": {"agentId": PROVIDER_ID},  # Wellknown's schema has no provider.name; extra fields change the hash
         "timeline": {"requestedAt": requested_at or _now(), "completedAt": _now()},
         "outcome": "completed",
@@ -105,5 +106,5 @@ def verify(receipt: dict, public_key_b64u: str | None = None) -> bool:
 
 def decision_of(result: dict) -> dict:
     """The part of a gate result the receipt commits to: the decision and what it was based on."""
-    keep = ("verdict", "created", "codes", "bounds", "reason", "problems", "error", "run_id")
+    keep = ("verdict", "created", "codes", "bounds", "reason", "problems", "error", "run_id", "identity")
     return {k: result[k] for k in keep if k in result}
