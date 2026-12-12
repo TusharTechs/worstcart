@@ -74,10 +74,12 @@ class Referee:
             "value": _num(promo.value),
             "currency_code": "inr",
         }
-        if promo.target != "order" or promo.type == "buyget":
-            am["allocation"] = promo.allocation
-        else:
+        if promo.type == "buyget":
+            am["allocation"] = "each"
+        elif promo.target == "order":
             am["allocation"] = "across"
+        else:
+            am["allocation"] = promo.allocation
         if promo.max_quantity is not None:
             am["max_quantity"] = promo.max_quantity
         if promo.target_handles is not None:

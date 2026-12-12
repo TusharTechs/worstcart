@@ -1,0 +1,1620 @@
+{
+ "summary": {
+  "agree": 100,
+  "n": 100,
+  "rate": 1.0,
+  "wilson95": [
+   0.963,
+   1.0
+  ],
+  "seed": 1,
+  "configs": 10,
+  "carts_per_config": 10,
+  "seconds": 11.2,
+  "medusa_version": "2.23.2",
+  "buyget_included": true
+ },
+ "rows": [
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "tote-bag": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "447",
+   "model_total": "447.0"
+  },
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "tote-bag": 1,
+    "sport-socks-3": 3,
+    "canvas-cap": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "4335/4",
+   "model_total": "1083.75"
+  },
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "classic-tee": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "4491/2",
+   "model_total": "2245.5"
+  },
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "10497",
+   "model_total": "10497.0"
+  },
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 1,
+    "tote-bag": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "12285/4",
+   "model_total": "3071.25"
+  },
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "gift-wrap": 4,
+    "runner-sneakers": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "10693",
+   "model_total": "10693.0"
+  },
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 6,
+    "sport-socks-3": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "9444",
+   "model_total": "9444.0"
+  },
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 2,
+    "classic-tee": 6,
+    "runner-sneakers": 6,
+    "tote-bag": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "64305/4",
+   "model_total": "16076.25"
+  },
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "tote-bag": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1341/4",
+   "model_total": "335.25"
+  },
+  {
+   "config": 0,
+   "promos": [
+    "P0BU: buy 1 of [classic-tee, runner-sneakers], get 2 of [runner-sneakers, tote-bag] 50% off",
+    "P1OR: 25% off on the order (across)"
+   ],
+   "cart": {
+    "canvas-cap": 3,
+    "tote-bag": 5,
+    "sport-socks-3": 4,
+    "zip-hoodie": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "39399/4",
+   "model_total": "9849.75"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "gift-wrap": 5,
+    "zip-hoodie": 4,
+    "canvas-cap": 4,
+    "sport-socks-3": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "543",
+   "model_total": "543.0"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "zip-hoodie": 4,
+    "classic-tee": 5,
+    "canvas-cap": 1,
+    "gift-wrap": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "4691",
+   "model_total": "4691.0"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "canvas-cap": 2,
+    "gift-wrap": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "847",
+   "model_total": "847.0"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "classic-tee": 1,
+    "tote-bag": 1,
+    "gift-wrap": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "844",
+   "model_total": "844.0"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "gift-wrap": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "147",
+   "model_total": "147.0"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "zip-hoodie": 5,
+    "classic-tee": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "10693",
+   "model_total": "10693.0"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "zip-hoodie": 2,
+    "classic-tee": 3,
+    "sport-socks-3": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "6690",
+   "model_total": "6690.0"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "tote-bag": 6,
+    "zip-hoodie": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "594",
+   "model_total": "594.0"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "runner-sneakers": 4,
+    "tote-bag": 4,
+    "zip-hoodie": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "15844",
+   "model_total": "15844.0"
+  },
+  {
+   "config": 1,
+   "promos": [
+    "P0BU: buy 1 of [gift-wrap, runner-sneakers, tote-bag], get 3 of [sport-socks-3, zip-hoodie, canvas-cap] free",
+    "P1BU: buy 3 of [classic-tee, runner-sneakers, gift-wrap], get 3 of [tote-bag, canvas-cap] free",
+    "P2OR: \u20b9300 off on the order when items \u2265 \u20b9999 (across)",
+    "P3BU: buy 2 of [classic-tee, runner-sneakers, canvas-cap], get 3 of [canvas-cap] 50% off"
+   ],
+   "cart": {
+    "zip-hoodie": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "7696",
+   "model_total": "7696.0"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "classic-tee": 2,
+    "tote-bag": 1,
+    "zip-hoodie": 3,
+    "sport-socks-3": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "23772/5",
+   "model_total": "4754.4"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "zip-hoodie": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "20988/5",
+   "model_total": "4197.6"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "runner-sneakers": 3,
+    "canvas-cap": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "9036",
+   "model_total": "9036.0"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "canvas-cap": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1596/5",
+   "model_total": "319.2"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "canvas-cap": 2,
+    "runner-sneakers": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "87168/5",
+   "model_total": "17433.6"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "runner-sneakers": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "27992/5",
+   "model_total": "5598.4"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "classic-tee": 6,
+    "sport-socks-3": 4,
+    "canvas-cap": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "12346/5",
+   "model_total": "2469.2"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "runner-sneakers": 6,
+    "classic-tee": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "17592",
+   "model_total": "17592.0"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "canvas-cap": 3,
+    "runner-sneakers": 5,
+    "classic-tee": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "78752/5",
+   "model_total": "15750.4"
+  },
+  {
+   "config": 2,
+   "promos": [
+    "P0IT: \u20b9250 off on classic-tee, sport-socks-3, zip-hoodie when items \u2265 \u20b91499 (each, max 10 units)",
+    "P1OR: 20% off on the order (across)",
+    "P2BU: buy 2 of [gift-wrap, tote-bag, canvas-cap], get 3 of [sport-socks-3, canvas-cap] 50% off"
+   ],
+   "cart": {
+    "classic-tee": 3,
+    "sport-socks-3": 5,
+    "tote-bag": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "836",
+   "model_total": "836.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 3,
+    "gift-wrap": 2,
+    "classic-tee": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "8340",
+   "model_total": "8340.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "sport-socks-3": 3,
+    "canvas-cap": 1,
+    "tote-bag": 4,
+    "classic-tee": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2141",
+   "model_total": "2141.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "gift-wrap": 1,
+    "sport-socks-3": 5,
+    "tote-bag": 5,
+    "zip-hoodie": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "10035",
+   "model_total": "10035.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "canvas-cap": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1795",
+   "model_total": "1795.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "canvas-cap": 3,
+    "classic-tee": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2469",
+   "model_total": "2469.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "canvas-cap": 4,
+    "gift-wrap": 3,
+    "classic-tee": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2017",
+   "model_total": "2017.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "gift-wrap": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "147",
+   "model_total": "147.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "canvas-cap": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2194",
+   "model_total": "2194.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "classic-tee": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1771",
+   "model_total": "1771.0"
+  },
+  {
+   "config": 3,
+   "promos": [
+    "P0IT: \u20b9250 off on gift-wrap (across)",
+    "P1IT: \u20b925 off on classic-tee, sport-socks-3, zip-hoodie (each, max 1 units)",
+    "P2OR: \u20b9200 off on the order (across)"
+   ],
+   "cart": {
+    "gift-wrap": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "49",
+   "model_total": "49.0"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "gift-wrap": 6,
+    "canvas-cap": 4,
+    "zip-hoodie": 3,
+    "tote-bag": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "32038/5",
+   "model_total": "6407.6"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "tote-bag": 1,
+    "zip-hoodie": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "16383999999999999/10000000000000",
+   "model_total": "1638.4"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "gift-wrap": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "147",
+   "model_total": "147.0"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 4,
+    "gift-wrap": 1,
+    "zip-hoodie": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "12765",
+   "model_total": "12765.0"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "canvas-cap": 3,
+    "runner-sneakers": 2,
+    "classic-tee": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "8472",
+   "model_total": "8472.0"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "tote-bag": 5,
+    "zip-hoodie": 2,
+    "gift-wrap": 3,
+    "sport-socks-3": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "21699/5",
+   "model_total": "4339.8"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 3,
+    "classic-tee": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "25584/5",
+   "model_total": "5116.8"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "classic-tee": 2,
+    "tote-bag": 4,
+    "canvas-cap": 3,
+    "zip-hoodie": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "3752",
+   "model_total": "3752.0"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "sport-socks-3": 3,
+    "zip-hoodie": 2,
+    "canvas-cap": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "23968/5",
+   "model_total": "4793.6"
+  },
+  {
+   "config": 4,
+   "promos": [
+    "P0OR: \u20b9100 off on the order (across)",
+    "P1OR: 20% off on the order (across)"
+   ],
+   "cart": {
+    "canvas-cap": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1516",
+   "model_total": "1516.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "tote-bag": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "149",
+   "model_total": "149.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "gift-wrap": 4,
+    "zip-hoodie": 2,
+    "runner-sneakers": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "7643",
+   "model_total": "7643.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "classic-tee": 2,
+    "canvas-cap": 2,
+    "sport-socks-3": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2344",
+   "model_total": "2344.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 5,
+    "classic-tee": 3,
+    "canvas-cap": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "12240",
+   "model_total": "12240.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "sport-socks-3": 6,
+    "canvas-cap": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2143",
+   "model_total": "2143.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "gift-wrap": 6,
+    "canvas-cap": 6,
+    "tote-bag": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2936",
+   "model_total": "2936.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 5,
+    "runner-sneakers": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "16943",
+   "model_total": "16943.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "tote-bag": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "844",
+   "model_total": "844.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 6,
+    "classic-tee": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "13940",
+   "model_total": "13940.0"
+  },
+  {
+   "config": 5,
+   "promos": [
+    "P0OR: \u20b950 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "canvas-cap": 5,
+    "zip-hoodie": 4,
+    "gift-wrap": 1,
+    "runner-sneakers": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "23986",
+   "model_total": "23986.0"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 6,
+    "canvas-cap": 2,
+    "tote-bag": 1,
+    "gift-wrap": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "12590",
+   "model_total": "12590.0"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "sport-socks-3": 3,
+    "canvas-cap": 3,
+    "gift-wrap": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "3777/2",
+   "model_total": "1888.5"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "gift-wrap": 2,
+    "canvas-cap": 6,
+    "zip-hoodie": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "27773/2",
+   "model_total": "13886.5"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "canvas-cap": 2,
+    "classic-tee": 2,
+    "tote-bag": 3,
+    "runner-sneakers": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "31279/2",
+   "model_total": "15639.5"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "canvas-cap": 1,
+    "tote-bag": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "695",
+   "model_total": "695.0"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "tote-bag": 5,
+    "gift-wrap": 2,
+    "zip-hoodie": 5,
+    "runner-sneakers": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "31432",
+   "model_total": "31432.0"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "canvas-cap": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "99",
+   "model_total": "99.0"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "tote-bag": 6,
+    "classic-tee": 1,
+    "zip-hoodie": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "4991",
+   "model_total": "4991.0"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "6598",
+   "model_total": "6598.0"
+  },
+  {
+   "config": 6,
+   "promos": [
+    "P0OR: \u20b9300 off on the order (across)",
+    "P1BU: buy 2 of [runner-sneakers, canvas-cap], get 1 of [sport-socks-3, canvas-cap] 50% off",
+    "P2OR: \u20b9100 off on the order when items \u2265 \u20b92999 (across)"
+   ],
+   "cart": {
+    "gift-wrap": 3,
+    "runner-sneakers": 4,
+    "tote-bag": 2,
+    "sport-socks-3": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "30773/2",
+   "model_total": "15386.5"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "tote-bag": 1,
+    "gift-wrap": 5,
+    "sport-socks-3": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1233/2",
+   "model_total": "616.5"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 5,
+    "canvas-cap": 3,
+    "zip-hoodie": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "20091",
+   "model_total": "20091.0"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "20394",
+   "model_total": "20394.0"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 3,
+    "gift-wrap": 6,
+    "canvas-cap": 6,
+    "runner-sneakers": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "42163/2",
+   "model_total": "21081.5"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "classic-tee": 2,
+    "tote-bag": 5,
+    "runner-sneakers": 1,
+    "canvas-cap": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "5839",
+   "model_total": "5839.0"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 5,
+    "canvas-cap": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "18491",
+   "model_total": "18491.0"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "tote-bag": 5,
+    "sport-socks-3": 6,
+    "runner-sneakers": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "15935",
+   "model_total": "15935.0"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 1,
+    "canvas-cap": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "3793",
+   "model_total": "3793.0"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "canvas-cap": 5,
+    "runner-sneakers": 5,
+    "tote-bag": 6,
+    "zip-hoodie": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "29779",
+   "model_total": "29779.0"
+  },
+  {
+   "config": 7,
+   "promos": [
+    "P0OR: \u20b9100 off on the order when items \u2265 \u20b9499 (across)",
+    "P1BU: buy 2 of [sport-socks-3, zip-hoodie, gift-wrap], get 1 of [zip-hoodie] 50% off",
+    "P2BU: buy 3 of [gift-wrap, sport-socks-3], get 1 of [zip-hoodie, runner-sneakers, tote-bag] 50% off",
+    "P3OR: \u20b9500 off on the order when items \u2265 \u20b9499 (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "20394",
+   "model_total": "20394.0"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "16491/5",
+   "model_total": "3298.2"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "gift-wrap": 2,
+    "tote-bag": 4,
+    "canvas-cap": 3,
+    "zip-hoodie": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1270393408928389/200000000000",
+   "model_total": "6351.967044641945"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 1,
+    "canvas-cap": 3
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "4196",
+   "model_total": "4196.0"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "tote-bag": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "245",
+   "model_total": "245.0"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "classic-tee": 1,
+    "zip-hoodie": 2,
+    "gift-wrap": 5,
+    "runner-sneakers": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "586812076026833/25000000000",
+   "model_total": "23472.48304107332"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "tote-bag": 4,
+    "classic-tee": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2092",
+   "model_total": "2092.0"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "canvas-cap": 5,
+    "zip-hoodie": 2,
+    "sport-socks-3": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "878412580791989/200000000000",
+   "model_total": "4392.062903959945"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "zip-hoodie": 6,
+    "classic-tee": 5,
+    "tote-bag": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "4959719203016317/500000000000",
+   "model_total": "9919.438406032634"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "runner-sneakers": 6,
+    "canvas-cap": 1,
+    "tote-bag": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "21191",
+   "model_total": "21191.0"
+  },
+  {
+   "config": 8,
+   "promos": [
+    "P0IT: 40% off on classic-tee, sport-socks-3, zip-hoodie (each, max 5 units)",
+    "P1OR: \u20b9500 off on the order (across)"
+   ],
+   "cart": {
+    "tote-bag": 3,
+    "gift-wrap": 3,
+    "canvas-cap": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2089",
+   "model_total": "2089.0"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "runner-sneakers": 2,
+    "sport-socks-3": 1,
+    "zip-hoodie": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "13110288226621737/1000000000000",
+   "model_total": "13110.288226621735"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "gift-wrap": 4,
+    "canvas-cap": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "2191",
+   "model_total": "2191.0"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "canvas-cap": 4,
+    "zip-hoodie": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "13137/2",
+   "model_total": "6568.5"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "sport-socks-3": 6,
+    "gift-wrap": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1093",
+   "model_total": "1093.0"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "zip-hoodie": 1,
+    "runner-sneakers": 6,
+    "sport-socks-3": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1112233674379159/50000000000",
+   "model_total": "22244.67348758318"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "classic-tee": 4,
+    "gift-wrap": 3,
+    "sport-socks-3": 4
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "1743",
+   "model_total": "1743.0"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "sport-socks-3": 1
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "299/2",
+   "model_total": "149.5"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "gift-wrap": 5
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "245",
+   "model_total": "245.0"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "gift-wrap": 2
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "98",
+   "model_total": "98.0"
+  },
+  {
+   "config": 9,
+   "promos": [
+    "P0IT: \u20b950 off on runner-sneakers, zip-hoodie (across)",
+    "P1IT: 50% off on classic-tee, sport-socks-3, zip-hoodie (each, max 10 units)"
+   ],
+   "cart": {
+    "runner-sneakers": 6
+   },
+   "agree": true,
+   "why": "",
+   "engine_total": "20944",
+   "model_total": "20944.0"
+  }
+ ]
+}
