@@ -10,3 +10,4 @@ node_modules/
 runs/
 bench/medusa-*/
 
+.worstcart-receipt-key.pem

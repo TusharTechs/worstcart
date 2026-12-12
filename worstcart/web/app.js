@@ -177,10 +177,11 @@ async function launch(promotions, el, btn) {
   btn.disabled = true; el.innerHTML = `<span class="spinner"></span> the gate re-checks every cart before creating anything…`;
   try {
     const o = await api("/api/gate", { run_id: RUN.run_id, promotions });
-    if (o.created) el.innerHTML = `<span class="replayres ok">✓ Gate passed: created on Medusa as ${esc(Object.values(o.codes).join(", "))}. ${esc(o.demo_note || "")}</span>`;
+    const rc = o.receipt ? ` <span class="muted" title="Wellknown Signed task receipts v1 · key at /.well-known/worstcart-receipt-key.json">· signed receipt ${esc(o.receipt.hash.slice(0, 12))}…</span>` : "";
+    if (o.created) el.innerHTML = `<span class="replayres ok">✓ Gate passed: created on Medusa as ${esc(Object.values(o.codes).join(", "))}. ${esc(o.demo_note || "")}</span>${rc}`;
     else {
       const p = (o.problems || [])[0] || {};
-      el.innerHTML = `<span class="replayres bad">✗ Refused by the gate. ${p.check ? `${esc(p.check)} — cart ${esc(JSON.stringify(p.smallest_cart))}: ${esc(p.smallest_cart_problem)}` : esc(o.error || (o.problems || []).join("; "))}</span>`;
+      el.innerHTML = `<span class="replayres bad">✗ Refused by the gate. ${p.check ? `${esc(p.check)} — cart ${esc(JSON.stringify(p.smallest_cart))}: ${esc(p.smallest_cart_problem)}` : esc(o.error || (o.problems || []).join("; "))}</span>${rc}`;
     }
   } catch (e) { el.innerHTML = `<span class="replayres bad">${esc(e.message)}</span>`; }
   finally { btn.disabled = false; }

@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
 from typing import Any, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -130,7 +130,8 @@ def stats():
     for name in ("fidelity-1000.json", "benchmark.json", "agent-sales-withcost.json", "agent-sales-nocost.json", "campaign.json"):
         f = RESULTS / name
         if f.exists():
-            out[name.split(".")[0]] = json.loads(f.read_text()).get("summary")
+            d = json.loads(f.read_text())
+            out[name.split(".")[0]] = d.get("summary") or {k: d[k] for k in ("scenarios", "fix", "live_check") if k in d}
     return out
 
 
@@ -183,7 +184,7 @@ def gate(body: GateIn):
     if len(promos) > MAX_PROMOS:
         raise HTTPException(413, "Too many promotions")
     with job():
-        out = mcp_server.create_promotion(promotions=promos, run_id=body.run_id)
+        out = mcp_server._create(promos, body.run_id, None, None, "worstcart-web")
     if out.get("created") and out.get("codes"):
         try:
             from .referee import Referee
@@ -192,3 +193,51 @@ def gate(body: GateIn):
         except Exception:
             out["demo_note"] = "Created on the demo Medusa store."
     return out
+
+
+@app.get("/.well-known/worstcart-receipt-key.json")
+def receipt_key():
+    from . import receipts
+    return receipts.public_key_info()
+
+
+class ReceiptIn(BaseModel):
+    body: dict[str, Any]
+    hash: Optional[str] = None
+    providerSignature: str
+
+
+@app.post("/api/receipts/verify")
+def verify_receipt(r: ReceiptIn):
+    from . import receipts
+    return {"valid": receipts.verify(r.model_dump())}
+
+
+@app.get("/.well-known/agent-card.json")
+def agent_card(request: Request):
+    """A2A agent card (same shape Wellknown serves for itself), so agent indexes can find and probe WorstCart."""
+    from . import receipts
+    base = str(request.base_url).rstrip("/")
+    return {
+        "protocolVersion": "0.3.0",
+        "name": "WorstCart",
+        "description": "Pre-launch gate for store promotions: finds the exact cart where stacked discounts sell below "
+                       "cost or break the banner / minimum-spend promise, replays it on a real Medusa checkout, proposes "
+                       "re-verified fixes, and refuses to create a sale that fails. Every decision is a signed receipt.",
+        "url": f"{base}/mcp/",
+        "preferredTransport": "MCP",
+        "version": "0.1.0",
+        "capabilities": {"streaming": False, "pushNotifications": False},
+        "defaultInputModes": ["application/json", "text/plain"],
+        "defaultOutputModes": ["application/json"],
+        "skills": [
+            {"id": "verify_promotion", "name": "Verify a sale", "description": "Search every cart for rule breaks; exact carts or stated bounds.", "tags": ["commerce.pricing", "promotions", "medusa"]},
+            {"id": "propose_fixes", "name": "Propose verified fixes", "description": "Ranked edits that pass every check.", "tags": ["commerce.pricing"]},
+            {"id": "replay_on_checkout", "name": "Replay on the real checkout", "description": "Price the failing cart on live Medusa.", "tags": ["commerce.ecommerce", "medusa"]},
+            {"id": "create_promotion", "name": "Gated create", "description": "Creates the sale on the store only if it passes; refuses otherwise.", "tags": ["commerce.pricing", "guardrail"]},
+        ],
+        "additionalInterfaces": [{"url": f"{base}/mcp/", "transport": "MCP"}, {"url": f"{base}/api", "transport": "HTTP+JSON"}],
+        "x-receipts": {"format": "Wellknown Signed task receipts v1", "key": f"{base}/.well-known/worstcart-receipt-key.json",
+                       "provider": receipts.PROVIDER_ID},
+        "x-demo-data": "synthetic catalog, prices and costs",
+    }

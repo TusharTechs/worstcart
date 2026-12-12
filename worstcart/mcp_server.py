@@ -15,7 +15,7 @@ from typing import Any, Optional
 
 from mcp.server.mcpserver import MCPServer
 
-from . import service
+from . import receipts, service
 
 mcp = MCPServer(
     name="worstcart",
@@ -25,6 +25,15 @@ mcp = MCPServer(
                   "promotions: show the merchant the cart, then call propose_fixes and verify the revised sale. "
                   "create_promotion refuses sales that fail verification."),
 )
+
+
+def _signed(result: dict, what: str, task_input: dict, requester: str, t0: str) -> dict:
+    """Attach a signed decision receipt (Wellknown v1 format). Never lets signing break the gate itself."""
+    try:
+        result["receipt"] = receipts.issue(what, task_input, receipts.decision_of(result), requester, t0)
+    except Exception as e:  # pragma: no cover
+        result["receipt_error"] = str(e)[:200]
+    return result
 
 
 def _compact(run: dict) -> dict:
@@ -45,17 +54,24 @@ def verify_promotion(brief: Optional[str] = None, promotions: Optional[list[dict
                      margin_floor_pct: Optional[float] = None, max_discount_pct: Optional[float] = None) -> dict:
     """Check a sale before launch. Give either a plain-language sale brief (banner copy, T&Cs, discount list)
     or exact promotions (WorstCart promotion objects). Returns VIOLATION with the exact carts, or
-    'NO VIOLATION within bounds' with the bounds searched."""
+    'NO VIOLATION within bounds' with the bounds searched. Includes a signed receipt of the decision."""
+    return _verify(brief, promotions, margin_floor_pct, max_discount_pct, "mcp-client")
+
+
+def _verify(brief, promotions, margin_floor_pct, max_discount_pct, requester: str) -> dict:
+    t0 = receipts._now()
     spec = {"margin_floor_pct": margin_floor_pct, "max_discount_pct": max_discount_pct}
+    task_input = {"brief": brief, "promotions": promotions, "rules": spec}
     try:
         if promotions is not None:
             run = service.check(promotions=promotions, spec=spec)
         else:
             run = service.check(brief=brief or "", spec=spec)
     except service.InvalidSale as e:
-        return {"verdict": "INVALID", "problems": e.problems,
-                "hint": "Medusa would refuse to create this sale as written; fix these and verify again."}
-    return _compact(run)
+        return _signed({"verdict": "INVALID", "problems": e.problems,
+                        "hint": "Medusa would refuse to create this sale as written; fix these and verify again."},
+                       "verify_promotion", task_input, requester, t0)
+    return _signed(_compact(run), "verify_promotion", task_input, requester, t0)
 
 
 @mcp.tool()
@@ -76,7 +92,19 @@ def create_promotion(promotions: list[dict[str, Any]], run_id: Optional[str] = N
                      margin_floor_pct: Optional[float] = None, max_discount_pct: Optional[float] = None) -> dict:
     """Create promotions on the store. Re-runs verification first and refuses if any merchant or shopper check fails.
     Pass the run_id from verify_promotion so the same owner rules (margin floor, banner promise, minimum spend) apply;
-    promotions are exact objects (promotions_json from verify_promotion, or a fix's promotions from propose_fixes)."""
+    promotions are exact objects (promotions_json from verify_promotion, or a fix's promotions from propose_fixes).
+    Every decision, refusal included, comes with a signed receipt."""
+    return _create(promotions, run_id, margin_floor_pct, max_discount_pct, "mcp-client")
+
+
+def _create(promotions, run_id, margin_floor_pct, max_discount_pct, requester: str) -> dict:
+    t0 = receipts._now()
+    r = _create_unsigned(promotions, run_id, margin_floor_pct, max_discount_pct)
+    rules = r.pop("_rules", None)
+    return _signed(r, "create_promotion", {"promotions": promotions, "rules": rules}, requester, t0)
+
+
+def _create_unsigned(promotions, run_id, margin_floor_pct, max_discount_pct) -> dict:
     if run_id and run_id in service.RUNS:
         spec = dict(service.RUNS[run_id]["result"]["spec"])
     else:
@@ -86,20 +114,22 @@ def create_promotion(promotions: list[dict[str, Any]], run_id: Optional[str] = N
     try:
         run = service.check(promotions=promotions, spec=spec)
     except service.InvalidSale as e:
-        return {"created": False, "verdict": "INVALID", "problems": e.problems}
+        return {"created": False, "verdict": "INVALID", "problems": e.problems, "_rules": spec}
     blocking = [f for f in run["findings"] if f["worst"]["side"] in ("merchant", "shopper")]
     if blocking:
         out = _compact(run)
         out["created"] = False
         out["reason"] = "Blocked by WorstCart: this sale fails verification. Fix it (propose_fixes) and retry."
+        out["_rules"] = run["spec"]
         return out
     from .referee import Referee
     try:
         codes = Referee().create_promotions([service.promo_from_dict(p) for p in promotions])
     except Exception as e:  # report the store's own words instead of a blank tool error
-        return {"created": False, "verdict": run["verdict"], "error": str(e)[:500]}
+        return {"created": False, "verdict": run["verdict"], "error": str(e)[:500], "_rules": run["spec"]}
     return {"created": True, "codes": codes, "verdict": run["verdict"], "bounds": run["bounds"], "checks": run["spec"],
-            "note": "Engine-side notes (e.g. paise rounding) are reported but do not block." if run["findings"] else ""}
+            "note": "Engine-side notes (e.g. paise rounding) are reported but do not block." if run["findings"] else "",
+            "_rules": run["spec"]}
 
 
 if __name__ == "__main__":

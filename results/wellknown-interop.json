@@ -1,0 +1,49 @@
+{
+ "what": "One WorstCart decision receipt (synthetic demo sale) checked with Wellknown's stateless verifier, POST /api/v1/receipts/verify.",
+ "checked_at": "2026-12-12T16:47:10+00:00",
+ "worstcart_hash": "45602ef6d0707a7f9cd9441a7616069557f19539b3aa6881545788c6dc5d5c79",
+ "wellknown_status": 200,
+ "wellknown_response": {
+  "hash": "45602ef6d0707a7f9cd9441a7616069557f19539b3aa6881545788c6dc5d5c79",
+  "provider": {
+   "keysOnRecord": 0,
+   "signaturePresent": true,
+   "verified": false
+  },
+  "requester": {
+   "keysOnRecord": 0,
+   "signaturePresent": false,
+   "verified": false
+  }
+ },
+ "hash_match": true,
+ "signature_verified_by_wellknown": false,
+ "why_not_verified": "WorstCart has no claimed Wellknown record yet, so Wellknown has no key on record to check against (keysOnRecord 0).",
+ "receipt": {
+  "body": {
+   "version": "1",
+   "nonce": "5zwEXmW34up3GC-O",
+   "task": {
+    "description": "verify_promotion",
+    "capability": "commerce.pricing",
+    "inputHash": "sha256:6217f20554936a49771cc39449c2cbb287f172d821749fcb921cbf473a872c82",
+    "outputHash": "sha256:9e13de002c90ad9ce4bc00fd61e07dc001a3d7eaae8789f0572b4c1ee2249ac9"
+   },
+   "requester": {
+    "agentId": "ag_unlisted",
+    "name": "interop-check"
+   },
+   "provider": {
+    "agentId": "ag_unlisted"
+   },
+   "timeline": {
+    "requestedAt": "2026-12-12T16:47:08Z",
+    "completedAt": "2026-12-12T16:47:09Z"
+   },
+   "outcome": "completed"
+  },
+  "hash": "45602ef6d0707a7f9cd9441a7616069557f19539b3aa6881545788c6dc5d5c79",
+  "providerSignature": "xV2sfSYjdj6nKDgQLPushKYgrecSX22tlwY7vbDNeVrDhuFm3F6fLhb4yZd4KN_UQlF2SPZ8p_1D__6jRM8pCg"
+ },
+ "verified_locally": true
+}

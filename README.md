@@ -35,6 +35,20 @@ Medusa (exact match), took a verified fix from `propose_fixes`, and launched the
 `create_promotion`, which re-checked it first. It then told the owner which store copy to change.
 Its first run ([transcript](study/agent_demo/transcript-run1.json)) found two bugs in WorstCart itself, both fixed.
 
+## Signed decisions, in Wellknown's receipt format
+
+Every gate decision (`verify_promotion`, `create_promotion`, refusals included) returns a receipt in
+[Wellknown's Signed task receipts v1](https://wellknown.network/docs/receipts) format: `inputHash` commits to the
+exact promotions and owner rules, `outputHash` to the decision, signed with Ed25519 over the canonical-JSON SHA-256.
+Anyone can check one with the public key at `/.well-known/worstcart-receipt-key.json` or `POST /api/receipts/verify`.
+WorstCart also serves an A2A agent card at `/.well-known/agent-card.json` for agent indexes.
+
+Interop, checked live against Wellknown's stateless verifier ([`results/wellknown-interop.json`](results/wellknown-interop.json)):
+Wellknown computes the **same hash** for a WorstCart receipt. It does not yet mark the signature verified, because
+WorstCart has no claimed Wellknown record with a key on file (that needs a public domain); ids are `ag_unlisted`
+until then. The first attempt also taught us Wellknown drops fields outside its schema before hashing; a test now
+pins the body to that schema.
+
 ## Why trust it
 
 | Claim | Evidence | Reproduce |
