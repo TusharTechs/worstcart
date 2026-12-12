@@ -141,7 +141,18 @@ async function loadStats() {
       items.push(`<div class="stat"><b>${esc(b.headline)}</b><span>${esc(b.subline)}</span></div>`);
     }
     items.push(`<div class="stat"><b>0 / 120</b><span>wrong answers when searching product classes vs brute force over every product (property test in CI)</span></div>`);
+    for (const [k, label] of [["agent-sales-withcost", "given unit costs"], ["agent-sales-nocost", "not given unit costs"]]) {
+      const a = s[k];
+      if (a) items.push(`<div class="stat"><b>${a.sales_breaking_a_rule} / ${a.checked}</b><span>sales written blind by an AI marketing agent (${label}) that break a rule — every failure replayed on live Medusa; the rest pass the full search</span></div>`);
+    }
     $("#stats").innerHTML = items.join("");
+    const f = s["fidelity-1000"], b = s.benchmark;
+    $("#heronums").innerHTML = [
+      f && `<div><b>${f.agree.toLocaleString()} / ${f.n.toLocaleString()}</b><span>random carts priced exactly like the live Medusa checkout</span></div>`,
+      b && `<div><b>${esc(b.headline)}</b><span>known Medusa promotion bugs found blind, 2 still open in the latest release</span></div>`,
+      `<div><b>0.7 s</b><span>to search 13,480 carts for the Diwali sale</span></div>`,
+      `<div><b>4 MCP tools</b><span>so an AI agent cannot launch a sale that fails</span></div>`,
+    ].filter(Boolean).join("");
   } catch (e) { $("#proof").classList.add("hidden"); }
 }
 
@@ -162,3 +173,65 @@ $("#go").onclick = check;
 $("#fixbtn").onclick = fixes;
 $("#show-catalog").onclick = (e) => { e.preventDefault(); $("#catalog").classList.toggle("hidden"); loadCatalog(); };
 loadStats();
+
+// ---- the real agent run -------------------------------------------------------------
+function md(text) {   // tiny, safe markdown: escape first, then headings, bold, code, tables, lists
+  const lines = esc(text).split("\n"); const out = []; let table = null, list = false;
+  const inline = (t) => t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+  const flush = () => { if (table) { out.push("<table>" + table.join("") + "</table>"); table = null; } if (list) { out.push("</ul>"); list = false; } };
+  for (const l of lines) {
+    if (/^\|.*\|$/.test(l.trim())) {
+      if (/^\|[\s:|-]+\|$/.test(l.trim())) continue;
+      if (list) { out.push("</ul>"); list = false; }
+      table = table || []; table.push("<tr>" + l.trim().slice(1, -1).split("|").map((c) => `<td>${inline(c.trim())}</td>`).join("") + "</tr>"); continue;
+    }
+    if (table) { out.push("<table>" + table.join("") + "</table>"); table = null; }
+    const h = l.match(/^#{1,3}\s+(.*)/); if (h) { flush(); out.push(`<h3>${inline(h[1])}</h3>`); continue; }
+    const li = l.match(/^\s*[-*]\s+(.*)/); if (li) { if (!list) { out.push("<ul>"); list = true; } out.push(`<li>${inline(li[1])}</li>`); continue; }
+    flush(); if (l.trim()) out.push(`<p>${inline(l)}</p>`);
+  }
+  flush(); return out.join("");
+}
+
+function stepText(st) {
+  const o = st.output || {}, i = st.input || {};
+  if (st.tool === "verify_promotion") {
+    const what = i.brief ? "the owner's sale, as written" : `a revised sale (${(i.promotions || []).length} promotions)`;
+    const bad = o.verdict && o.verdict.startsWith("VIOLATION");
+    const probs = (o.problems || []).map((p) => `${p.check}: ${JSON.stringify(p.smallest_cart)}`).join(" · ");
+    return [`checks ${what}`, bad ? `✗ ${o.verdict} — ${probs}` : `✓ ${o.verdict || ""}`, bad ? "bad" : "ok"];
+  }
+  if (st.tool === "replay_on_checkout")
+    return [`replays the failing cart for “${i.check}” on live Medusa`,
+            o.engine_total_exact ? `Medusa charged ${o.engine_total_exact}${o.agree ? " — exactly as predicted" : ""}${o.engine_margin < 0 ? ` · ₹${(-o.engine_margin).toFixed(2)} below cost` : ""}` : (o.error || o.text || ""), o.agree ? "bad" : ""];
+  if (st.tool === "propose_fixes")
+    return ["asks for verified fixes", (o.fixes || []).map((f, k) => `${k + 1}. ${f.steps.join(" + ")} (keeps ${Math.round(f.reach_kept * 100)}%)`).join("  "), "ok"];
+  if (st.tool === "create_promotion")
+    return [o.created ? "launches the revised sale through the gate" : "tries to launch",
+            o.created ? `✓ created on Medusa: ${Object.values(o.codes || {}).join(", ")} — gate re-checked: ${o.verdict}` : `✗ refused: ${o.reason || o.error || (o.problems || []).join("; ")}`, o.created ? "ok" : "bad"];
+  return [st.tool, "", ""];
+}
+
+let AGENT = null;
+async function loadAgent() {
+  try { AGENT = await api("/api/agent-demo"); } catch (e) { $("#agent").classList.add("hidden"); return; }
+  $("#agenttask").textContent = AGENT.task;
+  $("#agentmeta").textContent = `· ${AGENT.steps.length} tool calls · ${AGENT.seconds}s`;
+}
+async function playAgent() {
+  if (!AGENT) return;
+  const ol = $("#agentsteps"); ol.innerHTML = ""; $("#agentfinal").classList.add("hidden");
+  $("#agentplay").disabled = true;
+  for (const st of AGENT.steps) {
+    const [what, res, cls] = stepText(st);
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="tool">${esc(st.tool)}</span> — ${esc(what)}<span class="res ${cls}">${esc(res)}</span>`;
+    ol.appendChild(li);
+    await new Promise((r) => setTimeout(r, 900));
+  }
+  $("#agentfinal").innerHTML = `<b>What the agent told the owner:</b>` + md(AGENT.final);
+  $("#agentfinal").classList.remove("hidden");
+  $("#agentplay").disabled = false; $("#agentplay").textContent = "Play again";
+}
+$("#agentplay").onclick = playAgent;
+loadAgent();

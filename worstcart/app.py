@@ -86,10 +86,43 @@ def catalog():
              "collection": p.collection, "discountable": p.discountable} for p in service.CATALOG.products]
 
 
+STUDY = Path(__file__).resolve().parent.parent / "study"
+
+
+@app.get("/api/agent-demo")
+def agent_demo():
+    """The committed transcript of a real Claude Code agent using WorstCart's MCP tools, condensed for display."""
+    f = STUDY / "agent_demo" / "transcript.json"
+    if not f.exists():
+        raise HTTPException(404, "no agent transcript")
+    d = json.loads(f.read_text())
+    steps, pending = [], {}
+    for e in d["events"]:
+        if e["type"] == "assistant":
+            for c in e["content"]:
+                if c.get("type") == "tool_use" and c["name"].startswith("mcp__worstcart__"):
+                    st = {"tool": c["name"].split("__")[-1], "input": c["input"]}
+                    pending[c["id"]] = st
+                    steps.append(st)
+        elif e["type"] == "tool_results":
+            for c in e["content"] or []:
+                if isinstance(c, dict) and c.get("tool_use_id") in pending:
+                    txt = c["content"] if isinstance(c["content"], str) else " ".join(x.get("text", "") for x in c["content"])
+                    try:
+                        pending[c["tool_use_id"]]["output"] = json.loads(txt)
+                    except ValueError:
+                        pending[c["tool_use_id"]]["output"] = {"text": txt[:400]}
+        elif e["type"] == "result":
+            final = e
+    task = (STUDY / "agent_demo" / "task.md").read_text()
+    return {"model": d["model"], "task": task, "steps": steps,
+            "final": final.get("final_message", ""), "turns": final.get("num_turns"), "seconds": final.get("duration_s")}
+
+
 @app.get("/api/stats")
 def stats():
     out = {}
-    for name in ("fidelity-1000.json", "benchmark.json"):
+    for name in ("fidelity-1000.json", "benchmark.json", "agent-sales-withcost.json", "agent-sales-nocost.json"):
         f = RESULTS / name
         if f.exists():
             out[name.split(".")[0]] = json.loads(f.read_text()).get("summary")

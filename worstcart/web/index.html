@@ -9,11 +9,18 @@
 <body>
 <header class="top">
   <div class="brand"><span class="logo">⟂</span> WorstCart</div>
-  <div class="tag">Find the cart where your sale loses money or breaks its promise — and prove it on a real checkout.</div>
+  <nav class="tabs"><a href="#try">Try a sale</a><a href="#agent">Watch an agent</a><a href="#bugs">Bugs it found</a><a href="#proof">Why trust it</a></nav>
 </header>
+<section class="hero">
+  <h1>Every stacked discount hides a cart that loses money.<br>WorstCart finds it before your shoppers do.</h1>
+  <p>Paste a sale. WorstCart searches every cart, returns the exact one that sells below cost or breaks the banner,
+     proves it on a real Medusa checkout, and proposes fixes it has re-proved. AI agents get the same check as an MCP gate:
+     they cannot launch a sale that fails.</p>
+  <div class="heronums" id="heronums"></div>
+</section>
 
 <main>
-  <section class="input card">
+  <section class="input card" id="try">
     <div class="row-head">
       <h2>1 · Paste the sale</h2>
       <div class="chips" id="examples"></div>
@@ -41,6 +48,31 @@
       <div id="fixes"></div>
     </div>
     <div class="bounds" id="bounds"></div>
+  </section>
+
+  <section class="card" id="agent">
+    <div class="row-head"><h2>An AI agent tries to launch this sale <span class="muted" id="agentmeta"></span></h2>
+      <button id="agentplay">Play the agent run</button></div>
+    <p class="muted small">A real run, not a mock-up: Claude Code working headless, allowed only WorstCart's four MCP tools,
+      against the live Medusa store. Every step below is from the committed transcript.</p>
+    <details class="task"><summary>The owner's instruction to the agent</summary><pre id="agenttask"></pre></details>
+    <ol id="agentsteps" class="steps"></ol>
+    <div id="agentfinal" class="advice hidden"></div>
+  </section>
+
+  <section class="card" id="bugs">
+    <h2>It found real bugs in a real checkout engine</h2>
+    <p class="muted small">Blind run: random sales and carts on two real Medusa releases; WorstCart knew nothing about any issue.
+      We matched what it found to Medusa's public tracker afterwards. The checks were written knowing these kinds of bugs exist.</p>
+    <table class="lines bugtable">
+      <tr><th>What WorstCart found</th><th>2.22.0</th><th>2.23.2 (latest)</th><th>Public record</th></tr>
+      <tr><td>Buy-get discounts the wrong item (ranks by line total, not unit price)</td><td class="bad">found</td><td class="ok">gone</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17272">#17272</a> fixed</td></tr>
+      <tr><td>Buy-get discounts a product marked non-discountable</td><td class="bad">found</td><td class="ok">gone</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17325">#17325</a> fixed</td></tr>
+      <tr><td>Two buy-gets reuse the same units</td><td class="bad">found</td><td class="ok">gone</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/pull/17134">PR #17134</a> fixed</td></tr>
+      <tr><td>A minimum-spend discount removes itself on the next cart update</td><td class="bad">found</td><td class="bad">still there</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17359">#17359</a> open</td></tr>
+      <tr><td>Totals not rounded to whole paise</td><td class="bad">found</td><td class="bad">still there</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17630">#17630</a> open</td></tr>
+      <tr><td>Buy-get pushes a line below zero after another promotion</td><td>missed</td><td>missed</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17606">#17606</a> open</td></tr>
+    </table>
   </section>
 
   <section class="card proof" id="proof">
