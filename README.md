@@ -1,5 +1,11 @@
 # WorstCart
 
+> **Judges, 3 minutes:** open the demo, press **Find the worst cart** (the Diwali sale is preloaded) →
+> **Replay on the real checkout** (live Medusa charges what WorstCart predicted) → **Try to launch the sale as
+> written** (refused, with the losing cart and a signed receipt) → **Propose fixes** → **Launch this fix through
+> the gate** (created) → **Play the agent run** (a real Claude Code agent hitting the same gate).
+> Video: [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) · Deck: [`pitch/WorstCart-deck.pdf`](pitch/WorstCart-deck.pdf)
+
 **Find the cart where your sale loses money or breaks its promise, then prove it on a real checkout.**
 
 Merchants (and now AI agents) stack discounts: "10% off everything", "₹300 off above ₹999", "socks 50% off",
