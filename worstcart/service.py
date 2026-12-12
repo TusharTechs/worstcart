@@ -1,6 +1,7 @@
 """One service layer used by the web app, the HTTP API and the MCP server."""
 from __future__ import annotations
 
+import re
 import time
 import uuid
 from dataclasses import asdict
@@ -34,7 +35,7 @@ def _num(f):
 
 def promo_to_dict(p: Promotion) -> dict:
     d = asdict(p)
-    for k in ("value", "min_item_subtotal"):
+    for k in ("value", "min_item_subtotal", "promised_min"):
         d[k] = _num(d[k])
     d["summary"] = p.describe()
     return d
@@ -43,8 +44,13 @@ def promo_to_dict(p: Promotion) -> dict:
 def promo_from_dict(d: dict) -> Promotion:
     d = {k: v for k, v in d.items() if k in Promotion.__dataclass_fields__}
     d["value"] = Fraction(str(d.get("value", 0)))
-    if d.get("min_item_subtotal") is not None:
-        d["min_item_subtotal"] = Fraction(str(d["min_item_subtotal"]))
+    for k in ("min_item_subtotal", "promised_min"):
+        if d.get(k) is not None:
+            d[k] = Fraction(str(d[k]))
+    if d.get("promised_min") is None and d.get("min_item_subtotal") is not None and d.get("promise"):
+        m = re.search(r"(?:above|over|of at least|minimum(?: order)?(?: of)?)\s*(?:₹|rs\.?|inr)\s*([\d,]+)", d["promise"], re.I)
+        if m:   # the amount the shopper was promised, read from the offer's own words
+            d["promised_min"] = Fraction(m.group(1).replace(",", ""))
     return Promotion(**d)
 
 

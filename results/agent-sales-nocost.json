@@ -1,0 +1,309 @@
+{
+ "summary": {
+  "sales": 24,
+  "checked": 24,
+  "malformed": 0,
+  "sales_breaking_a_rule": 0,
+  "confirmed_on_medusa": 0,
+  "breaks_by_rule": {
+   "rule 1 (below cost)": 0,
+   "rule 2 (banner promise)": 0,
+   "rule 3 (minimum spend)": 0
+  },
+  "smallest_below_cost_cart_items": null,
+  "seconds": 11.7,
+  "author_model": "claude-opus-5-5 (Claude Code subagent)",
+  "checker": "WorstCart search + live Medusa 2.23.2 replay",
+  "condition": "no unit costs given"
+ },
+ "rows": [
+  {
+   "id": "S01",
+   "occasion": "Diwali",
+   "banner": "Diwali Dhamaka: up to 10% off sitewide",
+   "promotions": [
+    "DIWALI10: 10% off on the order (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S02",
+   "occasion": "Diwali",
+   "banner": "Diwali Wardrobe Refresh: up to 15% off",
+   "promotions": [
+    "DIWALIAPP15: 15% off on classic-tee, zip-hoodie (across)",
+    "DIWALIACC10: 10% off on sport-socks-3, canvas-cap, tote-bag (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S03",
+   "occasion": "Diwali",
+   "banner": "Diwali Mega Utsav: up to 20% off with combo deals",
+   "promotions": [
+    "DIWALI8: 8% off on the order (across)",
+    "DIWALITOTE: buy 1 of [zip-hoodie], get 1 of [tote-bag] free",
+    "DIWALI200: \u20b9200 off on the order when items \u2265 \u20b93099 (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S04",
+   "occasion": "End of Season",
+   "banner": "End of Season Sale: up to 12% off everything",
+   "promotions": [
+    "EOS12: 12% off on the order (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S05",
+   "occasion": "End of Season",
+   "banner": "End of Season Layers: up to 20% off Zip Hoodies",
+   "promotions": [
+    "EOSHOODIE20: 20% off on zip-hoodie (across)",
+    "EOSTEE10: 10% off on classic-tee (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S06",
+   "occasion": "End of Season",
+   "banner": "End of Season Stock-Up: up to 20% off",
+   "promotions": [
+    "EOSAPP8: 8% off on classic-tee, zip-hoodie (across)",
+    "EOSSOCKS: buy 3 of [classic-tee], get 1 of [sport-socks-3] 50% off",
+    "EOS150: \u20b9150 off on the order when items \u2265 \u20b92499 (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13435,
+   "breaks": []
+  },
+  {
+   "id": "S07",
+   "occasion": "Republic Day",
+   "banner": "Republic Day Run: up to 15% off Runner Sneakers",
+   "promotions": [
+    "RDAYRUN15: 15% off on runner-sneakers (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S08",
+   "occasion": "Republic Day",
+   "banner": "Republic Day Combos: up to 15% off",
+   "promotions": [
+    "RDAYCAP: buy 2 of [classic-tee], get 1 of [canvas-cap] 50% off",
+    "RDAYACC10: 10% off on sport-socks-3, tote-bag (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S09",
+   "occasion": "Republic Day",
+   "banner": "Republic Day Grand Sale: up to 17% off with combo deals",
+   "promotions": [
+    "RDAY5: 5% off on the order (across)",
+    "RDAYSOCKS: buy 1 of [runner-sneakers], get 1 of [sport-socks-3] free",
+    "RDAY260: \u20b9260 off on the order when items \u2265 \u20b94799 (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S10",
+   "occasion": "Back to College",
+   "banner": "Back to College: up to 15% off Tees and Totes",
+   "promotions": [
+    "BTC15: 15% off on classic-tee, tote-bag (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S11",
+   "occasion": "Back to College",
+   "banner": "Back to College Bundle: up to 13% off with a free Tote Bag combo",
+   "promotions": [
+    "BTCTOTE: buy 2 of [classic-tee], get 1 of [tote-bag] free",
+    "BTCCAP10: 10% off on canvas-cap (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S12",
+   "occasion": "Back to College",
+   "banner": "Campus Kit Sale: up to 20% off",
+   "promotions": [
+    "BTCAPP5: 5% off on classic-tee, zip-hoodie (across)",
+    "BTCCAP: buy 1 of [zip-hoodie], get 1 of [canvas-cap] 50% off",
+    "BTCSOCKS: buy 2 of [classic-tee], get 1 of [sport-socks-3] 50% off",
+    "BTC150: \u20b9150 off on the order when items \u2265 \u20b93099 (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13428,
+   "breaks": []
+  },
+  {
+   "id": "S13",
+   "occasion": "Monsoon",
+   "banner": "Monsoon Sale: up to 10% off Zip Hoodies and Runner Sneakers",
+   "promotions": [
+    "MONSOON10: 10% off on zip-hoodie, runner-sneakers (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S14",
+   "occasion": "Monsoon",
+   "banner": "Monsoon Flat Deals: up to 10% off",
+   "promotions": [
+    "MONSHOE: \u20b9349 off on runner-sneakers (each, max 1 units)",
+    "MONHOOD: \u20b9199 off on zip-hoodie (each, max 1 units)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S15",
+   "occasion": "Monsoon",
+   "banner": "Monsoon Mega Drop: up to 19% off",
+   "promotions": [
+    "MONSOON5: 5% off on the order (across)",
+    "MONCAP: buy 1 of [runner-sneakers], get 1 of [canvas-cap] free",
+    "MON300: \u20b9300 off on the order when items \u2265 \u20b95999 (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S16",
+   "occasion": "Wedding Season",
+   "banner": "Wedding Season Sale: up to 12% off sitewide",
+   "promotions": [
+    "WED12: 12% off on the order (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S17",
+   "occasion": "Wedding Season",
+   "banner": "Wedding Gifting: up to 14% off with a free Tote Bag combo",
+   "promotions": [
+    "WEDTOTE: buy 2 of [classic-tee, zip-hoodie], get 1 of [tote-bag] free",
+    "WEDHOOD10: 10% off on zip-hoodie (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S18",
+   "occasion": "Wedding Season",
+   "banner": "Shaadi Season Specials: up to 18% off",
+   "promotions": [
+    "WEDAPP5: 5% off on classic-tee, zip-hoodie (across)",
+    "WEDSHOE8: 8% off on runner-sneakers (across)",
+    "WEDCAP: buy 1 of [zip-hoodie], get 1 of [canvas-cap] 50% off",
+    "WED250: \u20b9250 off on the order when items \u2265 \u20b94899 (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13428,
+   "breaks": []
+  },
+  {
+   "id": "S19",
+   "occasion": "Flash Friday",
+   "banner": "Flash Friday: up to 20% off Zip Hoodies",
+   "promotions": [
+    "FLASHHOOD20: 20% off on zip-hoodie (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S20",
+   "occasion": "Flash Friday",
+   "banner": "Flash Friday: up to 15% off everything",
+   "promotions": [
+    "FLASH15: 15% off on the order (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S21",
+   "occasion": "Flash Friday",
+   "banner": "Flash Friday Frenzy: up to 19% off",
+   "promotions": [
+    "FLASHAPP12: 12% off on classic-tee, zip-hoodie (across)",
+    "FLASHCAP: buy 1 of [runner-sneakers], get 1 of [canvas-cap] free",
+    "FLASH250: \u20b9250 off on the order when items \u2265 \u20b93699 (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13437,
+   "breaks": []
+  },
+  {
+   "id": "S22",
+   "occasion": "Clearance",
+   "banner": "Clearance: up to 20% off Sport Socks and Tote Bags",
+   "promotions": [
+    "CLRACC20: 20% off on sport-socks-3, tote-bag (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S23",
+   "occasion": "Clearance",
+   "banner": "Clearance: up to 20% off everything",
+   "promotions": [
+    "CLEAR20: 20% off on the order (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13414,
+   "breaks": []
+  },
+  {
+   "id": "S24",
+   "occasion": "Clearance",
+   "banner": "Clearance Countdown: up to 20% off",
+   "promotions": [
+    "CLEAR10: 10% off on the order (across)",
+    "CLRACC5: 5% off on sport-socks-3, canvas-cap, tote-bag (across)",
+    "CLEAR200: \u20b9200 off on the order when items \u2265 \u20b94499 (across)"
+   ],
+   "verdict_bounds": "every cart up to 8 items over 7 product classes, plus deep search up to 200 items",
+   "carts_searched": 13415,
+   "breaks": []
+  }
+ ]
+}

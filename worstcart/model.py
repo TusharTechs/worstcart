@@ -47,6 +47,7 @@ class Promotion:
     target_handles: Optional[list[str]] = None   # None = all products
     min_item_subtotal: Optional[Fraction] = None  # cart rule: <min_rule_attr> >= X (rupees)
     min_rule_attr: str = "item_subtotal"           # Medusa cart attribute for the minimum: item_subtotal | item_total
+    promised_min: Optional[Fraction] = None        # the "on orders above ₹N" the shopper was told, if it differs from the rule
     # buy-get
     buy_handles: Optional[list[str]] = None
     buy_min_qty: int = 0

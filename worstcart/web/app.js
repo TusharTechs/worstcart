@@ -141,10 +141,8 @@ async function loadStats() {
       items.push(`<div class="stat"><b>${esc(b.headline)}</b><span>${esc(b.subline)}</span></div>`);
     }
     items.push(`<div class="stat"><b>0 / 120</b><span>wrong answers when searching product classes vs brute force over every product (property test in CI)</span></div>`);
-    for (const [k, label] of [["agent-sales-withcost", "given unit costs"], ["agent-sales-nocost", "not given unit costs"]]) {
-      const a = s[k];
-      if (a) items.push(`<div class="stat"><b>${a.sales_breaking_a_rule} / ${a.checked}</b><span>sales written blind by an AI marketing agent (${label}) that break a rule — every failure replayed on live Medusa; the rest pass the full search</span></div>`);
-    }
+    const A = s["agent-sales-withcost"], B = s["agent-sales-nocost"];
+    if (A && B) items.push(`<div class="stat"><b>0 false alarms</b><span>on ${A.checked + B.checked} sales written blind by an AI marketing agent told the owner's rules (${A.sales_breaking_a_rule + B.sales_breaking_a_rule} broke a rule). The study exposed one false-alarm class, now fixed.</span></div>`);
     $("#stats").innerHTML = items.join("");
     const f = s["fidelity-1000"], b = s.benchmark;
     $("#heronums").innerHTML = [

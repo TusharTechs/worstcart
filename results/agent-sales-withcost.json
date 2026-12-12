@@ -11,7 +11,7 @@
    "rule 3 (minimum spend)": 0
   },
   "smallest_below_cost_cart_items": null,
-  "seconds": 12.5,
+  "seconds": 10.3,
   "author_model": "claude-opus-5-5 (Claude Code subagent)",
   "checker": "WorstCart search + live Medusa 2.23.2 replay",
   "condition": "unit costs given"

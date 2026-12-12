@@ -75,8 +75,9 @@ def check(pc: PricedCart, spec: Spec, promos: list[Promotion], catalog: Catalog)
                                  f"({rupees(cap)})"))
     if spec.min_spend_after_discount:
         for p in promos:
-            if p.min_item_subtotal is not None and p.name in pc.applied and pc.item_total < p.min_item_subtotal:
-                out.append(Violation("min_spend_promise", "merchant", p.min_item_subtotal - pc.item_total,
-                                     f"{p.name} needs ₹{p.min_item_subtotal} spend; shopper pays "
+            need = p.promised_min if p.promised_min is not None else p.min_item_subtotal
+            if need is not None and p.name in pc.applied and pc.item_total < need:
+                out.append(Violation("min_spend_promise", "merchant", need - pc.item_total,
+                                     f"{p.name} promises orders above ₹{need}; shopper pays "
                                      f"{rupees(pc.item_total)} after discounts"))
     return out

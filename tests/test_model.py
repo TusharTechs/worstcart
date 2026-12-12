@@ -52,3 +52,13 @@ def test_gift_wrap_never_discounted():
 def test_totals_are_not_rounded_to_paise_like_medusa():
     pc = M.price({"zip-hoodie": 1, "sport-socks-3": 1}, DIWALI, C)
     assert (pc.total * 100).denominator != 1
+
+
+def test_min_spend_uses_the_promised_amount_when_it_differs():
+    from worstcart import invariants, service
+    from worstcart.model import Spec
+    p = service.promo_from_dict({"name": "X200", "target": "order", "method": "fixed", "value": 200, "min_item_subtotal": 3099,
+                                 "promise": "Extra ₹200 off on orders above ₹2,499"})
+    assert p.promised_min == 2499
+    pc = M.price({"runner-sneakers": 1}, [Promotion("P10", target="order", value=F(10)), p], C)   # pays more than 2499
+    assert not [v for v in invariants.check(pc, Spec(min_spend_after_discount=True), [p], C) if v.kind == "min_spend_promise"]
