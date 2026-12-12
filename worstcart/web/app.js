@@ -119,8 +119,10 @@ async function fixes() {
   b.disabled = true; $("#fixes").innerHTML = `<p><span class="spinner"></span> Trying edits and re-proving each one…</p>`;
   try {
     const r = await api("/api/fixes", { run_id: RUN.run_id });
+    FIXES = r.fixes;
     $("#fixes").innerHTML = (r.fixes.length ? r.fixes.map((f, i) => `<div class="fix"><b>Option ${i + 1}:</b> ${f.steps.map(esc).join(" + ")}
-        <div>Keeps <span class="reach">${Math.round(f.reach_kept * 100)}%</span> of the discount shoppers get on everyday baskets · passes every check (${esc(f.verified_bounds)})</div></div>`).join("")
+        <div>Keeps <span class="reach">${Math.round(f.reach_kept * 100)}%</span> of the discount shoppers get on everyday baskets · passes every check (${esc(f.verified_bounds)})</div>
+        <div class="replay"><button data-launch="${i}">Launch this fix through the gate</button><span data-launchres="${i}"></span></div></div>`).join("")
       : "<p>No safe edit found within the search depth.</p>") +
       `<div class="advice"><b>${r.advice_by === "claude" ? "Claude's advice" : "Recommendation"}:</b> ${esc(r.advice)}</div>
        <div class="muted" style="font-size:12.5px;margin-top:6px">${r.seconds}s · unit costs are never sent to the AI</div>`;
@@ -169,6 +171,25 @@ Object.keys(EXAMPLES).forEach((k, i) => {
 });
 $("#go").onclick = check;
 $("#fixbtn").onclick = fixes;
+
+let FIXES = [];
+async function launch(promotions, el, btn) {
+  btn.disabled = true; el.innerHTML = `<span class="spinner"></span> the gate re-checks every cart before creating anything…`;
+  try {
+    const o = await api("/api/gate", { run_id: RUN.run_id, promotions });
+    if (o.created) el.innerHTML = `<span class="replayres ok">✓ Gate passed: created on Medusa as ${esc(Object.values(o.codes).join(", "))}. ${esc(o.demo_note || "")}</span>`;
+    else {
+      const p = (o.problems || [])[0] || {};
+      el.innerHTML = `<span class="replayres bad">✗ Refused by the gate. ${p.check ? `${esc(p.check)} — cart ${esc(JSON.stringify(p.smallest_cart))}: ${esc(p.smallest_cart_problem)}` : esc(o.error || (o.problems || []).join("; "))}</span>`;
+    }
+  } catch (e) { el.innerHTML = `<span class="replayres bad">${esc(e.message)}</span>`; }
+  finally { btn.disabled = false; }
+}
+$("#gatebtn").onclick = (e) => launch(null, $("#gateres"), e.target);
+document.addEventListener("click", (e) => {
+  const i = e.target.getAttribute && e.target.getAttribute("data-launch");
+  if (i !== null && i !== undefined && FIXES[i]) launch(FIXES[i].promotions, document.querySelector(`[data-launchres="${i}"]`), e.target);
+});
 $("#show-catalog").onclick = (e) => { e.preventDefault(); $("#catalog").classList.toggle("hidden"); loadCatalog(); };
 loadStats();
 

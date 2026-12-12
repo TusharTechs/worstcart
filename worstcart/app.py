@@ -65,6 +65,11 @@ class FixIn(BaseModel):
     run_id: str
 
 
+class GateIn(BaseModel):
+    run_id: str
+    promotions: Optional[list[dict[str, Any]]] = None   # default: the run's own sale
+
+
 class ReplayCartIn(BaseModel):
     promotions: list[dict[str, Any]]
     cart: dict[str, int]
@@ -165,3 +170,25 @@ def fixes(body: FixIn):
         raise HTTPException(404, "Run expired; check the sale again")
     with job():
         return service.fixes(run_id=body.run_id)
+
+
+@app.post("/api/gate")
+def gate(body: GateIn):
+    """The same create_promotion gate an AI agent gets over MCP. On this demo store, anything created is
+    switched off again right away so the store stays clean."""
+    from . import mcp_server
+    if body.run_id not in service.RUNS:
+        raise HTTPException(404, "Run expired; check the sale again")
+    promos = body.promotions or service.RUNS[body.run_id]["result"]["promotions"]
+    if len(promos) > MAX_PROMOS:
+        raise HTTPException(413, "Too many promotions")
+    with job():
+        out = mcp_server.create_promotion(promotions=promos, run_id=body.run_id)
+    if out.get("created") and out.get("codes"):
+        try:
+            from .referee import Referee
+            Referee().deactivate(out["codes"])
+            out["demo_note"] = "Created on the demo Medusa store, then switched off again."
+        except Exception:
+            out["demo_note"] = "Created on the demo Medusa store."
+    return out

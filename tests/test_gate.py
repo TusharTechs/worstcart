@@ -44,12 +44,14 @@ def test_referee_payload_shapes(fake_store):
     assert am["target_rules"][0]["values"] == ["prod_tote-bag"]
 
 
-def test_api_check_and_limits():
+def test_api_check_gate_and_limits(fake_store):
     from worstcart.app import app
     with TestClient(app) as c:
         assert c.get("/api/health").json() == {"ok": True}
         r = c.post("/api/check", json={"brief": BRIEF})
         assert r.status_code == 200 and r.json()["findings"]
+        g = c.post("/api/gate", json={"run_id": r.json()["run_id"]}).json()     # same gate agents get over MCP
+        assert g["created"] is False and g["problems"]
         assert c.post("/api/check", json={"brief": "x" * 5000}).status_code == 413
         assert c.post("/api/check", json={}).status_code == 400
         bad = c.post("/api/check", json={"promotions": [{"name": "B", "target": "order", "value": 10, "target_handles": ["tote-bag"]}]})
@@ -61,3 +63,4 @@ def test_mcp_lists_four_tools():
     import asyncio
     names = sorted(t.name for t in asyncio.run(m.mcp.list_tools()))
     assert names == ["create_promotion", "propose_fixes", "replay_on_checkout", "verify_promotion"]
+
