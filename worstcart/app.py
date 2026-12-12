@@ -103,7 +103,10 @@ def check(body: CheckIn):
     if (body.brief and len(body.brief) > MAX_BRIEF) or (body.promotions and len(body.promotions) > MAX_PROMOS):
         raise HTTPException(413, f"Keep the brief under {MAX_BRIEF} characters and {MAX_PROMOS} promotions")
     with job():
-        return service.check(brief=body.brief, promotions=body.promotions, spec=body.spec)
+        try:
+            return service.check(brief=body.brief, promotions=body.promotions, spec=body.spec)
+        except service.InvalidSale as e:
+            raise HTTPException(422, "Medusa would refuse this sale: " + "; ".join(e.problems))
 
 
 @app.post("/api/replay")

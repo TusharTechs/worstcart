@@ -19,6 +19,13 @@ CATALOG = SYNTHETIC_CATALOG
 RUNS: dict[str, dict] = {}
 
 
+class InvalidSale(ValueError):
+    """The sale can't be created on Medusa as written; nothing was searched."""
+    def __init__(self, problems: list[str]):
+        super().__init__("; ".join(problems))
+        self.problems = problems
+
+
 def _num(f):
     if f is None:
         return None
@@ -84,13 +91,23 @@ def check(brief: str | None = None, promotions: list[dict] | None = None, spec: 
           K: int = 8, max_items: int = 200) -> dict:
     t0 = time.time()
     if promotions is not None:
-        promos, sp, reader = [promo_from_dict(p) for p in promotions], spec_from_dict(spec), "given promotions"
+        promos, reader = [promo_from_dict(p) for p in promotions], "given promotions"
+        spec = dict(spec or {})
+        if spec.get("min_spend_after_discount") is None and any(p.min_item_subtotal is not None for p in promos):
+            spec["min_spend_after_discount"] = True   # "on orders above ₹N" means the shopper pays at least ₹N
+        sp = spec_from_dict(spec)
     else:
         promos, sp, reader = compile_brief(brief or "", CATALOG)
         if spec:  # merchant overrides
             base = spec_to_dict(sp)
             base.update({k: v for k, v in spec.items() if v is not None})
             sp = spec_from_dict(base)
+    problems = [m for p in promos for m in p.medusa_problems()]
+    unknown = sorted({h for p in promos for h in (p.target_handles or []) + (p.buy_handles or []) if h not in CATALOG.by_handle})
+    if unknown:
+        problems.append(f"unknown product handles: {', '.join(unknown)}")
+    if problems:
+        raise InvalidSale(problems)
     r = search(CATALOG, promos, sp, K=K, max_items=max_items)
     run_id = uuid.uuid4().hex[:10]
     order = ["margin_floor", "min_spend_promise", "max_discount_promise", "below_cost_line",

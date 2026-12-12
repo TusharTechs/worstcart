@@ -54,6 +54,26 @@ class Promotion:
     # the shopper-facing promise attached to this promotion (from banner copy), optional
     promise: Optional[str] = None
 
+    def medusa_problems(self) -> list[str]:
+        """Shapes Medusa v2 refuses to create. A sale is only checked if Medusa could actually run it."""
+        out = []
+        if self.type == "standard" and self.target == "order":
+            if self.target_handles is not None:
+                out.append(f"{self.name}: an order-level promotion cannot be limited to products in Medusa; "
+                           "use an item-level promotion on those products instead")
+            if self.allocation == "each":
+                out.append(f"{self.name}: order-level promotions must use allocation 'across'")
+        if self.type == "standard" and self.allocation == "across" and self.max_quantity is not None:
+            out.append(f"{self.name}: max_quantity is only allowed with allocation 'each'")
+        if self.type == "buyget":
+            if not self.buy_handles or self.buy_min_qty < 1 or self.apply_qty < 1 or not self.target_handles:
+                out.append(f"{self.name}: a buy-get needs buy_handles, buy_min_qty >= 1, target_handles and apply_qty >= 1")
+        if self.method == "percentage" and not (0 < self.value <= 100):
+            out.append(f"{self.name}: a percentage must be between 0 and 100")
+        if self.value < 0:
+            out.append(f"{self.name}: value cannot be negative")
+        return out
+
     def describe(self) -> str:
         scope = "all products" if self.target_handles is None else ", ".join(self.target_handles)
         if self.type == "buyget":

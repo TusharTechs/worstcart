@@ -53,6 +53,12 @@ def fixable_kinds(promos, spec, catalog, K, max_items, quick=False) -> list[str]
 
 
 def candidates(promos: list[Promotion], catalog: Catalog):
+    for desc, q in _candidates(promos, catalog):
+        if not any(x.medusa_problems() for x in q):
+            yield desc, q
+
+
+def _candidates(promos: list[Promotion], catalog: Catalog):
     for i, p in enumerate(promos):
         def edited(desc, **chg):
             q = copy.deepcopy(promos)
@@ -76,10 +82,20 @@ def candidates(promos: list[Promotion], catalog: Catalog):
                 if p.max_quantity is None or p.max_quantity > mq:
                     yield edited(f"Cap {p.name} at {mq} unit(s) per order line", max_quantity=mq)
         tgt = p.target_handles if p.target_handles is not None else catalog.handles
-        for h in tgt:
-            rest = [x for x in tgt if x != h]
-            if rest:
-                yield edited(f"Exclude {catalog[h].title} from {p.name}", target_handles=rest)
+        if p.target == "order":
+            # Medusa can't limit an order promotion to products; a percentage becomes the same item-level promotion
+            if p.method == "percentage":
+                disc = [h for h in tgt if catalog[h].discountable]
+                for h in disc:
+                    rest = [x for x in disc if x != h]
+                    if rest:
+                        yield edited(f"Exclude {catalog[h].title} from {p.name} (as an item-level {p.value}% offer)",
+                                     target="items", target_handles=rest, allocation="across", max_quantity=None)
+        else:
+            for h in tgt:
+                rest = [x for x in tgt if x != h]
+                if rest:
+                    yield edited(f"Exclude {catalog[h].title} from {p.name}", target_handles=rest)
         if p.type == "buyget" and p.buy_min_qty < 4:
             yield edited(f"Raise {p.name} to buy {p.buy_min_qty + 1}", buy_min_qty=p.buy_min_qty + 1)
 

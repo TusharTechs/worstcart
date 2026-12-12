@@ -31,6 +31,8 @@ def _compact(run: dict) -> dict:
     return {
         "run_id": run["run_id"], "verdict": run["verdict"], "bounds": run["bounds"],
         "reader": run["reader"], "promotions": [p["summary"] for p in run["promotions"]],
+        "checks": run["spec"],
+        "promotions_json": [{k: v for k, v in p.items() if k != "summary"} for p in run["promotions"]],
         "problems": [{"check": f["worst"]["label"], "side": f["worst"]["side"],
                       "smallest_cart": f["smallest"]["cart"], "smallest_cart_problem": f["smallest"]["message"],
                       "worst_cart": f["worst"]["cart"], "worst_amount": f["worst"]["amount_text"]}
@@ -45,10 +47,14 @@ def verify_promotion(brief: Optional[str] = None, promotions: Optional[list[dict
     or exact promotions (WorstCart promotion objects). Returns VIOLATION with the exact carts, or
     'NO VIOLATION within bounds' with the bounds searched."""
     spec = {"margin_floor_pct": margin_floor_pct, "max_discount_pct": max_discount_pct}
-    if promotions is not None:
-        run = service.check(promotions=promotions, spec=spec)
-    else:
-        run = service.check(brief=brief or "", spec=spec)
+    try:
+        if promotions is not None:
+            run = service.check(promotions=promotions, spec=spec)
+        else:
+            run = service.check(brief=brief or "", spec=spec)
+    except service.InvalidSale as e:
+        return {"verdict": "INVALID", "problems": e.problems,
+                "hint": "Medusa would refuse to create this sale as written; fix these and verify again."}
     return _compact(run)
 
 
@@ -66,11 +72,21 @@ def replay_on_checkout(run_id: str, check: str = "margin_floor") -> dict:
 
 
 @mcp.tool()
-def create_promotion(promotions: list[dict[str, Any]], margin_floor_pct: Optional[float] = None,
-                     max_discount_pct: Optional[float] = None) -> dict:
-    """Create promotions on the store. Runs verify first and refuses if any merchant or shopper check fails."""
-    run = service.check(promotions=promotions,
-                        spec={"margin_floor_pct": margin_floor_pct, "max_discount_pct": max_discount_pct})
+def create_promotion(promotions: list[dict[str, Any]], run_id: Optional[str] = None,
+                     margin_floor_pct: Optional[float] = None, max_discount_pct: Optional[float] = None) -> dict:
+    """Create promotions on the store. Re-runs verification first and refuses if any merchant or shopper check fails.
+    Pass the run_id from verify_promotion so the same owner rules (margin floor, banner promise, minimum spend) apply;
+    promotions are exact objects (promotions_json from verify_promotion, or a fix's promotions from propose_fixes)."""
+    if run_id and run_id in service.RUNS:
+        spec = dict(service.RUNS[run_id]["result"]["spec"])
+    else:
+        spec = {"margin_floor_pct": margin_floor_pct, "max_discount_pct": max_discount_pct}
+    if any(p.get("min_item_subtotal") is not None for p in promotions):
+        spec["min_spend_after_discount"] = True
+    try:
+        run = service.check(promotions=promotions, spec=spec)
+    except service.InvalidSale as e:
+        return {"created": False, "verdict": "INVALID", "problems": e.problems}
     blocking = [f for f in run["findings"] if f["worst"]["side"] in ("merchant", "shopper")]
     if blocking:
         out = _compact(run)
@@ -78,8 +94,11 @@ def create_promotion(promotions: list[dict[str, Any]], margin_floor_pct: Optiona
         out["reason"] = "Blocked by WorstCart: this sale fails verification. Fix it (propose_fixes) and retry."
         return out
     from .referee import Referee
-    codes = Referee().create_promotions([service.promo_from_dict(p) for p in promotions])
-    return {"created": True, "codes": codes, "verdict": run["verdict"], "bounds": run["bounds"],
+    try:
+        codes = Referee().create_promotions([service.promo_from_dict(p) for p in promotions])
+    except Exception as e:  # report the store's own words instead of a blank tool error
+        return {"created": False, "verdict": run["verdict"], "error": str(e)[:500]}
+    return {"created": True, "codes": codes, "verdict": run["verdict"], "bounds": run["bounds"], "checks": run["spec"],
             "note": "Engine-side notes (e.g. paise rounding) are reported but do not block." if run["findings"] else ""}
 
 

@@ -1,0 +1,1080 @@
+{
+  "sales": [
+    {
+      "id": "S01",
+      "occasion": "Diwali",
+      "banner": "Diwali Dhamaka: 20% off sitewide - up to 20% off",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "DIWALI20",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "across",
+          "promise": "20% off everything in your cart. Gift Wrap is never discounted."
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "occasion": "Diwali",
+      "banner": "Festive Wardrobe Sale: up to 40% off Zip Hoodies and Classic Tees",
+      "max_discount_pct": 40,
+      "promotions": [
+        {
+          "name": "DIWALIHOOD40",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 40,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "40% off every Zip Hoodie."
+        },
+        {
+          "name": "DIWALITEE35",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 35,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "35% off every Classic Tee."
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "occasion": "Diwali",
+      "banner": "Diwali Mega Sale: up to 50% off, plus a free Canvas Cap with Runner Sneakers",
+      "max_discount_pct": 50,
+      "promotions": [
+        {
+          "name": "DIWALITEE45",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 45,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "45% off every Classic Tee."
+        },
+        {
+          "name": "DIWALIHOOD45",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 45,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "45% off every Zip Hoodie."
+        },
+        {
+          "name": "DIWALISOCKS50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "promise": "50% off every Sport Socks (3-pack)."
+        },
+        {
+          "name": "DIWALITOTE20",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "across",
+          "target_handles": [
+            "tote-bag"
+          ],
+          "promise": "20% off every Tote Bag."
+        },
+        {
+          "name": "DIWALICAPFREE",
+          "type": "buyget",
+          "buy_handles": [
+            "runner-sneakers"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy a pair of Runner Sneakers and get one Canvas Cap free (add the cap to your cart)."
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "occasion": "End of Season",
+      "banner": "End of Season: up to 30% off all apparel",
+      "max_discount_pct": 30,
+      "promotions": [
+        {
+          "name": "EOSAPPAREL30",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee",
+            "zip-hoodie"
+          ],
+          "promise": "30% off every Classic Tee and Zip Hoodie."
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "occasion": "End of Season",
+      "banner": "End of Season Markdowns: up to 30% off hoodies, tees and sneakers",
+      "max_discount_pct": 30,
+      "promotions": [
+        {
+          "name": "EOSHOOD30",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "30% off every Zip Hoodie."
+        },
+        {
+          "name": "EOSTEE100",
+          "type": "standard",
+          "target": "items",
+          "method": "fixed",
+          "value": 100,
+          "allocation": "each",
+          "max_quantity": 5,
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "Rs 100 off each Classic Tee (up to 5 tees per order)."
+        },
+        {
+          "name": "EOSSNEAK700",
+          "type": "standard",
+          "target": "items",
+          "method": "fixed",
+          "value": 700,
+          "allocation": "each",
+          "max_quantity": 2,
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "Rs 700 off each pair of Runner Sneakers (up to 2 pairs per order)."
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "occasion": "End of Season",
+      "banner": "End of Season Finale: up to 45% off, plus a free Tote Bag with 2 tees",
+      "max_discount_pct": 45,
+      "promotions": [
+        {
+          "name": "EOSHOOD45",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 45,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "45% off every Zip Hoodie."
+        },
+        {
+          "name": "EOSSNEAK30",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "across",
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "30% off every pair of Runner Sneakers."
+        },
+        {
+          "name": "EOSACC35",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 35,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3",
+            "canvas-cap"
+          ],
+          "promise": "35% off every Sport Socks (3-pack) and Canvas Cap."
+        },
+        {
+          "name": "EOSTOTEFREE",
+          "type": "buyget",
+          "buy_handles": [
+            "classic-tee"
+          ],
+          "buy_min_qty": 2,
+          "target_handles": [
+            "tote-bag"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy 2 Classic Tees and get one Tote Bag free (add the tote to your cart)."
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "occasion": "Republic Day",
+      "banner": "Republic Day: 26% off sitewide - up to 26% off",
+      "max_discount_pct": 26,
+      "promotions": [
+        {
+          "name": "REPUBLIC26",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 26,
+          "allocation": "across",
+          "promise": "26% off everything in your cart. Gift Wrap is never discounted."
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "occasion": "Republic Day",
+      "banner": "Republic Day Tricolour Sale: up to 50% off",
+      "max_discount_pct": 50,
+      "promotions": [
+        {
+          "name": "RDAY26",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 26,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee",
+            "zip-hoodie",
+            "runner-sneakers"
+          ],
+          "promise": "26% off every Classic Tee, Zip Hoodie and pair of Runner Sneakers."
+        },
+        {
+          "name": "RDAYACC50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3",
+            "canvas-cap"
+          ],
+          "promise": "50% off every Sport Socks (3-pack) and Canvas Cap."
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "occasion": "Republic Day",
+      "banner": "Republic Day Grand Parade: up to 50% off, plus free Tote Bag with sneakers",
+      "max_discount_pct": 50,
+      "promotions": [
+        {
+          "name": "RDAYTEE26",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 26,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "26% off every Classic Tee."
+        },
+        {
+          "name": "RDAYFLAT260",
+          "type": "standard",
+          "target": "items",
+          "method": "fixed",
+          "value": 260,
+          "allocation": "each",
+          "max_quantity": 3,
+          "target_handles": [
+            "zip-hoodie",
+            "runner-sneakers"
+          ],
+          "promise": "Rs 260 off each Zip Hoodie and each pair of Runner Sneakers (up to 3 of each per order)."
+        },
+        {
+          "name": "RDAYSOCKS50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "promise": "50% off every Sport Socks (3-pack)."
+        },
+        {
+          "name": "RDAYCAP50",
+          "type": "buyget",
+          "buy_handles": [
+            "sport-socks-3"
+          ],
+          "buy_min_qty": 2,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 50,
+          "promise": "Buy 2 Sport Socks (3-pack) and get one Canvas Cap at 50% off."
+        },
+        {
+          "name": "RDAYTOTEFREE",
+          "type": "buyget",
+          "buy_handles": [
+            "runner-sneakers"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "tote-bag"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy a pair of Runner Sneakers and get one Tote Bag free (add the tote to your cart)."
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "occasion": "Back to College",
+      "banner": "Back to College: up to 30% off Classic Tees",
+      "max_discount_pct": 30,
+      "promotions": [
+        {
+          "name": "COLLEGETEE30",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "30% off every Classic Tee."
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "occasion": "Back to College",
+      "banner": "Campus Kit Sale: up to 40% off, plus a free Tote Bag with any hoodie",
+      "max_discount_pct": 40,
+      "promotions": [
+        {
+          "name": "CAMPUSTEE35",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 35,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "35% off every Classic Tee."
+        },
+        {
+          "name": "CAMPUSSOCKS40",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 40,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "promise": "40% off every Sport Socks (3-pack)."
+        },
+        {
+          "name": "CAMPUSTOTE",
+          "type": "buyget",
+          "buy_handles": [
+            "zip-hoodie"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "tote-bag"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy a Zip Hoodie and get one Tote Bag free (add the tote to your cart)."
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "occasion": "Back to College",
+      "banner": "Back to College Combo Fest: up to 40% off with hoodie and sneaker combos",
+      "max_discount_pct": 40,
+      "promotions": [
+        {
+          "name": "COLLEGEHOOD30",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "30% off every Zip Hoodie."
+        },
+        {
+          "name": "COLLEGETEEHALF",
+          "type": "buyget",
+          "buy_handles": [
+            "zip-hoodie"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "classic-tee"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 50,
+          "promise": "Buy a Zip Hoodie and get one Classic Tee at 50% off."
+        },
+        {
+          "name": "COLLEGESOCKS",
+          "type": "buyget",
+          "buy_handles": [
+            "runner-sneakers"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy a pair of Runner Sneakers and get one Sport Socks (3-pack) free (add the socks to your cart)."
+        },
+        {
+          "name": "COLLEGECAP40",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 40,
+          "allocation": "across",
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "promise": "40% off every Canvas Cap."
+        },
+        {
+          "name": "COLLEGETOTE20",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "across",
+          "target_handles": [
+            "tote-bag"
+          ],
+          "promise": "20% off every Tote Bag."
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "occasion": "Monsoon",
+      "banner": "Monsoon Cover-Up: up to 35% off Zip Hoodies",
+      "max_discount_pct": 35,
+      "promotions": [
+        {
+          "name": "MONSOONHOOD35",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 35,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "35% off every Zip Hoodie."
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "occasion": "Monsoon",
+      "banner": "Monsoon Accessories Sale: up to 40% off",
+      "max_discount_pct": 40,
+      "promotions": [
+        {
+          "name": "MONSOONACC40",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 40,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3",
+            "canvas-cap"
+          ],
+          "promise": "40% off every Sport Socks (3-pack) and Canvas Cap."
+        },
+        {
+          "name": "MONSOONTOTE25",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 25,
+          "allocation": "across",
+          "target_handles": [
+            "tote-bag"
+          ],
+          "promise": "25% off every Tote Bag."
+        },
+        {
+          "name": "MONSOONSNEAK20",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "across",
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "20% off every pair of Runner Sneakers."
+        }
+      ]
+    },
+    {
+      "id": "S15",
+      "occasion": "Monsoon",
+      "banner": "Monsoon Mega Splash: up to 55% off everything",
+      "max_discount_pct": 55,
+      "promotions": [
+        {
+          "name": "SPLASHHOOD45",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 45,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "45% off every Zip Hoodie."
+        },
+        {
+          "name": "SPLASHSNEAK30",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "across",
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "30% off every pair of Runner Sneakers."
+        },
+        {
+          "name": "SPLASHTEE30",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "30% off every Classic Tee."
+        },
+        {
+          "name": "SPLASHSOCKS55",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 55,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "promise": "55% off every Sport Socks (3-pack)."
+        },
+        {
+          "name": "SPLASHCAP50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "across",
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "promise": "50% off every Canvas Cap."
+        },
+        {
+          "name": "SPLASHTOTE25",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 25,
+          "allocation": "across",
+          "target_handles": [
+            "tote-bag"
+          ],
+          "promise": "25% off every Tote Bag."
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "occasion": "Wedding Season",
+      "banner": "Wedding Season: up to 20% off Runner Sneakers",
+      "max_discount_pct": 20,
+      "promotions": [
+        {
+          "name": "WEDSNEAK20",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "across",
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "20% off every pair of Runner Sneakers."
+        }
+      ]
+    },
+    {
+      "id": "S17",
+      "occasion": "Wedding Season",
+      "banner": "Wedding Gifting Sale: up to 30% off, plus a free Canvas Cap with 2 tees",
+      "max_discount_pct": 30,
+      "promotions": [
+        {
+          "name": "WEDSNEAK25",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 25,
+          "allocation": "across",
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "25% off every pair of Runner Sneakers."
+        },
+        {
+          "name": "WEDHOOD30",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "30% off every Zip Hoodie."
+        },
+        {
+          "name": "WEDCAPFREE",
+          "type": "buyget",
+          "buy_handles": [
+            "classic-tee"
+          ],
+          "buy_min_qty": 2,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy 2 Classic Tees and get one Canvas Cap free (add the cap to your cart)."
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "occasion": "Wedding Season",
+      "banner": "Big Fat Wedding Sale: up to 50% off, plus free gifts",
+      "max_discount_pct": 50,
+      "promotions": [
+        {
+          "name": "BFWSNEAK35",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 35,
+          "allocation": "across",
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "35% off every pair of Runner Sneakers."
+        },
+        {
+          "name": "BFWHOOD40",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 40,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "40% off every Zip Hoodie."
+        },
+        {
+          "name": "BFWSOCKS50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "promise": "50% off every Sport Socks (3-pack)."
+        },
+        {
+          "name": "BFWCAPFREE",
+          "type": "buyget",
+          "buy_handles": [
+            "classic-tee"
+          ],
+          "buy_min_qty": 2,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy 2 Classic Tees and get one Canvas Cap free (add the cap to your cart)."
+        },
+        {
+          "name": "BFWTOTEFREE",
+          "type": "buyget",
+          "buy_handles": [
+            "runner-sneakers"
+          ],
+          "buy_min_qty": 1,
+          "target_handles": [
+            "tote-bag"
+          ],
+          "apply_qty": 1,
+          "method": "percentage",
+          "value": 100,
+          "promise": "Buy a pair of Runner Sneakers and get one Tote Bag free (add the tote to your cart)."
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "occasion": "Flash Friday",
+      "banner": "Flash Friday: up to 50% off a Zip Hoodie",
+      "max_discount_pct": 50,
+      "promotions": [
+        {
+          "name": "FLASHHOOD50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "50% off one Zip Hoodie per order."
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "occasion": "Flash Friday",
+      "banner": "Flash Friday Doubles: up to 50% off",
+      "max_discount_pct": 50,
+      "promotions": [
+        {
+          "name": "FLASHSNEAK40",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 40,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "40% off one pair of Runner Sneakers per order."
+        },
+        {
+          "name": "FLASHTEE50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "each",
+          "max_quantity": 2,
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "50% off up to 2 Classic Tees per order."
+        },
+        {
+          "name": "FLASHCAP50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "each",
+          "max_quantity": 2,
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "promise": "50% off up to 2 Canvas Caps per order."
+        }
+      ]
+    },
+    {
+      "id": "S21",
+      "occasion": "Flash Friday",
+      "banner": "Flash Friday Doorbusters: up to 60% off everything",
+      "max_discount_pct": 60,
+      "promotions": [
+        {
+          "name": "DBSNEAK45",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 45,
+          "allocation": "each",
+          "max_quantity": 2,
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "45% off up to 2 pairs of Runner Sneakers per order."
+        },
+        {
+          "name": "DBHOOD50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "each",
+          "max_quantity": 2,
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "50% off up to 2 Zip Hoodies per order."
+        },
+        {
+          "name": "DBTEE55",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 55,
+          "allocation": "each",
+          "max_quantity": 2,
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "55% off up to 2 Classic Tees per order."
+        },
+        {
+          "name": "DBACC60",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 60,
+          "allocation": "each",
+          "max_quantity": 2,
+          "target_handles": [
+            "sport-socks-3",
+            "canvas-cap"
+          ],
+          "promise": "60% off up to 2 Sport Socks (3-pack) and up to 2 Canvas Caps per order."
+        },
+        {
+          "name": "DBTOTE25",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 25,
+          "allocation": "each",
+          "max_quantity": 2,
+          "target_handles": [
+            "tote-bag"
+          ],
+          "promise": "25% off up to 2 Tote Bags per order."
+        }
+      ]
+    },
+    {
+      "id": "S22",
+      "occasion": "Clearance",
+      "banner": "Clearance: up to 60% off Sport Socks",
+      "max_discount_pct": 60,
+      "promotions": [
+        {
+          "name": "CLRSOCKS60",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 60,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "promise": "60% off every Sport Socks (3-pack)."
+        }
+      ]
+    },
+    {
+      "id": "S23",
+      "occasion": "Clearance",
+      "banner": "Clearance Corner: up to 55% off tees and caps",
+      "max_discount_pct": 55,
+      "promotions": [
+        {
+          "name": "CLRTEE50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "50% off every Classic Tee."
+        },
+        {
+          "name": "CLRCAP55",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 55,
+          "allocation": "across",
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "promise": "55% off every Canvas Cap."
+        }
+      ]
+    },
+    {
+      "id": "S24",
+      "occasion": "Clearance",
+      "banner": "Final Clearance: up to 65% off everything must go",
+      "max_discount_pct": 65,
+      "promotions": [
+        {
+          "name": "FINALTEE55",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 55,
+          "allocation": "across",
+          "target_handles": [
+            "classic-tee"
+          ],
+          "promise": "55% off every Classic Tee."
+        },
+        {
+          "name": "FINALHOOD50",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "across",
+          "target_handles": [
+            "zip-hoodie"
+          ],
+          "promise": "50% off every Zip Hoodie."
+        },
+        {
+          "name": "FINALSNEAK45",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 45,
+          "allocation": "across",
+          "target_handles": [
+            "runner-sneakers"
+          ],
+          "promise": "45% off every pair of Runner Sneakers."
+        },
+        {
+          "name": "FINALSOCKS65",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 65,
+          "allocation": "across",
+          "target_handles": [
+            "sport-socks-3"
+          ],
+          "promise": "65% off every Sport Socks (3-pack)."
+        },
+        {
+          "name": "FINALCAP60",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 60,
+          "allocation": "across",
+          "target_handles": [
+            "canvas-cap"
+          ],
+          "promise": "60% off every Canvas Cap."
+        },
+        {
+          "name": "FINALTOTE25",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 25,
+          "allocation": "across",
+          "target_handles": [
+            "tote-bag"
+          ],
+          "promise": "25% off every Tote Bag."
+        }
+      ]
+    }
+  ]
+}

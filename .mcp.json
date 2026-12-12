@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "worstcart": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "worstcart.mcp_server"]
+    }
+  }
+}

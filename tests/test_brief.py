@@ -1,0 +1,31 @@
+from worstcart.brief import compile_brief
+from worstcart.catalog import SYNTHETIC_CATALOG as C
+
+
+def by_name(promos):
+    return {p.name: p for p in promos}
+
+
+def test_diwali_brief_reads_three_offers_and_banner():
+    promos, spec, reader = compile_brief("DIWALI — up to 50% off! 10% off everything. Flat ₹300 off on orders above ₹999. "
+                                         "Socks: 50% off.", C, use_ai=False)
+    assert reader == "pattern reader"
+    kinds = sorted((p.target, p.method, float(p.value)) for p in promos)
+    assert ("order", "fixed", 300.0) in kinds and ("order", "percentage", 10.0) in kinds
+    socks = [p for p in promos if p.target_handles == ["sport-socks-3"]]
+    assert socks and float(socks[0].value) == 50
+    assert float(spec.max_discount_pct) == 50
+    assert any(float(p.min_item_subtotal or 0) == 999 for p in promos)
+
+
+def test_buy_get_brief():
+    promos, _, _ = compile_brief("Buy 2 tees or caps, get 1 tote free.", C, use_ai=False)
+    bg = [p for p in promos if p.type == "buyget"]
+    assert bg and set(bg[0].buy_handles) == {"classic-tee", "canvas-cap"} and bg[0].target_handles == ["tote-bag"]
+    assert float(bg[0].value) == 100 and bg[0].buy_min_qty == 2 and bg[0].apply_qty == 1
+
+
+def test_costs_never_in_prompt():
+    from worstcart.brief import catalog_for_prompt
+    text = catalog_for_prompt(C)
+    assert "210" not in text and "cost" not in text.lower()
