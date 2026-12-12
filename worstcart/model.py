@@ -45,7 +45,8 @@ class Promotion:
     allocation: Literal["each", "across"] = "across"
     max_quantity: Optional[int] = None
     target_handles: Optional[list[str]] = None   # None = all products
-    min_item_subtotal: Optional[Fraction] = None  # cart rule: item_subtotal >= X (rupees)
+    min_item_subtotal: Optional[Fraction] = None  # cart rule: <min_rule_attr> >= X (rupees)
+    min_rule_attr: str = "item_subtotal"           # Medusa cart attribute for the minimum: item_subtotal | item_total
     # buy-get
     buy_handles: Optional[list[str]] = None
     buy_min_qty: int = 0

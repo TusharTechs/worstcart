@@ -1,0 +1,12 @@
+{
+ "summary": {
+  "headline": "5 of 6",
+  "subline": "known Medusa promotion bugs found by a blind 480-cart run on real releases (3 fixed ones vanish on the fixed release; 2 are still open in 2.23.2; 1 missed)",
+  "releases": [
+   "2.22.0",
+   "2.23.2"
+  ],
+  "carts_per_release": 480,
+  "seed": 7
+ }
+}

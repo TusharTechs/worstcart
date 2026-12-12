@@ -16,6 +16,11 @@ from .model import Catalog, Cart, PricedCart, Promotion
 
 EPS = Fraction(1, 10000)   # MEDUSA_EPSILON default "0.0001"
 
+# Historical behaviour switches, used only by the answer-key benchmark to explain older releases.
+LEGACY = {"rank_buyget_by_line_subtotal": False,     # Medusa < PR #17444 (issue #17272)
+          "buyget_targets_nondiscountable": False,   # Medusa < PR #17443 (issue #17325)
+          "buyget_consumed_per_side": False}         # older releases: other buy-gets' units counted per side only
+
 
 def _sort_key_promos(promos: list[Promotion]) -> list[Promotion]:
     # DB query orders by application_method.value DESC, then a stable sort puts buy-get first
@@ -91,18 +96,25 @@ def _apply_buyget(p: Promotion, items: list[_Item], applied: dict, out: dict, co
     unit = {i.id: i.subtotal / i.qty for i in items}
     buy_set, tgt_set = set(p.buy_handles), (set(p.target_handles) if p.target_handles is not None else None)
     # most expensive unit price first; stable for ties
-    buy = sorted([i for i in items if i.id in buy_set], key=lambda i: -unit[i.id])
-    tgt = sorted([i for i in items if i.discountable and (tgt_set is None or i.id in tgt_set)], key=lambda i: -unit[i.id])
-    other_consumed = {k: v for k, v in consumed.items() if k != p.name}
+    rank = (lambda i: -i.subtotal) if LEGACY["rank_buyget_by_line_subtotal"] else (lambda i: -unit[i.id])
+    disc_ok = (lambda i: True) if LEGACY["buyget_targets_nondiscountable"] else (lambda i: i.discountable)
+    buy = sorted([i for i in items if i.id in buy_set], key=rank)
+    tgt = sorted([i for i in items if disc_ok(i) and (tgt_set is None or i.id in tgt_set)], key=rank)
+    other_consumed = {k: v for k, v in consumed.items() if k != p.name and not k.endswith("|buy") and not k.endswith("|tgt")}
+    other_buy = {k: v for k, v in consumed.items() if k.endswith("|buy") and k[:-4] != p.name}
+    other_tgt = {k: v for k, v in consumed.items() if k.endswith("|tgt") and k[:-4] != p.name}
 
-    def remaining(lst):
+    def remaining(lst, side=None):
         r = {}
+        src = other_consumed if not LEGACY["buyget_consumed_per_side"] else (other_buy if side == "buy" else other_tgt)
         for i in lst:
-            used = sum(c.get(i.id, 0) for c in other_consumed.values())
+            used = sum(c.get(i.id, 0) for c in src.values())
             r[i.id] = max(i.qty - used, 0)
         return r
 
-    rem_buy, rem_tgt = remaining(buy), remaining(tgt)
+    rem_buy, rem_tgt = remaining(buy, "buy"), remaining(tgt, "tgt")
+    buy_used_total: dict = {}
+    tgt_used_total: dict = {}
     tgt_ids = {i.id for i in tgt}
     buy_order = [i for i in buy if i.id not in tgt_ids] + [i for i in buy if i.id in tgt_ids]
     max_apply = p.max_quantity if p.max_quantity is not None else 1
@@ -170,7 +182,13 @@ def _apply_buyget(p: Promotion, items: list[_Item], applied: dict, out: dict, co
                 rem_tgt[iid] -= q
         for iid, q in buy_res + tgt_res:
             total_used[iid] = total_used.get(iid, 0) + q
+        for iid, q in buy_res:
+            buy_used_total[iid] = buy_used_total.get(iid, 0) + q
+        for iid, q in tgt_res:
+            tgt_used_total[iid] = tgt_used_total.get(iid, 0) + q
     consumed[p.name] = total_used
+    consumed[p.name + "|buy"] = buy_used_total
+    consumed[p.name + "|tgt"] = tgt_used_total
     for iid, a in amounts.items():
         if a > 0:
             out[iid] = out.get(iid, Fraction(0)) + a

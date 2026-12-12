@@ -93,7 +93,7 @@ class Referee:
             am.setdefault("max_quantity", promo.apply_qty)
         rules = []
         if promo.min_item_subtotal is not None:
-            rules.append({"attribute": "item_subtotal", "operator": "gte",
+            rules.append({"attribute": promo.min_rule_attr, "operator": "gte",
                           "values": [str(_num(promo.min_item_subtotal))]})
         return {"code": code, "type": promo.type, "status": "active", "is_automatic": False,
                 "application_method": am, "rules": rules}
@@ -156,4 +156,14 @@ class Referee:
             item_total=exact(c.get("item_total")), line_totals=line_totals, line_discounts=line_discounts,
             applied_codes=[p["code"] for p in c.get("promotions", [])], raw=c, seconds=time.time() - t0)
 
-
+    def touch(self, cart_id: str) -> "Fraction":
+        """Re-save the first line with the same quantity (a no-op edit) and return the new cart total.
+        A stable engine must return the same total."""
+        h = self._store_headers()
+        c = self.http.get(f"{self.base}/store/carts/{cart_id}", headers=h, params={"fields": "+items.quantity"}).json()["cart"]
+        it = c["items"][0]
+        r = self.http.post(f"{self.base}/store/carts/{cart_id}/line-items/{it['id']}", headers=h,
+                           json={"quantity": it["quantity"]})
+        r.raise_for_status()
+        c = self.http.get(f"{self.base}/store/carts/{cart_id}", headers=h, params={"fields": "+total"}).json()["cart"]
+        return exact(c["total"])
