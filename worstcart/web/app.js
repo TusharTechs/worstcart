@@ -146,11 +146,11 @@ async function loadStats() {
     const A = s["agent-sales-withcost"], B = s["agent-sales-nocost"];
     if (A && B) items.push(`<div class="stat"><b>0 false alarms</b><span>on ${A.checked + B.checked} sales written blind by an AI marketing agent told the owner's rules (${A.sales_breaking_a_rule + B.sales_breaking_a_rule} broke a rule). The study exposed one false-alarm class, now fixed.</span></div>`);
     $("#stats").innerHTML = items.join("");
-    const f = s["fidelity-1000"], b = s.benchmark;
+    const f = s["fidelity-1000"], b = s.benchmark, c = s.campaign && s.campaign.scenarios && s.campaign.scenarios.base;
     $("#heronums").innerHTML = [
+      c && `<div><b class="bad">₹${Math.round(c.as_written.per_1000_orders.leak).toLocaleString("en-IN")}</b><span>given away against the owner's rules per 1,000 orders of the Diwali sale (simulated campaign; ${Math.round(c.as_written.share_breaking * 100)}% of orders break a rule)</span></div>`,
       f && `<div><b>${f.agree.toLocaleString()} / ${f.n.toLocaleString()}</b><span>random carts priced exactly like the live Medusa checkout</span></div>`,
       b && `<div><b>${esc(b.headline)}</b><span>known Medusa pricing bugs found blind, 2 still open in the latest release</span></div>`,
-      `<div><b>0.7 s</b><span>to search 13,480 carts for the Diwali sale</span></div>`,
       `<div><b>4 MCP tools</b><span>so an AI agent cannot launch a sale that fails</span></div>`,
     ].filter(Boolean).join("");
   } catch (e) { $("#proof").classList.add("hidden"); }

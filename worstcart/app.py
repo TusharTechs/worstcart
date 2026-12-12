@@ -127,7 +127,7 @@ def agent_demo():
 @app.get("/api/stats")
 def stats():
     out = {}
-    for name in ("fidelity-1000.json", "benchmark.json", "agent-sales-withcost.json", "agent-sales-nocost.json"):
+    for name in ("fidelity-1000.json", "benchmark.json", "agent-sales-withcost.json", "agent-sales-nocost.json", "campaign.json"):
         f = RESULTS / name
         if f.exists():
             out[name.split(".")[0]] = json.loads(f.read_text()).get("summary")

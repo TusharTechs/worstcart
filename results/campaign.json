@@ -1,0 +1,148 @@
+{
+ "what": "Demo Diwali sale over a simulated campaign. SYNTHETIC catalog, costs and order mix; assumptions below.",
+ "brief": "DIWALI DHAMAKA — up to 50% off!\n10% off everything sitewide.\nFlat ₹300 off on orders above ₹999.\nSocks: 50% off.\nBuy 2 tees or caps, get 1 tote free.",
+ "assumptions": {
+  "orders_per_scenario": 10000,
+  "seed": 48,
+  "items_per_order_weights": {
+   "small baskets": {
+    "1": 55,
+    "2": 25,
+    "3": 12,
+    "4": 5,
+    "5": 2,
+    "6": 1
+   },
+   "base": {
+    "1": 40,
+    "2": 27,
+    "3": 16,
+    "4": 9,
+    "5": 5,
+    "6": 3
+   },
+   "large baskets": {
+    "1": 25,
+    "2": 25,
+    "3": 20,
+    "4": 14,
+    "5": 9,
+    "6": 7
+   }
+  },
+  "product_popularity_weights": {
+   "classic-tee": 30,
+   "sport-socks-3": 25,
+   "canvas-cap": 12,
+   "tote-bag": 12,
+   "zip-hoodie": 10,
+   "runner-sneakers": 6,
+   "gift-wrap": 5
+  },
+  "leak_definition": "per order, the largest of: below-cost shortfall, discount beyond the banner %, min-spend discount paid below the minimum"
+ },
+ "fix": {
+  "steps": [
+   "Remove FLAT300",
+   "Exclude Sport Socks (3-pack) from PCT100 (as an item-level 10% offer)"
+  ],
+  "reach_kept": 0.6404
+ },
+ "scenarios": {
+  "small baskets": {
+   "as_written": {
+    "orders": 10000,
+    "orders_breaking_a_rule": 2130,
+    "share_breaking": 0.213,
+    "per_1000_orders": {
+     "below_cost": 3.44,
+     "over_banner": 2921.3,
+     "unearned": 16980.0,
+     "leak": 19585.99,
+     "revenue": 1001488.26,
+     "margin": 420275.26,
+     "savings": 278795.74
+    }
+   },
+   "with_fix": {
+    "orders": 10000,
+    "orders_breaking_a_rule": 0,
+    "share_breaking": 0.0,
+    "per_1000_orders": {
+     "below_cost": 0.0,
+     "over_banner": 0.0,
+     "unearned": 0.0,
+     "leak": 0.0,
+     "revenue": 1095724.62,
+     "margin": 514511.62,
+     "savings": 184559.38
+    }
+   }
+  },
+  "base": {
+   "as_written": {
+    "orders": 10000,
+    "orders_breaking_a_rule": 2119,
+    "share_breaking": 0.2119,
+    "per_1000_orders": {
+     "below_cost": 12.19,
+     "over_banner": 2806.84,
+     "unearned": 26700.0,
+     "leak": 28886.03,
+     "revenue": 1223777.68,
+     "margin": 509826.68,
+     "savings": 350127.92
+    }
+   },
+   "with_fix": {
+    "orders": 10000,
+    "orders_breaking_a_rule": 0,
+    "share_breaking": 0.0,
+    "per_1000_orders": {
+     "below_cost": 0.0,
+     "over_banner": 0.0,
+     "unearned": 0.0,
+     "leak": 0.0,
+     "revenue": 1342496.24,
+     "margin": 628545.24,
+     "savings": 231409.36
+    }
+   }
+  },
+  "large baskets": {
+   "as_written": {
+    "orders": 10000,
+    "orders_breaking_a_rule": 2083,
+    "share_breaking": 0.2083,
+    "per_1000_orders": {
+     "below_cost": 19.77,
+     "over_banner": 2483.13,
+     "unearned": 37920.0,
+     "leak": 39468.45,
+     "revenue": 1531546.43,
+     "margin": 635602.43,
+     "savings": 445504.27
+    }
+   },
+   "with_fix": {
+    "orders": 10000,
+    "orders_breaking_a_rule": 0,
+    "share_breaking": 0.0,
+    "per_1000_orders": {
+     "below_cost": 0.0,
+     "over_banner": 0.0,
+     "unearned": 0.0,
+     "leak": 0.0,
+     "revenue": 1684525.68,
+     "margin": 788581.68,
+     "savings": 292525.02
+    }
+   }
+  }
+ },
+ "live_check": {
+  "engine": "Medusa 2.23.2 (self-hosted)",
+  "orders_replayed": 40,
+  "totals_agree": 40
+ }
+}

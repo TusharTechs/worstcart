@@ -17,6 +17,12 @@ checks out that cart through Medusa's own Store API, and shows the charged total
 match to 13 decimal places). Then **Propose fixes** returns ranked edits, each re-proved by the same search, for
 example *"Remove FLAT300 + exclude socks from the 10% sitewide offer: keeps 64% of everyday-basket savings, passes every check."*
 
+Over a whole campaign it adds up: on 10,000 simulated Diwali orders (stated basket assumptions, synthetic
+catalog), **21% of orders break one of the owner's rules** and **₹28,886 per 1,000 orders** is given away against
+them (₹19.6k–₹39.5k across basket-size assumptions). With WorstCart's verified fix, 0 orders break a rule and
+shoppers still save ₹231 per order on average. 40 of 40 sampled orders re-priced on live Medusa agree.
+[`study/campaign/run.py`](study/campaign/run.py) · [`results/campaign.json`](results/campaign.json)
+
 **Watch it:** [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) (2 min, recorded from the real app) ·
 **Deck:** [`pitch/WorstCart-deck.pdf`](pitch/WorstCart-deck.pdf)
 
