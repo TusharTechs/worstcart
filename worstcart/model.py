@@ -74,7 +74,7 @@ Cart = dict  # handle -> quantity (Medusa merges same-variant lines, so one line
 class Spec:
     """What the merchant intends and what the shopper was promised. Checked on every cart."""
     margin_floor_pct: Optional[Fraction] = Fraction(0)     # order margin must be >= this % of revenue
-    no_below_cost_line: bool = True                        # no product line sold below its cost
+    no_below_cost_line: bool = False                       # strict: no product line below its cost (off: free gifts are normal)
     max_discount_pct: Optional[Fraction] = None            # banner promise: "up to X% off"
     min_spend_after_discount: bool = False                 # a min-spend offer requires paying >= the minimum
     whole_paise: bool = True                               # money on the checkout must be whole paise

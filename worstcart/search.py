@@ -148,11 +148,14 @@ class Searcher:
                 for cart in self.splits(counts):
                     self.evaluate(cart, f"exhaustive ≤{K} items")
 
-    def deep(self, max_items: int, seeds: int = 12):
+    def deep(self, max_items: int, seeds: int = 12, quick: bool = False):
         reps = self.reps
         # 1. single-class and pair quantity scans
-        qs = sorted(set([1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200]))
+        qs = [1, 2, 3, 5, 10, 20, 40, 60, 100] if quick else [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60,
+                                                              80, 100, 150, 200]
         qs = [q for q in qs if q <= max_items]
+        if quick:
+            seeds = 3
         for h in reps:
             for q in qs:
                 self.evaluate({h: q}, f"deep scan ≤{max_items}")
@@ -187,11 +190,11 @@ class Searcher:
 
 
 def search(catalog: Catalog, promos: list[Promotion], spec: Spec, K: int = 8, max_items: int = 200,
-           pricer=medusa_profile.price, budget: int | None = None) -> SearchResult:
+           pricer=medusa_profile.price, budget: int | None = None, quick: bool = False) -> SearchResult:
     t0 = time.time()
     s = Searcher(catalog, promos, spec, pricer, budget)
     s.exhaustive(K)
-    s.deep(max_items)
+    s.deep(max_items, quick=quick)
     s.res.seconds = time.time() - t0
     s.res.bounds = f"every cart up to {K} items over {s.res.classes} product classes, plus deep search up to {max_items} items"
     return s.res
