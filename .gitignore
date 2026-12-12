@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.worstcart-store.json
+node_modules/
+.DS_Store
+runs/

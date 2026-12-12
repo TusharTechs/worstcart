@@ -1,0 +1,9 @@
+@import "../../node_modules/tailwindcss/index.css";
+@import "../../node_modules/@medusajs/ui-preset/dist/theme.css";
+@import "../../node_modules/@medusajs/dashboard/dist/app.css";
+
+@source ".";
+@source "../../node_modules/@medusajs/dashboard/dist";
+@source "../../src/admin";
+@source "../../node_modules/@medusajs/draft-order/.medusa/server/src/admin";
+@source "../../node_modules/@medusajs/cloud/.medusa/server/src/admin";
