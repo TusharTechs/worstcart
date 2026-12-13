@@ -11,3 +11,4 @@ runs/
 bench/medusa-*/
 
 .worstcart-receipt-key.pem
+.wellknown-claim.json

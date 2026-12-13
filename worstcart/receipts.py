@@ -23,8 +23,10 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 
 KEY_FILE = Path(os.environ.get("WORSTCART_RECEIPT_KEY_FILE",
                                Path(__file__).resolve().parent.parent / ".worstcart-receipt-key.pem"))
-# Wellknown record id once WorstCart is listed and claimed there; until then an honest placeholder.
-PROVIDER_ID = os.environ.get("WORSTCART_WELLKNOWN_ID", "ag_unlisted")  # Wellknown ids start with ag_
+# WorstCart's own Wellknown record id (wellknown.json, written by study/identity/claim.py once it is listed);
+# until then an honest placeholder. Wellknown ids start with ag_.
+_WK = Path(__file__).resolve().parent.parent / "wellknown.json"
+PROVIDER_ID = os.environ.get("WORSTCART_WELLKNOWN_ID") or (json.loads(_WK.read_text())["id"] if _WK.exists() else "ag_unlisted")
 CAPABILITY = "commerce.pricing"
 _key: Ed25519PrivateKey | None = None
 
