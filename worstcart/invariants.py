@@ -28,9 +28,10 @@ KIND_LABEL = {
 
 def rupees(x: Fraction) -> str:
     v = float(x)
-    if abs(v) < 0.01 and v != 0:
-        return f"₹{v:.4f}"
-    return f"₹{v:,.2f}"
+    sign, v = ("−" if v < 0 else ""), abs(v)
+    if v < 0.01 and v != 0:
+        return f"{sign}₹{v:.4f}"
+    return f"{sign}₹{v:,.2f}"
 
 
 def check(pc: PricedCart, spec: Spec, promos: list[Promotion], catalog: Catalog) -> list[Violation]:

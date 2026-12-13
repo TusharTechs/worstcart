@@ -104,8 +104,8 @@ nav a:hover, nav a.active { opacity: 1; border-bottom-color: currentColor; }
   text-transform: uppercase; color: #c3281f; border: 3px solid currentColor; border-radius: 6px; padding: 7px 11px 6px; mix-blend-mode: multiply; opacity: .9; }
 .stamp.ok { color: #146c3c; }
 .stamp.engine { color: #84530a; }
-.stamp.verified { position: absolute; margin: 0; bottom: 30px; left: 16px; font-size: 12.5px; padding: 5px 8px 4px; transform: rotate(6deg); animation: thud2 .4s cubic-bezier(.3,1.6,.5,1) both; }
-@keyframes thud2 { from { opacity: 0; transform: rotate(6deg) scale(1.9); } to { opacity: .9; transform: rotate(6deg) scale(1); } }
+.stamp.verified { position: relative; margin: 6px auto 0 8px; font-size: 14px; padding: 6px 9px 5px; transform: rotate(5deg); animation: thud2 .4s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes thud2 { from { opacity: 0; transform: rotate(5deg) scale(1.9); } to { opacity: .9; transform: rotate(5deg) scale(1); } }
 .printing .r-head, .printing .r-line, .printing .r-sep { opacity: 0; transform: translateY(-3px); animation: print .3s var(--ease) forwards; }
 .printing .stamp { opacity: 0; transform: rotate(-7deg) scale(1.9); animation: thud .38s cubic-bezier(.3,1.6,.5,1) forwards; }
 @keyframes print { to { opacity: 1; transform: none; } }

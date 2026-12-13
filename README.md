@@ -31,7 +31,7 @@ those rules don't allow (mostly the ₹300 offer paying out on orders under ₹9
 shoppers still save ₹231 per order on average. 40 of 40 sampled orders re-priced on live Medusa agree.
 [`study/campaign/run.py`](study/campaign/run.py) · [`results/campaign.json`](results/campaign.json)
 
-**Watch it:** [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) (2 min, recorded from the real app) ·
+**Watch it:** [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) (2:46, product shots captured from the running app) ·
 **Deck:** [`pitch/WorstCart-deck.pdf`](pitch/WorstCart-deck.pdf)
 
 ## A real AI agent hits the gate
