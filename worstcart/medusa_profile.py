@@ -202,7 +202,8 @@ def price(cart: Cart, promos: list[Promotion], catalog: Catalog) -> PricedCart:
     line_disc: dict = {}
     consumed: dict = {}
     for p in _sort_key_promos(promos):
-        if p.min_item_subtotal is not None and not (item_subtotal >= p.min_item_subtotal):
+        if p.min_item_subtotal is not None and not (item_subtotal > p.min_item_subtotal if p.min_strict
+                                                     else item_subtotal >= p.min_item_subtotal):
             continue
         out: dict = {}
         if p.type == "buyget":

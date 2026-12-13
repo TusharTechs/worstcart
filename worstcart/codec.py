@@ -7,6 +7,14 @@ from fractions import Fraction
 from .model import Promotion, Spec
 
 
+def min_is_strict(text: str) -> bool:
+    """'above ₹999' / 'over' / 'more than' is strictly greater; 'at least', 'minimum', '₹999 and above' are inclusive."""
+    low = text.lower()
+    if re.search(r"at least|minimum|min\.? |or more|and above|or above|and over|& above|\+\s*(?:only)?$|of (?:rs\.?|inr|₹)", low):
+        return False
+    return bool(re.search(r"\b(?:above|over|more than|exceeding|greater than)\b", low))
+
+
 def promo_from_dict(d: dict) -> Promotion:
     d = {k: v for k, v in d.items() if k in Promotion.__dataclass_fields__}
     d["value"] = Fraction(str(d.get("value", 0)))
@@ -17,6 +25,8 @@ def promo_from_dict(d: dict) -> Promotion:
         m = re.search(r"(?:above|over|of at least|minimum(?: order)?(?: of)?)\s*(?:₹|rs\.?|inr)\s*([\d,]+)", d["promise"], re.I)
         if m:   # the amount the shopper was promised, read from the offer's own words
             d["promised_min"] = Fraction(m.group(1).replace(",", ""))
+    if "min_strict" not in d and d.get("min_item_subtotal") is not None and d.get("promise"):
+        d["min_strict"] = min_is_strict(d["promise"])   # older clients: the offer's own words decide
     return Promotion(**d)
 
 

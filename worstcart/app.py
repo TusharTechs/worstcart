@@ -109,6 +109,12 @@ class ReplayCartIn(BaseModel):
     cart: dict[str, int]
 
 
+class CompareIn(BaseModel):
+    run_id: str
+    promotions: list[dict[str, Any]]
+    cart: dict[str, int]
+
+
 @app.get("/")
 def index():
     return FileResponse(WEB / "index.html")
@@ -126,6 +132,52 @@ def catalog():
 
 
 STUDY = Path(__file__).resolve().parent.parent / "study"
+
+
+def _norm(promos: list[dict]) -> list:
+    return sorted((p.get("name"), float(p.get("value") or 0), p.get("min_item_subtotal"), p.get("max_quantity"),
+                   tuple(sorted(p.get("target_handles") or [])) or None, p.get("buy_min_qty") or 0) for p in promos)
+
+
+def _label_versions(steps: list[dict]) -> None:
+    """Name each sale the agent checked or launched by comparing its normalized promotions with the original
+    reading and the fixes WorstCart offered. Labels come from the recorded data, never from the story."""
+    original, offered = None, []
+    for st in steps:
+        o, i = st.get("output") or {}, st.get("input") or {}
+        if st["tool"] == "verify_promotion" and i.get("brief") and original is None:
+            original = o.get("promotions_json")
+            st["version"] = "original sale"
+        elif st["tool"] == "propose_fixes":
+            offered = [f["promotions"] for f in o.get("fixes", [])]
+        elif st["tool"] in ("verify_promotion", "create_promotion") and i.get("promotions") is not None:
+            n = _norm(i["promotions"])
+            if original is not None and n == _norm(original):
+                st["version"] = "original sale"
+            elif any(n == _norm(f) for f in offered):
+                k = next(j for j, f in enumerate(offered) if n == _norm(f))
+                st["version"] = f"fix option {k + 1}"
+            else:
+                st["version"] = "agent's own revision"
+            base = original or []
+            names = {p["name"]: p for p in base}
+            diff = []
+            for p in i["promotions"]:
+                b = names.get(p["name"])
+                if b and b.get("min_item_subtotal") != p.get("min_item_subtotal"):
+                    diff.append(f"{p['name']} minimum ₹{b.get('min_item_subtotal')} → ₹{p.get('min_item_subtotal')}")
+                if b and b.get("value") != p.get("value"):
+                    diff.append(f"{p['name']} {b.get('value')} → {p.get('value')}")
+                if b:
+                    alld = {q.handle for q in service.CATALOG.products if q.discountable}
+                    scope = lambda x: set(x.get("target_handles") or alld) if x.get("target") != "order" else alld
+                    gone = scope(b) - scope(p)
+                    if gone:
+                        diff.append(f"{p['name']} no longer applies to "
+                                    + ", ".join(sorted(service.CATALOG[h].title for h in gone)))
+            gone = [n for n in names if n not in {p["name"] for p in i["promotions"]}]
+            diff += [f"{g} removed" for g in gone]
+            st["changes"] = diff
 
 
 @app.get("/api/agent-demo")
@@ -153,6 +205,7 @@ def agent_demo():
                         pending[c["tool_use_id"]]["output"] = {"text": txt[:400]}
         elif e["type"] == "result":
             final = e
+    _label_versions(steps)
     task = (STUDY / "agent_demo" / "task.md").read_text()
     return {"model": d["model"], "task": task, "steps": steps,
             "final": final.get("final_message", ""), "turns": final.get("num_turns"), "seconds": final.get("duration_s")}
@@ -197,6 +250,16 @@ def replay_cart(body: ReplayCartIn):
     if len(body.promotions) > MAX_PROMOS or sum(body.cart.values()) > 200 or any(q < 0 for q in body.cart.values()):
         raise HTTPException(413, "Cart or promotion list too large")
     return service.replay(body.promotions, body.cart)
+
+
+@app.post("/api/compare")
+def compare(body: CompareIn):
+    """The identical basket priced under the original sale and a revised one (model prediction)."""
+    if body.run_id not in service.RUNS:
+        raise HTTPException(404, "Run expired; check the sale again")
+    if len(body.promotions) > MAX_PROMOS or sum(body.cart.values()) > 200 or any(q < 0 for q in body.cart.values()):
+        raise HTTPException(413, "Cart or promotion list too large")
+    return service.compare(body.run_id, body.promotions, body.cart)
 
 
 _SANDBOX_LOCK = threading.Lock()

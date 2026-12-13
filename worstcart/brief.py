@@ -14,6 +14,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
+from .codec import min_is_strict
 from .model import Catalog, Promotion, Spec
 
 MODEL = os.environ.get("WORSTCART_MODEL", "claude-opus-5-5")
@@ -82,6 +83,9 @@ def to_model(cs: CompiledSale, catalog: Catalog) -> tuple[list[Promotion], Spec]
             promos[-1].max_quantity = p.apply_qty
         if p.type == "standard" and p.target == "items" and p.allocation == "each" and p.max_quantity is None:
             promos[-1].max_quantity = 10
+    for p in promos:   # the offer's own words decide the comparator, whichever reader produced it
+        if p.min_item_subtotal is not None:
+            p.min_strict = min_is_strict(p.promise or "")
     s = cs.spec
     if not s.min_spend_after_discount and any(p.min_item_subtotal for p in promos):
         s.min_spend_after_discount = True

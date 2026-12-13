@@ -10,7 +10,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23c8201a'/%3E%3Cpath d='M7 11h6l5.6 20.5L24.5 19l5.9 12.5L36 11' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18.6' cy='38' r='3.4' fill='%23fff'/%3E%3Ccircle cx='30.4' cy='38' r='3.4' fill='%23111'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="/static/style.css?v=7">
+  <link rel="stylesheet" href="/static/style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#try">Skip to the tool</a>
@@ -29,12 +29,11 @@
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1 id="hero-h">Find the one cart that makes your sale lose money.</h1>
-      <p class="lede">Stacked discounts look fine one at a time. WorstCart searches every cart, finds the exact one that
-        sells below cost or breaks the banner promise, replays it on a real Medusa checkout, and gives AI agents an MCP
-        gate that refuses to launch a sale that fails.</p>
+      <p class="lede">WorstCart tests discount combinations, replays the losing basket on Medusa and blocks an AI agent
+        from publishing a failing sale. Every cart up to 8 items is checked exactly; larger carts are scanned up to 200 items.</p>
       <div class="cta">
-        <button class="btn invert lg" id="cta-run">Find the worst cart in a Diwali sale <span aria-hidden="true">→</span></button>
-        <a class="btn outline lg" href="#agent">Watch an agent get stopped</a>
+        <button class="btn invert lg" id="cta-run">Test the Diwali sale <span aria-hidden="true">→</span></button>
+        <a class="btn outline lg" href="#agent">Watch an agent repair a sale</a>
       </div>
       <p class="fine">Agent Stack 48, Tools &amp; Toolkits track. The store and its numbers are a synthetic demo.</p>
     </div>
@@ -65,7 +64,7 @@
     <h2 id="how-h">How it works</h2>
     <ol class="flow" id="flow">
       <li data-step="read"><b>Read</b><span>the sale as the owner wrote it, into exact promotions</span></li>
-      <li data-step="search"><b>Search</b><span>every cart up to 8 items, exactly, then deeper</span></li>
+      <li data-step="search"><b>Search</b><span>every cart up to 8 items, exactly, then a sampled scan to 200</span></li>
       <li data-step="prove"><b>Prove</b><span>by checking the cart out on a live Medusa store</span></li>
       <li data-step="fix"><b>Fix</b><span>with edits re-proved by the same search</span></li>
       <li data-step="gate"><b>Gate</b><span>so agents can't launch a sale that fails</span></li>
@@ -90,6 +89,12 @@
         <label class="floor" for="floor">Margin floor
           <span class="num-in"><input id="floor" type="number" min="0" max="80" step="1" value="0" inputmode="numeric"><span aria-hidden="true">%</span></span>
         </label>
+        <label class="floor minpol" for="minpol">“Orders above ₹N” means
+          <select id="minpol">
+            <option value="paid">the shopper pays more than ₹N after discounts</option>
+            <option value="subtotal">only the cart subtotal must clear ₹N (Medusa's rule)</option>
+          </select>
+        </label>
         <span class="help" id="brief-help">Press Ctrl or ⌘ + Enter to run.</span>
         <span class="status" id="status" role="status" aria-live="polite"></span>
         <button id="go" class="btn primary">Find the worst cart</button>
@@ -97,19 +102,23 @@
     </div>
 
     <div id="out" hidden aria-label="Results">
+      <p id="stalenote" class="note warn stalenote" role="status" hidden>These results are for an earlier version of the sale. Its actions are switched off; run the check again to act on the current sale.</p>
       <div id="verdict" class="verdict" tabindex="-1"></div>
-
-      <div class="block">
-        <h2 class="h3">What WorstCart read <span class="muted small" id="reader"></span></h2>
-        <div id="unread" class="note warn" hidden></div>
-        <ul id="promos" class="promos"></ul>
-        <div id="spec" class="spec"></div>
-      </div>
 
       <div id="findings-wrap" class="block" hidden>
         <h2 class="h3">The carts that break it</h2>
-        <p class="sub">Each receipt is the smallest cart that breaks one rule. Replay it to watch the real checkout charge exactly this.</p>
+        <p class="sub">One receipt per broken rule, starting with the smallest cart found. Replay it to watch the checkout price exactly this cart, or test-launch the sale through the gate.</p>
         <div id="findings" class="findings"></div>
+      </div>
+
+      <div class="block">
+        <div id="unread" class="note warn" hidden></div>
+        <div id="assume" class="spec"></div>
+        <details class="reading" id="reading"><summary><span class="h3">What WorstCart read</span> <span class="muted small" id="reader"></span></summary>
+          <ul id="promos" class="promos"></ul>
+          <div id="spec" class="spec"></div>
+          <p class="bounds" id="bounds"></p>
+        </details>
       </div>
 
       <div class="block" id="cleanroom">
@@ -120,16 +129,15 @@
       </div>
 
       <div class="block" id="fixcard" hidden>
-        <h2 class="h3">Safe fixes, and the gate</h2>
-        <p class="sub">Every fix is re-proved by the same search. The gate is the same <code>create_promotion</code> tool agents call over MCP.</p>
+        <h2 class="h3">Repair it, then replay the same basket</h2>
+        <p class="sub">Each fix must pass the same check as the original sale before it is shown as verified. Then the losing basket is priced again under the fix: same products, quantities and unit costs.</p>
         <div class="actions">
-          <button class="btn" id="fixbtn">Propose fixes</button>
-          <button class="btn danger" id="gatebtn">Try to launch the sale as written</button>
+          <button class="btn primary" id="fixbtn">Find a verified fix</button>
+          <span class="status" id="fixstatus" role="status" aria-live="polite"></span>
         </div>
-        <div id="gateres" class="gateres" aria-live="polite"></div>
+        <div id="compare" class="compare" aria-live="polite"></div>
         <div id="fixes" class="fixes" aria-live="polite"></div>
       </div>
-      <p class="bounds" id="bounds"></p>
     </div>
   </div>
 </section>
@@ -138,8 +146,8 @@
   <div class="wrap">
     <div class="sec-head split">
       <div>
-        <h2 id="agent-h">An AI agent tries to launch that sale, and is stopped</h2>
-        <p class="sub">A real run, not a mock-up: Claude Code, headless, allowed only WorstCart's four MCP tools, against the live Medusa store. Every step is replayed from the committed transcript. <span id="agentmeta"></span></p>
+        <h2 id="agent-h">Watch an agent repair a sale</h2>
+        <p class="sub">A recorded run, not a mock-up: Claude Code, headless, allowed only WorstCart's four MCP tools, against the local Medusa store, on a Diwali brief written for the agent (independent of what you typed above). Every step is replayed from the committed transcript. In this run the agent never tried to launch the original sale; the live refusal is the <b>Test launch</b> button on the first receipt above. <span id="agentmeta"></span></p>
       </div>
       <button class="btn invert" id="agentplay">Play the agent run</button>
     </div>
@@ -172,20 +180,20 @@
 <section class="band alt" id="bugs" aria-labelledby="bugs-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="bugs-h">Run blind on Medusa, it rediscovered 5 of 6 known pricing bugs</h2>
-      <p class="sub">Random sales and carts on two real Medusa releases, with no knowledge of any issue. We matched what it found to Medusa's public tracker afterwards. The checks were written knowing these kinds of bugs exist.</p>
+      <h2 id="bugs-h">On two Medusa releases, a random run matched 5 of 6 known pricing bugs</h2>
+      <p class="sub">480 random carts per release (seed 7, <code>results/benchmark.json</code>). The run is not told about any issue; we matched what it found to Medusa's public tracker afterwards. The checks themselves were written knowing these kinds of bugs exist, and one bug was missed.</p>
     </div>
     <div class="table-wrap">
     <table class="bugtable">
       <caption class="sr-only">Medusa pricing bugs found by WorstCart on two releases</caption>
-      <thead><tr><th scope="col">What WorstCart found</th><th scope="col">2.22.0</th><th scope="col">2.23.2 (latest)</th><th scope="col">Public record</th></tr></thead>
+      <thead><tr><th scope="col">What WorstCart found</th><th scope="col">2.22.0</th><th scope="col">2.23.2 (tested)</th><th scope="col">Public record</th></tr></thead>
       <tbody>
       <tr><td>Buy-get discounts the wrong item (ranks by line total, not unit price)</td><td><span class="pill bad">found</span></td><td><span class="pill ok">fixed</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17272">#17272<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
       <tr><td>Buy-get discounts a product marked non-discountable</td><td><span class="pill bad">found</span></td><td><span class="pill ok">fixed</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17325">#17325<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
       <tr><td>Two buy-gets reuse the same units</td><td><span class="pill bad">found</span></td><td><span class="pill ok">fixed</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/pull/17134">PR #17134<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
-      <tr><td>A minimum-spend discount removes itself on the next cart update</td><td><span class="pill bad">found</span></td><td><span class="pill bad">still there</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17359">#17359<span class="sr-only"> (opens in a new tab)</span></a> open</td></tr>
-      <tr><td>Totals not rounded to whole paise</td><td><span class="pill bad">found</span></td><td><span class="pill bad">still there</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17630">#17630<span class="sr-only"> (opens in a new tab)</span></a> open</td></tr>
-      <tr><td>Buy-get pushes a line below zero after another promotion</td><td><span class="pill">missed</span></td><td><span class="pill">missed</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17606">#17606<span class="sr-only"> (opens in a new tab)</span></a> open</td></tr>
+      <tr><td>A minimum-spend discount removes itself on the next cart update</td><td><span class="pill bad">found</span></td><td><span class="pill bad">still there</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17359">#17359<span class="sr-only"> (opens in a new tab)</span></a> open when checked</td></tr>
+      <tr><td>Totals not rounded to whole paise</td><td><span class="pill bad">found</span></td><td><span class="pill bad">still there</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17630">#17630<span class="sr-only"> (opens in a new tab)</span></a> open when checked</td></tr>
+      <tr><td>Buy-get pushes a line below zero after another promotion</td><td><span class="pill">missed</span></td><td><span class="pill">missed</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17606">#17606<span class="sr-only"> (opens in a new tab)</span></a> open when checked</td></tr>
     </tbody>
     </table>
     </div>
@@ -208,6 +216,6 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/static/app.js?v=7"></script>
+<script src="/static/app.js?v=8"></script>
 </body>
 </html>

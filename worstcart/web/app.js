@@ -11,6 +11,8 @@ Buy 2 tees, get 1 free.
   "Careful sale": `Festive picks — up to 30% off
 20% off hoodies and sneakers.
 Flat ₹100 off on orders above ₹2999.`,
+  "Clean sale": `Hoodie week
+10% off hoodies only.`,
 };
 
 // ---------- helpers ----------
@@ -20,7 +22,19 @@ const inr = (x) => (x < 0 ? "−₹" : "₹") + Math.abs(Number(x)).toLocaleStri
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let RUN = null, FIXES = [];
+let RUN = null, FIXES = [], REV = 0, WIT = null, PICK = null, KEYFP = null;
+const REPLAYS = {};          // "finding:which" -> live replay result, only for that exact cart and run
+// Every result is bound to the input revision and run it came from; a late response for anything else is dropped.
+const tok = () => ({ rev: REV, run: RUN && RUN.run_id });
+const live = (t) => t.rev === REV && !!RUN && t.run === RUN.run_id;
+function markStale() {
+  const out = $("#out");
+  if (out.hidden || out.classList.contains("stale")) return;
+  out.classList.add("stale");
+  $("#stalenote").hidden = false;
+  $$("#out button").forEach((b) => { b.disabled = true; });
+}
+function invalidate() { REV++; markStale(); }
 
 async function api(path, body) {
   const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -35,7 +49,7 @@ function toast(msg) {
 }
 function busy(btn, on, label) {
   if (on) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.innerHTML = `<span class="spinner" aria-hidden="true"></span> ${esc(label)}`; }
-  else { btn.disabled = false; btn.removeAttribute("aria-busy"); if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
+  else { btn.disabled = !!btn.closest("#out.stale"); btn.removeAttribute("aria-busy"); if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
 }
 function withTransition(fn) {
   if (document.startViewTransition && !REDUCED) document.startViewTransition(fn); else fn();
@@ -64,8 +78,16 @@ const DONE = new Set();
 function markDone(step) { DONE.add(step); const next = FLOW.find((s) => !DONE.has(s)); flow([...DONE], next); }
 
 // ---------- receipts ----------
+const MEASURE = { loss: "loss on this order", below_floor: "under your margin floor", shortfall: "short of the offer's minimum (not a loss)",
+  overage: "over the banner's cap", engine: "off a whole paisa" };
+const amountText = (f) => `${f.amount_text} ${MEASURE[f.measure] || ""}`.trim();
+const amountHTML = (f) => `${esc(f.amount_text)}<small>${esc(MEASURE[f.measure] || "")}</small>`;
+const cartTitle = (f, which) => which === "worst" ? (f.measure === "loss" ? "LARGEST LOSS FOUND" : "LARGEST FOUND")
+  : (f.minimal ? "SMALLEST POSSIBLE CART" : "SMALLEST FOUND");
+const badgeFor = (f) => f.side === "engine" ? "checkout engine note · not blocking" : f.measure === "shortfall" ? "your minimum-spend rule"
+  : f.measure === "overage" ? "your banner promise" : "merchant loss";
 function stampFor(f) {
-  if (f.side === "engine") return ["Engine bug", "engine"];
+  if (f.side === "engine") return ["Engine note", "engine"];
   if (f.kind === "margin_floor") return [f.margin < 0 ? "Below cost" : "Under floor", ""];
   if (f.kind === "max_discount_promise") return ["Promise broken", ""];
   if (f.kind === "min_spend_promise") return ["Minimum not met", ""];
@@ -73,7 +95,7 @@ function stampFor(f) {
 }
 function receiptHTML(f, title, print = true) {
   const rows = [];
-  rows.push(`<div class="r-head"><b>${esc(title)}</b><span>${f.items} item${f.items > 1 ? "s" : ""} · found by ${esc(f.found_by || "search")}</span></div>`);
+  rows.push(`<div class="r-head"><b>${esc(title)}</b><span>${f.items} item${f.items > 1 ? "s" : ""} · ${esc(f.minimal ? "no smaller cart breaks this rule" : "found by " + (f.found_by || "search"))}</span></div>`);
   f.lines.forEach((l) => rows.push(`<div class="r-line"><span>${l.qty} × ${esc(l.title)}</span><span>${inr(l.line_subtotal)}</span></div>`));
   rows.push(`<div class="r-sep"></div>`);
   const applied = Object.entries(f.applied || {}).filter(([, v]) => Math.abs(v) > 1e-9);
@@ -109,55 +131,65 @@ function plain(f) {   // a sentence a store owner reads in one go; falls back to
                         : `The order keeps only ${inr(f.margin)} of margin on ${inr(f.total)}, under your floor.`;
   if (f.kind === "max_discount_promise" && RUN && RUN.spec.max_discount_pct != null)
     return `The shopper gets ${pct.toFixed(1)}% off under an “up to ${RUN.spec.max_discount_pct}% off” banner.`;
-  if (f.kind === "min_spend_promise") return f.message.replace(/^(\S+) promises/, "The offer $1 promises");
-  if (f.side === "engine") return `Medusa's total is ${f.total_exact}: not a whole number of paise, so what is charged depends on rounding.`;
+  if (f.kind === "min_spend_promise") return `${f.message.replace(/^(\S+) is for/, "The offer $1 is for")}. That gap is a broken rule of yours, not money lost.`;
+  if (f.kind === "whole_paise") return `Medusa's total is ${f.total_exact}: not a whole number of paise, so what is charged depends on rounding.`;
   return f.message;
 }
 
-function findingCard(pair, i) {
+function findingCard(pair, i, first) {
   const s = pair.smallest, eng = s.side === "engine";
-  const badge = eng ? "checkout engine" : s.side === "shopper" ? "shopper promise" : "merchant loss";
+  const gate = first ? `<div class="f-gate"><button class="btn danger" data-gate>Test launch in demo</button>
+      <span class="muted small"><b>Sandbox.</b> Sends this sale to the same <code>create_promotion</code> gate agents call over MCP, on the local demo store.</span></div>
+      <div data-gateres aria-live="polite"></div>` : "";
   return `<article class="finding enter ${eng ? "engine" : ""}" id="f${i}" style="animation-delay:${i * 90}ms" aria-labelledby="f${i}-h">
-    <div class="f-top"><div><span class="badge">${badge}</span><h3 id="f${i}-h">${esc(s.label)}</h3></div>
-      <div class="amount" data-amt>${esc(s.amount_text)}</div></div>
+    <div class="f-top"><div><span class="badge">${badgeFor(s)}</span><h3 id="f${i}-h">${esc(s.label)}</h3></div>
+      <div class="amount" data-amt aria-label="${esc(amountText(s))}">${amountHTML(s)}</div></div>
     <p class="msg" data-msg>${esc(plain(s))}</p>
-    <div data-rcpt>${receiptHTML(s, "SMALLEST CART")}</div>
+    <div data-rcpt>${receiptHTML(s, cartTitle(s, "smallest"))}</div>
     <div class="f-actions">
       <div class="seg" role="group" aria-label="Which cart to show">
-        <button type="button" aria-pressed="true" data-which="smallest">Smallest · ${s.items}</button>
-        <button type="button" aria-pressed="false" data-which="worst">Worst found · ${pair.worst.items}</button>
+        <button type="button" aria-pressed="true" data-which="smallest">${s.minimal ? "Smallest" : "Smallest found"} · ${s.items}</button>
+        <button type="button" aria-pressed="false" data-which="worst">Largest found · ${pair.worst.items}</button>
       </div>
       <button class="btn primary" data-replay>Replay on Medusa <span aria-hidden="true">→</span></button>
     </div>
     <div data-res aria-live="polite"></div>
+    ${gate}
   </article>`;
 }
 
 function render(run) {
-  RUN = run; FIXES = [];
-  $("#out").hidden = false;
+  RUN = run; FIXES = []; PICK = null;
+  Object.keys(REPLAYS).forEach((k) => delete REPLAYS[k]);
+  $("#out").hidden = false; $("#out").classList.remove("stale"); $("#stalenote").hidden = true;
   const bad = run.findings.filter((f) => f.worst.side !== "engine");
   const eng = run.findings.filter((f) => f.worst.side === "engine");
   const v = $("#verdict");
   let say;
   if (bad.length) {
     v.className = "verdict bad enter";
-    say = `This sale fails ${bad.length} check${bad.length > 1 ? "s" : ""}.`;
-    v.innerHTML = `<span class="v-ico" aria-hidden="true">✗</span><div><h2>${say}</h2><p>WorstCart searched <b>${run.evaluations.toLocaleString("en-IN")}</b> carts in <b>${run.search_seconds}s</b> and found the exact carts below${eng.length ? `, plus ${eng.length} checkout-engine note${eng.length > 1 ? "s" : ""}` : ""}.</p></div>`;
+    say = `This sale fails ${bad.length} blocking check${bad.length > 1 ? "s" : ""}.`;
+    const loss = bad.find((f) => f.smallest.measure === "loss");
+    v.innerHTML = `<span class="v-ico" aria-hidden="true">✗</span><div><h2>${say}</h2><p>${loss ? `A ${loss.smallest.items}-item cart sells for <b>${inr(loss.smallest.total)}</b> against <b>${inr(loss.smallest.cost)}</b> of cost. ` : ""}${run.evaluations.toLocaleString("en-IN")} carts checked: every cart up to ${run.policy.exhaustive_items} items exactly, then a sampled scan up to ${run.policy.deep_max_items}. Search ${run.search_seconds}s, end to end ${run.seconds}s.${eng.length ? ` Plus ${eng.length} checkout-engine note${eng.length > 1 ? "s" : ""}, not blocking.` : ""}</p></div>`;
   } else if (run.reading && run.reading.status === "uncertain") {
     v.className = "verdict warn enter";
     say = "Needs review: WorstCart could not fully read this sale, so it won't call it safe.";
     v.innerHTML = `<span class="v-ico" aria-hidden="true">?</span><div><h2>${say}</h2><p>Check the promotions below, rephrase the lines listed, or pass exact promotions over the API or MCP.</p></div>`;
   } else {
     v.className = "verdict ok enter";
-    say = "No merchant or shopper rule is broken within bounds.";
-    v.innerHTML = `<span class="v-ico" aria-hidden="true">✓</span><div><h2>${say}</h2><p>${esc(run.bounds)}${eng.length ? " · checkout-engine notes below" : ""}</p></div>`;
+    say = "No blocking rule is broken within these bounds.";
+    v.innerHTML = `<span class="v-ico" aria-hidden="true">✓</span><div><h2>${say}</h2><p>${run.evaluations.toLocaleString("en-IN")} carts checked: every cart up to ${run.policy.exhaustive_items} items exactly, then a sampled scan up to ${run.policy.deep_max_items} items. Larger carts were not checked. Search ${run.search_seconds}s.${eng.length ? " Checkout-engine notes below." : ""} Nothing is launched from here.</p></div>`;
   }
   const pattern = String(run.reader).startsWith("pattern");
   $("#reader").textContent = `· read by ${run.reader}${pattern ? " (best-effort fallback: check these match your sale)" : ""}`;
   const ur = (run.reading && run.reading.unread) || [];
   $("#unread").innerHTML = ur.length ? `<b>Not fully read.</b> Any offer, amount or limit on these lines is not represented exactly below:<ul>${ur.map((l) => `<li>“${esc(l)}”</li>`).join("")}</ul>` : "";
   $("#unread").hidden = !ur.length;
+  $("#reading").open = !!ur.length;
+  const assume = run.promotions.filter((p) => p.min_item_subtotal != null).map((p) =>
+    `<span class="tag">${esc(p.name)}: “${p.min_strict ? "above" : "at least"} ₹${Number(p.min_item_subtotal).toLocaleString("en-IN")}” read as <b>${p.min_strict ? "more than" : "at least"} ₹${Number(p.min_item_subtotal).toLocaleString("en-IN")}</b> (Medusa rule ${p.min_strict ? "gt" : "gte"})</span>`);
+  if (run.spec.min_spend_after_discount && assume.length) assume.push(`<span class="tag">Your rule: the shopper must also <b>pay</b> above the minimum after discounts <button class="linkish" data-minpol>change</button></span>`);
+  $("#assume").innerHTML = assume.length ? `<span class="muted small">Assumptions:</span> ${assume.join("")}` : "";
   $("#promos").innerHTML = run.promotions.map((p) => {
     const [code, ...rest] = String(p.summary).split(": ");
     return `<li><span class="code">${esc(rest.length ? code : "PROMO")}</span><span>${esc(rest.length ? rest.join(": ") : p.summary)}</span>${p.promise ? `<span class="src">from “${esc(p.promise)}”</span>` : ""}</li>`;
@@ -169,15 +201,17 @@ function render(run) {
   $("#findings-wrap").hidden = !run.findings.length;
   const order = run.findings.map((p, i) => [p, i]).sort((a, b) => (a[0].smallest.side === "engine") - (b[0].smallest.side === "engine"));
   let html = "", engHead = false;
+  const firstBad = order.find(([p]) => p.smallest.side !== "engine");
+  WIT = firstBad ? { i: firstBad[1], which: "smallest" } : null;
   order.forEach(([p, i]) => {
     if (p.smallest.side === "engine" && !engHead) { engHead = true; html += `<h3 class="eng-head">Checkout-engine notes <span class="muted">Medusa behaviour worth knowing, not a broken rule of yours</span></h3>`; }
-    html += findingCard(p, i);
+    html += findingCard(p, i, firstBad && firstBad[1] === i);
   });
   $("#findings").innerHTML = html;
   run.findings.forEach((pair, i) => { wireFinding(pair, i); animatePrint($(`#f${i} .receipt`)); });
   $("#fixcard").hidden = !bad.length;
-  $("#fixes").innerHTML = ""; $("#gateres").innerHTML = ""; $("#cleanres").innerHTML = "";
-  $("#bounds").textContent = `Verdict scope: ${run.bounds}. ${run.classes} product classes.`;
+  $("#fixes").innerHTML = ""; $("#compare").innerHTML = ""; $("#fixstatus").textContent = ""; $("#cleanres").innerHTML = "";
+  $("#bounds").textContent = `Verdict scope: ${run.bounds}. Catalog snapshot ${run.policy.catalog}. ${run.policy.display}.`;
   DONE.clear(); markDone("read"); markDone("search");
   if (!bad.length) flow(["read", "search"], null);
   return say;
@@ -185,47 +219,66 @@ function render(run) {
 
 function wireFinding(pair, i) {
   const el = $(`#f${i}`);
-  let which = "smallest";
+  el.dataset.which = "smallest";
   $$(".seg button", el).forEach((b) => b.onclick = () => {
-    if (b.dataset.which === which) return;
-    which = b.dataset.which;
+    if (b.dataset.which === el.dataset.which) return;
+    const which = el.dataset.which = b.dataset.which;
     withTransition(() => {
       const f = pair[which];
       $$(".seg button", el).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.which === which)));
-      $("[data-rcpt]", el).innerHTML = receiptHTML(f, which === "smallest" ? "SMALLEST CART" : "WORST CART FOUND", false);
-      $("[data-amt]", el).textContent = f.amount_text;
+      $("[data-rcpt]", el).innerHTML = receiptHTML(f, cartTitle(f, which), false);
+      if (REPLAYS[`${i}:${which}`] && REPLAYS[`${i}:${which}`].agree) stampAgree(el);
+      $("[data-amt]", el).innerHTML = amountHTML(f); $("[data-amt]", el).setAttribute("aria-label", amountText(f));
       $("[data-msg]", el).textContent = plain(f);
       $("[data-res]", el).innerHTML = "";
     });
+    if (WIT && WIT.i === i) { WIT.which = which; if (PICK != null) showCompare(PICK); }
   });
   $("[data-replay]", el).onclick = async (e) => {
-    const b = e.currentTarget, res = $("[data-res]", el);
+    const b = e.currentTarget, res = $("[data-res]", el), which = el.dataset.which, t = tok();
     busy(b, true, "Checking out on Medusa…");
-    res.innerHTML = `<div class="replayres"><span class="spinner" aria-hidden="true"></span><span>Creating these promotions on the live Medusa store and checking out this exact cart…</span></div>`;
+    res.innerHTML = `<div class="replayres"><span class="spinner" aria-hidden="true"></span><span>Creating these promotions on the local Medusa store and pricing this exact cart…</span></div>`;
     try {
       const r = await api("/api/replay", { run_id: RUN.run_id, kind: pair.smallest.kind, which });
+      if (!live(t) || el.dataset.which !== which) return;          // the cart or the sale changed meanwhile
       if (r.error) throw new Error(r.error);
-      const loss = r.engine_margin < 0 ? ` · loses <b>${inr(-r.engine_margin)}</b> against cost` : "";
-      res.innerHTML = `<div class="replayres ${r.agree ? "ok" : "bad"} enter"><span class="ri" aria-hidden="true">${r.agree ? "✓" : "✗"}</span><div>
-        <b>${esc(r.engine)} charged ${inr(Number(r.engine_total_exact))}</b> ${r.agree ? "— exactly what WorstCart predicted" : `— WorstCart predicted ${inr(r.model_total)}`}${loss}
-        <small>unrounded engine total ${esc(r.engine_total_exact)} · live cart …${esc(String(r.cart_id).slice(-8))} · ${r.seconds}s</small></div></div>`;
-      if (r.agree) { const rc = $(".receipt", el); if (rc && !$(".verified", rc)) rc.insertAdjacentHTML("beforeend", `<div class="stamp ok verified" aria-hidden="true">Medusa agrees</div>`); markDone("prove"); toast("Medusa agrees, to the paisa"); }
+      REPLAYS[`${i}:${which}`] = r;
+      res.innerHTML = replayLine(r, r.engine_margin);
+      if (r.agree) { stampAgree(el); markDone("prove"); toast("Medusa agrees, to the paisa"); }
+      if (WIT && WIT.i === i && PICK != null) showCompare(PICK);
     } catch (err) {
-      res.innerHTML = `<div class="replayres bad" role="alert"><span class="ri" aria-hidden="true">!</span><div>${esc(err.message)}<small>Is the local Medusa store running?</small></div></div>`;
+      if (!live(t) || el.dataset.which !== which) return;
+      res.innerHTML = `<div class="replayres bad" role="alert"><span class="ri" aria-hidden="true">!</span><div>${esc(err.message)}<small>Checkout unavailable: is the local Medusa store running? Nothing was created. <button class="linkish" data-retry>Retry</button></small></div></div>`;
+      const rb = $("[data-retry]", res); if (rb) rb.onclick = () => $("[data-replay]", el).click();
     } finally { busy(b, false); }
   };
+  const g = $("[data-gate]", el);
+  if (g) g.onclick = (e) => launch(null, $("[data-gateres]", el), e.currentTarget, "original");
+}
+
+function stampAgree(el) {
+  const rc = $(".receipt", el); if (rc && !$(".verified", rc)) rc.insertAdjacentHTML("beforeend", `<div class="stamp ok verified" aria-hidden="true">Medusa agrees</div>`);
+}
+function replayLine(r, margin) {
+  const m = typeof margin === "number" ? ` · margin <b>${inr(margin)}</b> against cost` : "";
+  return `<div class="replayres ${r.agree ? "ok" : "bad"} enter"><span class="ri" aria-hidden="true">${r.agree ? "✓" : "✗"}</span><div>
+    <b>${esc(r.engine)} priced this cart at ${inr(Number(r.engine_total_exact))}</b> ${r.agree ? "· matches WorstCart to the paisa" : `· WorstCart predicted ${inr(r.model_total)}`}${m}
+    <details class="raw"><summary>Raw numbers</summary><small>engine total before rounding ${esc(r.engine_total_exact)} · WorstCart model ${esc(String(r.model_total))} · test cart …${esc(String(r.cart_id).slice(-8))} (priced only, no payment) · promotions switched off again · ${r.seconds}s</small></details></div></div>`;
 }
 
 async function check() {
   const b = $("#go"), st = $("#status");
+  invalidate();
+  const rev = REV;
   busy(b, true, "Working…");
   flow([], "read");
   st.innerHTML = `<span class="spinner" aria-hidden="true"></span> Reading the sale…`;
-  const t1 = setTimeout(() => { st.innerHTML = `<span class="spinner" aria-hidden="true"></span> Searching every cart up to 8 items, then deeper…`; flow(["read"], "search"); }, 900);
+  const t1 = setTimeout(() => { st.innerHTML = `<span class="spinner" aria-hidden="true"></span> Checking every cart up to 8 items, then scanning larger carts…`; flow(["read"], "search"); }, 900);
   try {
     const floor = Number($("#floor").value || 0);
-    const run = await api("/api/check", { brief: $("#brief").value, spec: { margin_floor_pct: floor } });
+    const run = await api("/api/check", { brief: $("#brief").value, spec: { margin_floor_pct: floor, min_spend_after_discount: $("#minpol").value === "paid" } });
     clearTimeout(t1);
+    if (rev !== REV) { st.textContent = "The sale changed while it was being checked. Run it again."; return; }
     const say = render(run);
     st.textContent = `Done. ${say}`;
     const v = $("#verdict");
@@ -233,46 +286,135 @@ async function check() {
     v.focus({ preventScroll: true });
   } catch (e) {
     clearTimeout(t1); flow([], null);
-    st.innerHTML = `<span role="alert" style="color:var(--red-ink)">Couldn't check this sale: ${esc(e.message)}</span>`;
+    st.innerHTML = `<span role="alert" style="color:var(--red-ink)">Couldn't check this sale: ${esc(e.message)}</span> <button class="linkish" id="retry">Retry</button>`;
+    $("#retry").onclick = check;
   } finally { busy(b, false); }
 }
 
-// ---------- fixes + gate ----------
+// ---------- fixes, same-basket comparison, gate ----------
 async function fixes() {
-  const b = $("#fixbtn");
-  busy(b, true, "Re-proving edits…");
-  $("#fixes").innerHTML = `<div class="replayres"><span class="spinner" aria-hidden="true"></span><span>Trying edits to the sale and re-proving each one with the same search…</span></div>`;
+  const b = $("#fixbtn"), st = $("#fixstatus"), t = tok(), t0 = Date.now();
+  busy(b, true, "Working…");
+  $("#fixes").innerHTML = ""; $("#compare").innerHTML = "";
+  const tick = () => { st.innerHTML = `<span class="spinner" aria-hidden="true"></span> Screening edits fast, then re-checking the best ones at full scope (every cart ≤${RUN.policy.exhaustive_items} items + scan ≤${RUN.policy.deep_max_items})… ${Math.round((Date.now() - t0) / 1000)}s`; };
+  tick(); const iv = setInterval(tick, 1000);
   try {
     const r = await api("/api/fixes", { run_id: RUN.run_id });
+    if (!live(t)) return;
     FIXES = r.fixes;
-    $("#fixes").innerHTML = (r.fixes.length ? r.fixes.map((f, i) => `<div class="fix enter" style="animation-delay:${i * 90}ms">
+    st.textContent = `${r.fixes.length} verified fix${r.fixes.length === 1 ? "" : "es"} in ${r.seconds}s.`;
+    const basis = r.reach_basis;
+    $("#fixes").innerHTML = (r.fixes.length ? r.fixes.map((f, i) => `<div class="fix enter" data-fix="${i}" style="animation-delay:${i * 90}ms">
         <div class="fix-top"><b>Option ${i + 1}: ${f.steps.map(esc).join(" + ")}</b><span class="reach">${Math.round(f.reach_kept * 100)}%</span></div>
-        <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f.reach_kept * 100)}" aria-label="Share of shopper savings kept"><i data-w="${Math.round(f.reach_kept * 100)}"></i></div>
-        <div class="muted small">of the discount shoppers get on everyday baskets is kept</div>
-        <div class="ok-line">✓ passes every check (${esc(f.verified_bounds)})</div>
-        <div><button class="btn" data-launch="${i}">Launch this fix through the gate</button></div>
+        <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f.reach_kept * 100)}" aria-label="Share of shopper discount kept"><i data-w="${Math.round(f.reach_kept * 100)}"></i></div>
+        <div class="muted small">of the shopper discount kept, summed over all ${basis.baskets} baskets of up to ${basis.max_items} items. It measures discount kept, not conversion or revenue.</div>
+        <ul class="changes">${f.changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+        <div class="lose"><b>Excluded from an offer:</b> ${f.excluded.length ? esc(f.excluded.join(", ")) : "no product"}. Every change shoppers lose is listed above.</div>
+        <div class="banner-copy"><span class="muted small">Suggested banner</span> ${f.banner.map(esc).join(" · ")}</div>
+        <div class="ok-line">${f.verified ? "✓ Verified with the same check as the original sale" : "Needs review: did not pass the full check"} (${esc(f.verified_bounds)})</div>
+        <div class="fix-acts"><button class="btn" data-pick="${i}">Replay the same basket</button><button class="btn" data-launch="${i}">Create on the demo store…</button></div>
         <div data-launchres="${i}" aria-live="polite"></div></div>`).join("")
-      : "<p>No safe edit found within the search depth.</p>") +
-      `<div class="advice"><b>${r.advice_by === "claude" ? "Claude's advice" : "Recommendation"}:</b> ${esc(r.advice)}
-       <div class="muted small" style="margin-top:6px">${r.seconds}s · unit costs are never sent to an AI</div></div>`;
+      : `<p class="note warn">Needs review: no single edit passed the full check within the search depth. Nothing will be offered as safe.</p>`) +
+      (r.fixes.length ? `<div class="advice"><b>${r.advice_by === "claude" ? "Claude's suggestion" : "Suggested action"}:</b> ${esc(r.advice)}
+       <div class="muted small" style="margin-top:6px">The choice is yours: nothing is created until you press Create. ${esc(r.screening)}. Unit costs are never sent to an AI.</div></div>` : "");
     requestAnimationFrame(() => setTimeout(() => $$("#fixes .meter i").forEach((m) => m.style.width = m.dataset.w + "%"), 60));
     markDone("fix");
-  } catch (e) { $("#fixes").innerHTML = `<div class="replayres bad" role="alert"><span class="ri">!</span><div>${esc(e.message)}</div></div>`; }
-  finally { busy(b, false); }
+    if (r.fixes.length && WIT) showCompare(0);
+  } catch (e) {
+    if (!live(t)) return;
+    st.textContent = "";
+    $("#fixes").innerHTML = `<div class="replayres bad" role="alert"><span class="ri">!</span><div>${esc(e.message)} <button class="linkish" data-refix>Retry</button></div></div>`;
+    $("[data-refix]").onclick = fixes;
+  } finally { clearInterval(iv); busy(b, false); }
 }
 
-function ticket(o) {
+function sideReceipt(title, c, side, liveRes) {
+  const d = c[side];
+  const rows = [`<div class="r-head"><b>${esc(title)}</b><span>${c.items} item${c.items > 1 ? "s" : ""} · same basket</span></div>`];
+  c.lines.forEach((l) => rows.push(`<div class="r-line"><span>${l.qty} × ${esc(l.title)}</span><span>${inr(l.unit_price * l.qty)}</span></div>`));
+  rows.push(`<div class="r-sep"></div>`);
+  const ap = Object.entries(d.applied);
+  (ap.length ? ap : [["No discount", 0]]).forEach(([k, v]) => rows.push(`<div class="r-line disc"><span>${esc(k)}</span><span>−${inr(v)}</span></div>`));
+  rows.push(`<div class="r-sep"></div>`);
+  rows.push(`<div class="r-line tot"><span>Shopper pays</span><span>${inr(d.total)}</span></div>`);
+  rows.push(`<div class="r-line"><span>Cost of goods</span><span>${inr(d.cost)}</span></div>`);
+  rows.push(`<div class="r-line ${d.margin < 0 ? "loss" : ""}"><span>Margin</span><span>${inr(d.margin)}</span></div>`);
+  const blocking = d.violations.filter((v) => v.side !== "engine");
+  rows.push(`<div class="stamp ${blocking.length ? "" : "ok"}">${blocking.length ? (d.margin < 0 ? "Below cost" : "Rule broken") : "Passes"}</div>`);
+  if (liveRes && liveRes.agree) rows.push(`<div class="stamp ok verified" aria-hidden="true">Medusa agrees</div>`);
+  return `<div class="receipt" role="img" aria-label="${esc(`${title}: shopper pays ${inr(d.total)}, cost ${inr(d.cost)}, margin ${inr(d.margin)}`)}">${rows.join("")}</div>`;
+}
+async function showCompare(k) {
+  if (!WIT || !FIXES[k]) return;
+  PICK = k;
+  const t = tok(), w = { ...WIT }, f = FIXES[k], pair = RUN.findings[w.i], basket = pair[w.which];
+  $$("#fixes .fix").forEach((x) => x.classList.toggle("picked", Number(x.dataset.fix) === k));
+  $("#compare").innerHTML = `<div class="replayres"><span class="spinner" aria-hidden="true"></span><span>Pricing the same ${basket.items}-item basket under option ${k + 1}…</span></div>`;
+  try {
+    const c = await api("/api/compare", { run_id: RUN.run_id, promotions: f.promotions, cart: basket.cart });
+    if (!live(t) || PICK !== k || WIT.i !== w.i || WIT.which !== w.which) return;
+    const before = REPLAYS[`${w.i}:${w.which}`];
+    const tag = (r) => r && r.agree ? `<span class="pill ok">Live · Medusa</span>` : `<span class="pill">Predicted</span>`;
+    const d = c.margin_delta;
+    $("#compare").innerHTML = `<div class="cmp enter">
+      <div class="cmp-head"><h3 class="h3">Same basket, before and after option ${k + 1}</h3>
+        <div class="seg" role="group" aria-label="Which basket"><button type="button" data-cw="smallest" aria-pressed="${w.which === "smallest"}">${pair.smallest.minimal ? "Smallest" : "Smallest found"} · ${pair.smallest.items}</button><button type="button" data-cw="worst" aria-pressed="${w.which === "worst"}">Largest found · ${pair.worst.items}</button></div></div>
+      <div class="cmp-grid">
+        <div class="cmp-side"><div class="cmp-label">Before · the sale as written ${tag(before)}</div>${sideReceipt("ORIGINAL SALE", c, "before", before)}
+          ${before ? "" : `<p class="muted small">Replay it from the receipt above to check this side on Medusa.</p>`}</div>
+        <div class="cmp-side"><div class="cmp-label">After · option ${k + 1} <span data-aftertag>${tag(null)}</span></div>${sideReceipt("REPAIRED SALE", c, "after", null)}
+          <div><button class="btn" data-afterreplay>Replay after on Medusa</button></div><div data-afterres aria-live="polite"></div></div>
+      </div>
+      <p class="cmp-delta">Margin on this basket: <b>${inr(c.before.margin)}</b> → <b>${inr(c.after.margin)}</b> <span class="${d >= 0 ? "up" : "down"}">(${d >= 0 ? "+" : "−"}${inr(Math.abs(d)).replace("−", "")})</span>. Same products, quantities, unit costs and catalog snapshot (${esc(c.catalog)}).</p>
+      <p class="muted small">One repaired basket is an example, not the proof. The proof is the separate full re-check of option ${k + 1}: ${esc(f.verified_bounds)}.</p></div>`;
+    $$("[data-cw]").forEach((b) => b.onclick = () => {
+      if (b.dataset.cw === WIT.which) return;
+      const card = $(`#f${WIT.i}`), sb = card && $(`.seg button[data-which="${b.dataset.cw}"]`, card);
+      if (sb) sb.click(); else { WIT.which = b.dataset.cw; showCompare(k); }
+    });
+    $("[data-afterreplay]").onclick = async (e) => {
+      const btn = e.currentTarget, out = $("[data-afterres]"), t2 = tok();
+      busy(btn, true, "Checking out on Medusa…");
+      try {
+        const r = await api("/api/replay-cart", { promotions: f.promotions, cart: basket.cart });
+        if (!live(t2) || PICK !== k || WIT.i !== w.i || WIT.which !== w.which) return;
+        out.innerHTML = replayLine(r, Number(r.engine_total_exact) - c.after.cost);
+        if (r.agree) { $("[data-aftertag]").innerHTML = tag(r); const rc = $(".cmp-side:last-child .receipt"); if (rc) rc.insertAdjacentHTML("beforeend", `<div class="stamp ok verified" aria-hidden="true">Medusa agrees</div>`); }
+      } catch (err) {
+        if (!live(t2)) return;
+        out.innerHTML = `<div class="replayres bad" role="alert"><span class="ri">!</span><div>Checkout unavailable (${esc(err.message)}). The after side stays “Predicted”. <button class="linkish" data-again>Retry</button></div></div>`;
+        $("[data-again]", out).onclick = () => $("[data-afterreplay]").click();
+      } finally { busy(btn, false); }
+    };
+  } catch (e) {
+    if (!live(t)) return;
+    $("#compare").innerHTML = `<div class="replayres bad" role="alert"><span class="ri">!</span><div>${esc(e.message)}</div></div>`;
+  }
+}
+
+async function keyFingerprint() {
+  if (KEYFP) return KEYFP;
+  try {
+    const k = await api("/.well-known/worstcart-receipt-key.json");
+    const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(k.publicKey));
+    KEYFP = [...new Uint8Array(h)].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join("");
+  } catch { KEYFP = "unavailable"; }
+  return KEYFP;
+}
+function ticket(o, fp) {
   const rc = o.receipt;
   const rcHTML = rc ? `<div class="t-rcpt"><span>Signed receipt</span><span class="hash" title="SHA-256 of the canonical receipt body">${esc(rc.hash.slice(0, 16))}…</span>
-      <span class="muted">Wellknown task-receipt v1 · Ed25519</span>
-      <button class="btn xs" data-verify>Verify signature</button><button class="btn xs" data-tamper>Tamper, then verify</button>
-      <span class="vres" data-vres aria-live="polite"></span></div>` : "";
-  const who = o.identity ? `<div class="t-who"><span>Caller identity (Wellknown)</span> ${esc(o.identity.reason || "")}${o.identity.policy ? ` · store policy <code>${esc(o.identity.policy)}</code>` : ""}</div>` : "";
-  if (o.created) return `<div class="ticket ok"><div class="t-main"><span class="ri" aria-hidden="true">✓</span><div><b>Gate passed: created on Medusa</b>
-      <p>${esc(Object.values(o.codes || {}).join(", "))} · re-checked: ${esc(o.verdict || "")}. ${esc(o.demo_note || "")}</p></div></div>${who}${rcHTML}</div>`;
-  const p = (o.problems || [])[0] || {};
-  const why = p.check ? `${esc(p.check)}: cart ${esc(Object.entries(p.smallest_cart || {}).map(([h, q]) => `${q}× ${h}`).join(", "))} — ${esc(p.smallest_cart_problem)}` : esc(o.reason || o.error || (o.problems || []).join("; "));
-  return `<div class="ticket bad"><div class="t-main"><span class="ri" aria-hidden="true">✗</span><div><b>Refused by the gate. Nothing was created.</b><p>${why}</p></div></div>${who}${rcHTML}</div>`;
+      <span class="muted">Ed25519 · issuer key ${esc(fp)}… (<a href="/.well-known/worstcart-receipt-key.json">published key</a>) · checked by this server</span>
+      <button class="btn xs" data-verify>Verify signature</button><button class="btn xs" data-tamper>Edit one character, then verify</button>
+      <span class="vres" data-vres aria-live="polite"></span>
+      <span class="muted small t-note">A valid signature shows the decision was not edited after it was issued. It does not prove who called; that is the caller line.</span></div>` : "";
+  const id = o.identity || {};
+  const who = `<div class="t-who"><span>Caller</span> ${esc(id.reason || "anonymous")}${id.policy ? ` · store policy <code>${esc(id.policy)}</code>` : ""}</div>`;
+  if (o.created) return `<div class="ticket ok"><div class="t-main"><span class="ri" aria-hidden="true">✓</span><div><b>Gate passed: created on the demo store</b>
+      <p>${esc(Object.values(o.codes || {}).join(", "))} · re-checked: ${esc(o.verdict || "")} (${esc(o.bounds || "")}). ${esc(o.demo_note || "")}</p></div></div>${who}${rcHTML}</div>`;
+  const p = (o.problems || []).find((x) => x.side !== "engine") || (o.problems || [])[0] || {};
+  const why = p.check ? `${esc(p.check)}: cart ${esc(Object.entries(p.smallest_cart || {}).map(([h, q]) => `${q}× ${h}`).join(", "))}. ${esc(p.smallest_cart_problem)}` : esc(o.reason || o.error || (o.problems || []).join("; "));
+  return `<div class="ticket bad"><div class="t-main"><span class="ri" aria-hidden="true">✗</span><div><b>Refused by the gate. Nothing was created: 0 promotions written to the store.</b><p>${why}</p></div></div>${who}${rcHTML}</div>`;
 }
 function wireTicket(el, receipt) {
   if (!receipt) return;
@@ -287,20 +429,23 @@ function wireTicket(el, receipt) {
   };
   $("[data-verify]", el).onclick = () => run(receipt, "As issued");
   $("[data-tamper]", el).onclick = () => {
-    const t = JSON.parse(JSON.stringify(receipt));
+    const t = JSON.parse(JSON.stringify(receipt));            // a copy: the issued receipt stays intact
     const h = t.body.task.outputHash; t.body.task.outputHash = h.slice(0, -1) + (h.endsWith("0") ? "1" : "0");
-    run(t, "Decision edited by one character");
+    run(t, "Edited copy");
   };
 }
-async function launch(promotions, el, btn) {
+async function launch(promotions, el, btn, what) {
+  const t = tok();
   busy(btn, true, "Gate re-checking every cart…");
-  el.innerHTML = `<div class="replayres"><span class="spinner" aria-hidden="true"></span><span>The gate re-checks every cart before creating anything…</span></div>`;
+  el.innerHTML = `<div class="replayres"><span class="spinner" aria-hidden="true"></span><span>The gate re-runs the full check before it may create anything…</span></div>`;
   try {
-    const o = await api("/api/gate", { run_id: RUN.run_id, promotions });
-    el.innerHTML = ticket(o);
+    const [o, fp] = await Promise.all([api("/api/gate", { run_id: RUN.run_id, promotions }), keyFingerprint()]);
+    if (!live(t)) return;
+    el.innerHTML = ticket(o, fp);
     wireTicket(el, o.receipt);
     if (o.created) { markDone("gate"); toast("The verified fix passed the gate"); }
-  } catch (e) { el.innerHTML = `<div class="replayres bad" role="alert"><span class="ri">!</span><div>${esc(e.message)}</div></div>`; }
+    else if (what === "original") markDone("gate");
+  } catch (e) { if (live(t)) el.innerHTML = `<div class="replayres bad" role="alert"><span class="ri">!</span><div>${esc(e.message)}</div></div>`; }
   finally { busy(btn, false); }
 }
 
@@ -312,16 +457,16 @@ async function loadStats() {
     const f = s["fidelity-1000"], b = s.benchmark, c = s.campaign && s.campaign.scenarios && s.campaign.scenarios.base;
     if (f) items.push(`<div class="stat reveal"><b>${f.agree.toLocaleString()} / ${f.n.toLocaleString()}</b><span>random carts priced identically by WorstCart and the live Medusa ${esc(f.medusa_version)} checkout (95% CI ${(f.wilson95[0] * 100).toFixed(1)}–100%)</span></div>`);
     if (b) items.push(`<div class="stat reveal"><b>${esc(b.headline)}</b><span>${esc(b.subline)}</span></div>`);
-    items.push(`<div class="stat reveal"><b>20 / 20</b><span>fresh blind sale briefs read exactly by the GPT-5.5 reader, 0 silent misreads; anything it can't map is flagged, never called safe</span></div>`);
+    items.push(`<div class="stat reveal"><b>20 / 20</b><span>held-out sale briefs read exactly by the GPT-5.5 reader, 0 silent misreads (results/reader-eval-openai-heldout2.json); anything it can't map is flagged, never called safe</span></div>`);
     items.push(`<div class="stat reveal"><b>0 / 120</b><span>wrong answers when searching product classes vs brute force over every product (property test in CI)</span></div>`);
     const A = s["agent-sales-withcost"], B = s["agent-sales-nocost"];
     if (A && B) items.push(`<div class="stat reveal"><b>0 false alarms</b><span>on ${A.checked + B.checked} sales written blind by an AI marketing agent told the owner's rules</span></div>`);
-    if (c) items.push(`<div class="stat reveal"><b>0 orders</b><span>break a rule with WorstCart's verified fix, across 10,000 simulated Diwali orders (${Math.round(c.as_written.share_breaking * 100)}% did as written)</span></div>`);
+    if (c) items.push(`<div class="stat reveal"><b>0 orders</b><span>break a rule with WorstCart's verified fix, across 10,000 simulated Diwali orders (${Math.round(c.as_written.share_breaking * 100)}% did as written). Simulated, not realized savings (results/campaign.json)</span></div>`);
     $("#stats").innerHTML = items.join("");
     $("#heronums").innerHTML = [
-      c && `<div class="reveal"><b class="bad" data-count="₹${Math.round(c.as_written.per_1000_orders.leak).toLocaleString("en-IN")}">₹0</b><span>per 1,000 orders in discounts the owner's own rules don't allow, in a simulated Diwali campaign</span></div>`,
-      f && `<div class="reveal"><b data-count="${f.agree.toLocaleString()} / ${f.n.toLocaleString()}">${f.agree.toLocaleString()} / ${f.n.toLocaleString()}</b><span>random carts priced exactly like the live Medusa checkout</span></div>`,
-      b && `<div class="reveal"><b>${esc(b.headline)}</b><span>known Medusa pricing bugs found blind; 2 still open in the latest release</span></div>`,
+      c && `<div class="reveal"><b class="bad">₹${Math.round(c.as_written.per_1000_orders.leak).toLocaleString("en-IN")}</b><span>per 1,000 orders in out-of-policy discounts, in a simulated Diwali campaign (not realized savings)</span></div>`,
+      f && `<div class="reveal"><b>${f.agree.toLocaleString()} / ${f.n.toLocaleString()}</b><span>random carts priced exactly like the live Medusa checkout</span></div>`,
+      b && `<div class="reveal"><b>${esc(b.headline)}</b><span>known Medusa pricing bugs matched by a random 480-cart run per release; 1 missed</span></div>`,
       `<div class="reveal"><b>4 MCP tools</b><span>so an agent can't launch a sale that fails a check, and every decision is signed</span></div>`,
     ].filter(Boolean).join("");
     observeReveals();
@@ -358,19 +503,20 @@ const CHECK = { margin_floor: "sells below cost", max_discount_promise: "breaks 
 const checkName = (c) => CHECK[c] || c;
 function stepText(st) {
   const o = st.output || {}, i = st.input || {};
+  const ch = (st.changes || []).length ? `: ${st.changes.join("; ")}` : "";
   if (st.tool === "verify_promotion") {
-    const what = i.brief ? "checks the owner's sale, as written" : `checks a revised sale (${(i.promotions || []).length} promotions)`;
+    const what = i.brief ? "checks the original sale, as written" : `checks the ${st.version || "revised sale"}${ch}`;
     const bad = o.verdict && o.verdict.startsWith("VIOLATION");
     const probs = (o.problems || []).map((p) => p.check).join(" · ");
     return [what, bad ? `✗ ${o.verdict}: ${probs}` : `✓ ${o.verdict || ""}`, bad ? "bad" : "ok"];
   }
   if (st.tool === "replay_on_checkout")
-    return [`replays the cart that ${checkName(i.check)} on live Medusa`,
+    return [`replays the cart that ${checkName(i.check)} on the local Medusa store`,
       o.engine_total_exact ? `Medusa charged ${inr(Number(o.engine_total_exact))}${o.agree ? ", exactly as predicted" : ""}${o.engine_margin < 0 ? ` · ${inr(-o.engine_margin)} below cost` : ""}` : (o.error || o.text || ""), o.agree ? "bad" : ""];
   if (st.tool === "propose_fixes")
     return ["asks for verified fixes", (o.fixes || []).map((f, k) => `${k + 1}. ${f.steps.join(" + ")} (keeps ${Math.round(f.reach_kept * 100)}%)`).join("   "), "ok"];
   if (st.tool === "create_promotion")
-    return [o.created ? "launches the revised sale through the gate" : "tries to launch",
+    return [o.created ? `launches ${st.version || "the revised sale"} through the gate${ch}` : `tries to launch ${st.version || "a sale"}`,
       o.created ? `✓ created on Medusa: ${Object.values(o.codes || {}).join(", ")}; the gate re-checked it: ${o.verdict}` : `✗ refused: ${o.reason || o.error || (o.problems || []).join("; ")}`, o.created ? "ok" : "bad"];
   return [st.tool, "", ""];
 }
@@ -433,6 +579,7 @@ function chrome() {
 
 // ---------- wire up ----------
 function selectExample(name) {
+  if ($("#brief").value !== EXAMPLES[name]) invalidate();
   $("#brief").value = EXAMPLES[name];
   $$("#examples .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.textContent === name)));
 }
@@ -443,11 +590,13 @@ Object.keys(EXAMPLES).forEach((k, i) => {
   $("#examples").appendChild(c);
   if (i === 0) selectExample(k);
 });
-$("#brief").addEventListener("input", () => $$("#examples .chip").forEach((c) => c.setAttribute("aria-pressed", "false")));
+$("#brief").addEventListener("input", () => { $$("#examples .chip").forEach((c) => c.setAttribute("aria-pressed", "false")); invalidate(); });
+$("#floor").addEventListener("input", invalidate);
+$("#minpol").addEventListener("change", invalidate);
+document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-minpol]")) { $("#minpol").focus(); $("#minpol").scrollIntoView({ block: "center" }); } });
 $("#brief").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") check(); });
 $("#go").onclick = check;
 $("#fixbtn").onclick = fixes;
-$("#gatebtn").onclick = (e) => launch(null, $("#gateres"), e.currentTarget);
 $("#cleanbtn").onclick = (e) => cleanRoom(e.currentTarget);
 
 function osName(p) {
@@ -457,7 +606,7 @@ function osName(p) {
 }
 async function cleanRoom(btn) {
   if (!RUN) return;
-  const out = $("#cleanres"), t0 = Date.now();
+  const out = $("#cleanres"), t0 = Date.now(), t = tok();
   busy(btn, true, "Creating a sandbox on Sandcovery…");
   const tick = setInterval(() => {
     const s = Math.round((Date.now() - t0) / 1000);
@@ -465,6 +614,7 @@ async function cleanRoom(btn) {
   }, 500);
   try {
     const r = await api("/api/clean-room", { run_id: RUN.run_id });
+    if (!live(t)) return;
     if (!r.available) { out.innerHTML = `<p class="note">Clean-room re-check is off on this server (${esc(r.reason || "no Sandcovery key")}).</p>`; return; }
     if (r.error) { out.innerHTML = `<p class="note warn">Sandcovery could not finish the re-check: ${esc(r.error)}</p>`; return; }
     const side = (who, m) => `<div class="cr-side"><span class="cr-who">${who}</span>
@@ -481,7 +631,9 @@ async function cleanRoom(btn) {
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-launch]");
-  if (b && FIXES[b.dataset.launch]) launch(FIXES[b.dataset.launch].promotions, $(`[data-launchres="${b.dataset.launch}"]`), b);
+  if (b && FIXES[b.dataset.launch]) launch(FIXES[b.dataset.launch].promotions, $(`[data-launchres="${b.dataset.launch}"]`), b, "fix");
+  const pk = e.target.closest && e.target.closest("[data-pick]");
+  if (pk && FIXES[pk.dataset.pick]) { showCompare(Number(pk.dataset.pick)); $("#compare").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" }); }
 });
 $("#show-catalog").onclick = async (e) => {
   const open = $("#catalog").hidden;

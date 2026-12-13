@@ -93,7 +93,7 @@ class Referee:
             am.setdefault("max_quantity", promo.apply_qty)
         rules = []
         if promo.min_item_subtotal is not None:
-            rules.append({"attribute": promo.min_rule_attr, "operator": "gte",
+            rules.append({"attribute": promo.min_rule_attr, "operator": "gt" if promo.min_strict else "gte",
                           "values": [str(_num(promo.min_item_subtotal))]})
         return {"code": code, "type": promo.type, "status": "active", "is_automatic": False,
                 "application_method": am, "rules": rules}

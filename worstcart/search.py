@@ -60,6 +60,7 @@ class Finding:
     priced: PricedCart
     found_by: str
     evals_to_find: int
+    measure: str = ""
 
 
 @dataclass
@@ -120,11 +121,11 @@ class Searcher:
             if sm is None or n_items < sum(sm.cart.values()) or (
                     n_items == sum(sm.cart.values()) and v.amount > sm.amount):
                 self.res.smallest[v.kind] = Finding(v.kind, v.side, v.amount, v.message, dict(key), pc, phase,
-                                                    self.res.evaluations)
+                                                    self.res.evaluations, v.measure)
             cur = self.res.findings.get(v.kind)
             if cur is None or v.amount > cur.amount:
                 self.res.findings[v.kind] = Finding(v.kind, v.side, v.amount, v.message, dict(key), pc, phase,
-                                                    self.res.evaluations)
+                                                    self.res.evaluations, v.measure)
         return vs
 
     def score(self, cart: Cart, kind: str) -> Fraction:

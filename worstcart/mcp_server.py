@@ -38,7 +38,7 @@ def _signed(result: dict, what: str, task_input: dict, requester: str, t0: str, 
 
 def _compact(run: dict) -> dict:
     return {
-        "run_id": run["run_id"], "verdict": run["verdict"], "bounds": run["bounds"],
+        "run_id": run["run_id"], "verdict": run["verdict"], "bounds": run["bounds"], "policy": run.get("policy"),
         "reader": run["reader"], "reading": run.get("reading"),
         "promotions": [p["summary"] for p in run["promotions"]],
         "checks": run["spec"],
@@ -155,6 +155,7 @@ def _create_unsigned(promotions, run_id, margin_floor_pct, max_discount_pct) -> 
     except Exception as e:  # report the store's own words instead of a blank tool error
         return {"created": False, "verdict": run["verdict"], "error": str(e)[:500], "_rules": run["spec"]}
     return {"created": True, "codes": codes, "verdict": run["verdict"], "bounds": run["bounds"], "checks": run["spec"],
+            "policy": run.get("policy"),
             "note": "Engine-side notes (e.g. paise rounding) are reported but do not block." if run["findings"] else "",
             "_rules": run["spec"]}
 

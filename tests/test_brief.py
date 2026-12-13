@@ -47,6 +47,6 @@ def test_demo_briefs_read_completely():
     from worstcart import service
     js = (Path(__file__).resolve().parent.parent / "worstcart" / "web" / "app.js").read_text()
     examples = re.findall(r'"[^"]+": `([^`]+)`', js[:js.index("};")])
-    assert len(examples) == 3
+    assert len(examples) == 4      # Diwali, Weekend, Careful, Clean
     for b in examples:
         assert service.check(brief=b)["reading"]["status"] == "complete", b

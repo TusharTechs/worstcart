@@ -21,6 +21,27 @@ from . import sandbox
 CATALOG = SYNTHETIC_CATALOG
 RUNS: dict[str, dict] = {}
 
+# One verification policy, owned by the server, for the original sale, every offered fix and the gate.
+VERIFY_K = 8            # every cart up to this many items, exhaustively (over product classes)
+VERIFY_ITEMS = 200      # deep scan (quantity scans + greedy descent) up to this many items: sampled, not exhaustive
+
+
+def catalog_version(catalog=None) -> str:
+    import hashlib
+    c = catalog or CATALOG
+    rows = sorted((p.handle, str(p.price), str(p.cost), p.discountable) for p in c.products)
+    return "synthetic-" + hashlib.sha256(repr(rows).encode()).hexdigest()[:10]
+
+
+def policy(spec: dict | None = None) -> dict:
+    return {"exhaustive_items": VERIFY_K, "deep_max_items": VERIFY_ITEMS,
+            "deep_strategy": "single- and two-product quantity scans, then greedy descent from the worst carts (sampled)",
+            "catalog": catalog_version(), "pricing": "Medusa 2.23 promotion profile in exact fractions; no rounding",
+            "display": "amounts rounded to the paisa for display only",
+            "threshold_basis": "offer eligibility: merchandise subtotal (Medusa cart rule, gt for 'above', gte for "
+                               "'at least'); optional merchant rule: the amount the shopper pays",
+            "rules": spec}
+
 
 class InvalidSale(ValueError):
     """The sale can't be created on Medusa as written; nothing was searched."""
@@ -62,9 +83,12 @@ def cart_view(cart: dict, pc=None) -> list[dict]:
     return rows
 
 
-def finding_view(f) -> dict:
+def finding_view(f, K: int = VERIFY_K) -> dict:
     pc = f.priced
-    return {"kind": f.kind, "label": KIND_LABEL.get(f.kind, f.kind), "side": f.side, "amount": float(f.amount),
+    return {"measure": f.measure, "cost": float(pc.cost),
+            # exhaustive search walks cart sizes upwards, so a cart it found is the smallest possible (in the model)
+            "minimal": str(f.found_by).startswith("exhaustive") and sum(f.cart.values()) <= K,
+            "kind": f.kind, "label": KIND_LABEL.get(f.kind, f.kind), "side": f.side, "amount": float(f.amount),
             "amount_text": rupees(f.amount), "message": f.message, "items": sum(f.cart.values()), "cart": f.cart,
             "lines": cart_view(f.cart, pc), "item_subtotal": float(pc.item_subtotal),
             "discount_total": float(pc.discount_total), "total": float(pc.total),
@@ -74,7 +98,7 @@ def finding_view(f) -> dict:
 
 
 def check(brief: str | None = None, promotions: list[dict] | None = None, spec: dict | None = None,
-          K: int = 8, max_items: int = 200) -> dict:
+          K: int = VERIFY_K, max_items: int = VERIFY_ITEMS) -> dict:
     t0 = time.time()
     if promotions is not None:
         promos, reader = [promo_from_dict(p) for p in promotions], "given promotions"
@@ -106,7 +130,8 @@ def check(brief: str | None = None, promotions: list[dict] | None = None, spec: 
         "reading": {"status": "uncertain" if sp.unread else "complete", "unread": sp.unread},
         "bounds": r.bounds, "evaluations": r.evaluations,
         "search_seconds": round(r.seconds, 2), "classes": r.classes,
-        "findings": [{"worst": finding_view(r.findings[k]), "smallest": finding_view(r.smallest[k])} for k in kinds],
+        "findings": [{"worst": finding_view(r.findings[k], K), "smallest": finding_view(r.smallest[k], K)} for k in kinds],
+        "policy": policy(spec_to_dict(sp)) | {"exhaustive_items": K, "deep_max_items": max_items},
         "seconds": round(time.time() - t0, 2),
     }
     RUNS[run_id] = {"promos": promos, "spec": sp, "result": out}
@@ -124,12 +149,115 @@ def fixes(run_id: str | None = None, promotions: list[dict] | None = None, spec:
         promos, sp = [promo_from_dict(p) for p in promotions or []], spec_from_dict(spec)
         problems = []
     t0 = time.time()
-    fx = propose(promos, sp, CATALOG)
+    # candidates are screened fast (≤4 items, quick deep ≤60); only fixes that pass the full policy are returned
+    fx = propose(promos, sp, CATALOG, final_K=VERIFY_K, final_items=VERIFY_ITEMS)
     text, by = explain(fx, problems)
+    from .fixes import reference_baskets
     return {"fixes": [{"steps": f.steps, "reach_kept": round(float(f.reach_kept), 4),
-                       "verified_bounds": f.verified_bounds,
+                       "verified_bounds": f.verified_bounds, "verified": f.ok,
+                       "changes": promo_diff(promos, f.promos), "excluded": excluded_titles(promos, f.promos),
+                       "banner": banner(f.promos, sp),
                        "promotions": [promo_to_dict(p) for p in f.promos]} for f in fx],
+            "policy": policy(spec_to_dict(sp)),
+            "screening": "candidates screened on every cart ≤4 items + a quick deep scan ≤60 (preliminary)",
+            "reach_basis": {"baskets": len(reference_baskets(CATALOG)), "max_items": 3,
+                            "meaning": "shopper discount on every basket of up to 3 items under the fix, divided by "
+                                       "the original sale's discount on the same baskets. Not conversion or revenue."},
             "advice": text, "advice_by": by, "seconds": round(time.time() - t0, 1)}
+
+
+def _scope(p: Promotion) -> set[str]:
+    if p.target == "order" or p.target_handles is None:
+        return {q.handle for q in CATALOG.products if q.discountable}
+    return set(p.target_handles)
+
+
+def _titles(hs) -> str:
+    return ", ".join(sorted(CATALOG[h].title for h in hs))
+
+
+def _offer(p: Promotion) -> str:
+    return f"“{p.promise.strip(' -•')}”" if p.promise else p.describe().split(": ", 1)[-1]
+
+
+def promo_diff(before: list[Promotion], after: list[Promotion]) -> list[str]:
+    """What changed, in the merchant's words, comparing normalized offers by name."""
+    from .model import min_text, money
+    a = {p.name: p for p in after}
+    out = []
+    for p in before:
+        q = a.get(p.name)
+        if q is None:
+            out.append(f"Drop {_offer(p)}")
+            continue
+        if q.value != p.value:
+            unit = "%" if p.method == "percentage" else ""
+            out.append(f"{_offer(p)}: {money(p.value) if not unit else str(p.value) + unit} → "
+                       f"{money(q.value) if not unit else str(q.value) + unit}")
+        if q.min_item_subtotal != p.min_item_subtotal:
+            old = min_text(p.min_item_subtotal, p.min_strict) if p.min_item_subtotal is not None else "no minimum"
+            out.append(f"{_offer(p)}: minimum {old} → {min_text(q.min_item_subtotal, q.min_strict)}")
+        gone = _scope(p) - _scope(q)
+        if gone:
+            out.append(f"{_offer(p)}: no longer applies to {_titles(gone)}")
+        if q.max_quantity != p.max_quantity and q.max_quantity is not None:
+            out.append(f"{_offer(p)}: capped at {q.max_quantity} unit(s) per line")
+        if q.buy_min_qty != p.buy_min_qty:
+            out.append(f"{_offer(p)}: buy {p.buy_min_qty} → buy {q.buy_min_qty}")
+    return out
+
+
+def excluded_titles(before: list[Promotion], after: list[Promotion]) -> list[str]:
+    a = {p.name: p for p in after}
+    gone = set()
+    for p in before:
+        if p.name in a:
+            gone |= _scope(p) - _scope(a[p.name])
+    return sorted(CATALOG[h].title for h in gone)
+
+
+def banner(promos: list[Promotion], sp: Spec) -> list[str]:
+    """Suggested shopper-facing copy for a fix, one line per offer, generated from the exact promotions."""
+    from .model import min_text, money
+    alld = {q.handle for q in CATALOG.products if q.discountable}
+    lines = []
+    if sp.max_discount_pct is not None:
+        lines.append(f"Up to {_num(sp.max_discount_pct)}% off")
+    for p in promos:
+        if p.type == "buyget":
+            get = "free" if p.method == "percentage" and p.value == 100 else f"{_num(p.value)}% off"
+            lines.append(f"Buy {p.buy_min_qty} {_titles(p.buy_handles or []).replace(', ', ' or ')}, get {p.apply_qty} "
+                         f"{_titles(p.target_handles or [])} {get}")
+            continue
+        sc = _scope(p)
+        where = ("everything" if sc == alld else f"everything except {_titles(alld - sc)}" if len(sc) > len(alld) / 2
+                 else _titles(sc))
+        amt = f"{_num(p.value)}% off" if p.method == "percentage" else f"{money(p.value)} off"
+        cond = f" on orders {min_text(p.min_item_subtotal, p.min_strict)}" if p.min_item_subtotal is not None else ""
+        lines.append(f"{amt} {where}{cond}" if p.target != "order" or cond == "" else f"{amt}{cond}")
+    return lines
+
+
+def compare(run_id: str, promotions: list[dict], cart: dict) -> dict:
+    """The identical basket (same SKUs, quantities, unit costs, catalog snapshot) priced under the original sale
+    and under a revised one. Model prediction only; replay the revised side on Medusa to confirm."""
+    from .invariants import check as inv
+    run = RUNS[run_id]
+    before_p, sp = run["promos"], run["spec"]
+    after_p = [promo_from_dict(p) for p in promotions]
+    cart = {h: int(q) for h, q in cart.items() if q}
+    out = {"cart": cart, "lines": cart_view(cart), "catalog": catalog_version(), "items": sum(cart.values())}
+    for side, ps in (("before", before_p), ("after", after_p)):
+        pc = medusa_profile.price(cart, ps, CATALOG)
+        out[side] = {"item_subtotal": float(pc.item_subtotal), "discount_total": float(pc.discount_total),
+                     "total": float(pc.total), "total_exact": str(pc.total), "cost": float(pc.cost),
+                     "margin": float(pc.margin), "applied": {k: float(v) for k, v in pc.applied.items() if v},
+                     "violations": [{"kind": v.kind, "label": KIND_LABEL.get(v.kind, v.kind), "side": v.side,
+                                     "measure": v.measure, "amount_text": rupees(v.amount)}
+                                    for v in inv(pc, sp, ps, CATALOG)]}
+    out["margin_delta"] = round(out["after"]["margin"] - out["before"]["margin"], 6)
+    out["basis"] = "predicted by WorstCart's Medusa 2.23 model"
+    return out
 
 
 def replay(promotions: list[dict], cart: dict) -> dict[str, Any]:

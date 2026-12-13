@@ -143,7 +143,7 @@ def propose(promos: list[Promotion], spec: Spec, catalog: Catalog, K: int = 4, m
 def explain(fixes: list[Fix], problems: list[str]) -> tuple[str, str]:
     """Claude explains the trade-off to the merchant (no costs sent). Falls back to a template."""
     facts = "\n".join(f"{i + 1}. {' + '.join(f.steps)} — keeps {float(f.reach_kept) * 100:.0f}% of the sale's "
-                      f"discount on everyday baskets; re-checked: {f.verified_bounds}" for i, f in enumerate(fixes))
+                      f"discount on all baskets of up to 3 items; re-checked: {f.verified_bounds}" for i, f in enumerate(fixes))
     if fixes and (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
         try:
             import anthropic
@@ -162,5 +162,5 @@ def explain(fixes: list[Fix], problems: list[str]) -> tuple[str, str]:
     if not fixes:
         return "No single safe edit found within the search depth; consider removing a promotion.", "template"
     f = fixes[0]
-    return (f"Recommended: {' + '.join(f.steps)}. It keeps {float(f.reach_kept) * 100:.0f}% of the discount shoppers "
-            f"get on everyday baskets and passes every check ({f.verified_bounds})."), "template"
+    return (f"Option 1 ({' + '.join(f.steps)}). It keeps {float(f.reach_kept) * 100:.0f}% of the shopper discount on "
+            f"all baskets of up to 3 items and passes the full check ({f.verified_bounds})."), "template"

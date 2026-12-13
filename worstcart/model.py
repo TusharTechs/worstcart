@@ -47,6 +47,7 @@ class Promotion:
     target_handles: Optional[list[str]] = None   # None = all products
     min_item_subtotal: Optional[Fraction] = None  # cart rule: <min_rule_attr> >= X (rupees)
     min_rule_attr: str = "item_subtotal"           # Medusa cart attribute for the minimum: item_subtotal | item_total
+    min_strict: bool = False                       # "above ₹999" = strictly greater (Medusa operator gt); "at least" = gte
     promised_min: Optional[Fraction] = None        # the "on orders above ₹N" the shopper was told, if it differs from the rule
     # buy-get
     buy_handles: Optional[list[str]] = None
@@ -84,9 +85,21 @@ class Promotion:
                     f"get {self.apply_qty} of [{scope}] {v}")
         v = f"{self.value}%" if self.method == "percentage" else f"₹{self.value}"
         tgt = {"items": f"on {scope}", "order": "on the order", "shipping_methods": "on shipping"}[self.target]
-        cond = f" when items ≥ ₹{self.min_item_subtotal}" if self.min_item_subtotal is not None else ""
+        cond = f" when items {min_text(self.min_item_subtotal, self.min_strict)}" if self.min_item_subtotal is not None else ""
         alloc = f" ({self.allocation}" + (f", max {self.max_quantity} units" if self.max_quantity else "") + ")"
         return f"{self.name}: {v} off {tgt}{cond}{alloc}"
+
+
+def money(x) -> str:
+    """₹ text for an exact amount: whole rupees without decimals, otherwise to the paisa (never a raw fraction)."""
+    x = Fraction(x)
+    if x.denominator == 1:
+        return f"₹{int(x):,}"
+    return f"₹{float(x):,.2f}" if (x * 100).denominator == 1 else f"₹{float(x):,.4f}"
+
+
+def min_text(amount, strict: bool) -> str:
+    return f"above {money(amount)}" if strict else f"{money(amount)} or more"
 
 
 Cart = dict  # handle -> quantity (Medusa merges same-variant lines, so one line per product)

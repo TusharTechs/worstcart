@@ -1,0 +1,189 @@
+{
+  "what": "Diwali demo sale: the 4-item basket that sells below cost, and the verified repair. Synthetic catalog, no merchant data.",
+  "catalog": "synthetic-991381e7bb",
+  "policy": {
+    "exhaustive_items": 8,
+    "deep_max_items": 200
+  },
+  "rules": {
+    "margin_floor_pct": 0,
+    "max_discount_pct": 50,
+    "min_spend_after_discount": true,
+    "whole_paise": true,
+    "no_below_cost_line": false
+  },
+  "sale_original": [
+    {
+      "name": "PCT100",
+      "type": "standard",
+      "target": "order",
+      "method": "percentage",
+      "value": 10,
+      "allocation": "across",
+      "max_quantity": null,
+      "target_handles": null,
+      "min_item_subtotal": null,
+      "min_rule_attr": "item_subtotal",
+      "min_strict": false,
+      "promised_min": null,
+      "buy_handles": null,
+      "buy_min_qty": 0,
+      "apply_qty": 0,
+      "promise": "10% off everything sitewide."
+    },
+    {
+      "name": "FLAT300",
+      "type": "standard",
+      "target": "order",
+      "method": "fixed",
+      "value": 300,
+      "allocation": "across",
+      "max_quantity": null,
+      "target_handles": null,
+      "min_item_subtotal": 999,
+      "min_rule_attr": "item_subtotal",
+      "min_strict": true,
+      "promised_min": null,
+      "buy_handles": null,
+      "buy_min_qty": 0,
+      "apply_qty": 0,
+      "promise": "Flat ₹300 off on orders above ₹999."
+    },
+    {
+      "name": "PCT502",
+      "type": "standard",
+      "target": "items",
+      "method": "percentage",
+      "value": 50,
+      "allocation": "each",
+      "max_quantity": 10,
+      "target_handles": [
+        "sport-socks-3"
+      ],
+      "min_item_subtotal": null,
+      "min_rule_attr": "item_subtotal",
+      "min_strict": false,
+      "promised_min": null,
+      "buy_handles": null,
+      "buy_min_qty": 0,
+      "apply_qty": 0,
+      "promise": "Socks: 50% off."
+    },
+    {
+      "name": "B2G1",
+      "type": "buyget",
+      "target": "items",
+      "method": "percentage",
+      "value": 100,
+      "allocation": "each",
+      "max_quantity": 1,
+      "target_handles": [
+        "tote-bag"
+      ],
+      "min_item_subtotal": null,
+      "min_rule_attr": "item_subtotal",
+      "min_strict": false,
+      "promised_min": null,
+      "buy_handles": [
+        "classic-tee",
+        "canvas-cap"
+      ],
+      "buy_min_qty": 2,
+      "apply_qty": 1,
+      "promise": "Buy 2 tees or caps, get 1 tote free."
+    }
+  ],
+  "sale_repaired": [
+    {
+      "name": "PCT100",
+      "type": "standard",
+      "target": "items",
+      "method": "percentage",
+      "value": 10,
+      "allocation": "across",
+      "max_quantity": null,
+      "target_handles": [
+        "classic-tee",
+        "zip-hoodie",
+        "runner-sneakers",
+        "canvas-cap",
+        "tote-bag"
+      ],
+      "min_item_subtotal": null,
+      "min_rule_attr": "item_subtotal",
+      "min_strict": false,
+      "promised_min": null,
+      "buy_handles": null,
+      "buy_min_qty": 0,
+      "apply_qty": 0,
+      "promise": "10% off everything sitewide."
+    },
+    {
+      "name": "PCT502",
+      "type": "standard",
+      "target": "items",
+      "method": "percentage",
+      "value": 50,
+      "allocation": "each",
+      "max_quantity": 10,
+      "target_handles": [
+        "sport-socks-3"
+      ],
+      "min_item_subtotal": null,
+      "min_rule_attr": "item_subtotal",
+      "min_strict": false,
+      "promised_min": null,
+      "buy_handles": null,
+      "buy_min_qty": 0,
+      "apply_qty": 0,
+      "promise": "Socks: 50% off."
+    },
+    {
+      "name": "B2G1",
+      "type": "buyget",
+      "target": "items",
+      "method": "percentage",
+      "value": 100,
+      "allocation": "each",
+      "max_quantity": 1,
+      "target_handles": [
+        "tote-bag"
+      ],
+      "min_item_subtotal": null,
+      "min_rule_attr": "item_subtotal",
+      "min_strict": false,
+      "promised_min": null,
+      "buy_handles": [
+        "classic-tee",
+        "canvas-cap"
+      ],
+      "buy_min_qty": 2,
+      "apply_qty": 1,
+      "promise": "Buy 2 tees or caps, get 1 tote free."
+    }
+  ],
+  "repair_steps": [
+    "Remove FLAT300",
+    "Exclude Sport Socks (3-pack) from PCT100 (as an item-level 10% offer)"
+  ],
+  "basket": {
+    "sport-socks-3": 3,
+    "tote-bag": 1
+  },
+  "expected": {
+    "original": {
+      "total_exact": "802323/2092",
+      "total_paise": 383.52,
+      "cost": 395.0,
+      "margin": -11.48,
+      "verdict": "VIOLATION"
+    },
+    "repaired": {
+      "total_exact": "2913/5",
+      "total_paise": 582.6,
+      "cost": 395.0,
+      "margin": 187.6,
+      "blocking_findings": 0
+    }
+  }
+}
