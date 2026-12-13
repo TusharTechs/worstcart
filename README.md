@@ -16,11 +16,13 @@
   <img alt="Agent Stack 48" src="https://img.shields.io/badge/Agent%20Stack%2048-Tools%20%26%20Toolkits-c8201a">
 </p>
 
+<p align="center"><a href="https://codespaces.new/TusharTechs/worstcart?quickstart=1"><img alt="Open in GitHub Codespaces" src="https://github.com/codespaces/badge.svg"></a></p>
+
 | | |
 |---|---|
 | 🎬 **Demo video (2:59)** | [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) |
 | 📊 **Pitch deck** | [`pitch/WorstCart-deck.pdf`](pitch/WorstCart-deck.pdf) |
-| 🖥️ **Live demo** | Not hosted publicly. Runs locally in one command: [Run it locally](#run-it-locally) |
+| 🖥️ **Live demo** | [**Open in GitHub Codespaces**](https://codespaces.new/TusharTechs/worstcart?quickstart=1): a private copy of the full app (store included) in your browser, ready in about 5 minutes. Or [run it locally](#run-it-locally) with one Docker command |
 | 🤖 **Recorded agent run** | [`study/agent_demo/transcript.json`](study/agent_demo/transcript.json) (Claude Code, WorstCart's MCP tools only) |
 | 🪪 **Wellknown record** | [wellknown.network/agents/worstcart](https://wellknown.network/agents/worstcart) (claimed, `ag_88g5jcrdp7f6`) |
 | 🔬 **Evidence** | [`results/`](results/) · [Why trust it](#why-trust-it) · [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
@@ -54,7 +56,7 @@ in discounts those rules don't allow. With WorstCart's verified fix, 0 orders br
 
 ## Judges: the 3-minute path
 
-Start the app ([Run it locally](#run-it-locally)), then:
+Start the app ([open in Codespaces](https://codespaces.new/TusharTechs/worstcart?quickstart=1) or [run it locally](#run-it-locally)), then:
 
 1. **Test the Diwali sale.** Three blocking findings, each with its smallest failing cart and a printed receipt.
 2. **Replay on Medusa** on the first receipt. The real Medusa checkout prices that exact cart: *matches WorstCart to the paisa*.
@@ -300,7 +302,11 @@ discount limited to some products) are rejected up front with the reason.
 
 ## Run it locally
 
-Works on macOS, Linux and Windows. Two ways:
+**Fastest, nothing to install:** [open it in GitHub Codespaces](https://codespaces.new/TusharTechs/worstcart?quickstart=1).
+GitHub builds the same all-in-one image below in your own account (about 5 minutes the first time) and opens the
+app on port 7860. It runs privately in your codespace; nothing is hosted publicly.
+
+On your own machine (macOS, Linux and Windows), two ways:
 
 ### A. One Docker command (recommended, any OS)
 
@@ -397,7 +403,7 @@ worstcart/
 ├── study/                  # reproducible studies: campaign, reader eval, agent run, identity, clean room
 ├── bench/                  # known-Medusa-bug benchmark and answer key
 ├── results/                # committed outputs of every study
-├── deploy/single/          # all-in-one Docker image
+├── deploy/single/          # all-in-one Docker image (also used by .devcontainer/ for Codespaces)
 ├── docs/                   # brand assets, demo script, evidence notes
 └── pitch/                  # demo video, deck, cover
 ```
