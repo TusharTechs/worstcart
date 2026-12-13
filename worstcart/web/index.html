@@ -4,89 +4,184 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorstCart — find the cart that breaks your sale</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <meta name="description" content="WorstCart finds the exact cart where stacked discounts sell below cost or break the banner promise, proves it on a real Medusa checkout, and gives AI agents an MCP gate that refuses unsafe sales.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314161b'/%3E%3Cpath d='M7 9h3l2.6 10.5h9.6L24.5 12H11.3' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='23.5' r='1.7' fill='%23fff'/%3E%3Ccircle cx='21' cy='23.5' r='1.7' fill='%23fff'/%3E%3Ccircle cx='25' cy='7' r='3' fill='%23e5483a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 <body>
-<header class="top">
-  <div class="brand"><span class="logo">⟂</span> WorstCart</div>
-  <nav class="tabs"><a href="#try">Try a sale</a><a href="#agent">Watch an agent</a><a href="#bugs">Bugs it found</a><a href="#proof">Why trust it</a></nav>
+<a class="skip" href="#try">Skip to the tool</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="WorstCart, back to top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7 9h3l2.6 10.5h9.6L24.5 12H11.3"/><circle cx="14" cy="23.5" r="1.7"/><circle cx="21" cy="23.5" r="1.7"/><circle class="dot" cx="25" cy="7" r="3"/></svg>
+      WorstCart
+    </a>
+    <nav aria-label="Sections">
+      <a href="#try">Try a sale</a><a href="#agent">Agent run</a><a href="#agents">For agents</a><a href="#bugs">Bugs found</a><a href="#proof">Why trust it</a>
+    </nav>
+  </div>
 </header>
-<section class="hero">
-  <h1>Every stacked discount hides a cart that loses money.<br>WorstCart finds it before your shoppers do.</h1>
-  <p>Paste a sale. WorstCart searches every cart, returns the exact one that sells below cost or breaks the banner,
-     proves it on a real Medusa checkout, and proposes fixes it has re-proved. AI agents get the same check as an MCP gate:
-     they cannot launch a sale that fails.</p>
-  <div class="heronums" id="heronums"></div>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Agent Stack 48 · Tools &amp; Toolkits for AI agents</p>
+    <h1 id="hero-h">Every stacked discount hides a cart that <span class="mark-red">loses money</span>.</h1>
+    <p class="lede">WorstCart finds that exact cart before your shoppers do, proves it on a real Medusa checkout,
+      proposes fixes it has re-proved, and gives AI agents an MCP gate that <b>refuses to launch a sale that fails</b>.</p>
+    <div class="cta">
+      <button class="btn primary lg" id="cta-run">Find the worst cart in a Diwali sale <span aria-hidden="true">→</span></button>
+      <a class="btn ghost lg" href="#agent">Watch an AI agent get stopped</a>
+    </div>
+  </div>
+  <figure class="hero-receipt" aria-labelledby="hr-cap">
+    <div class="receipt printing" id="hero-receipt" aria-hidden="true">
+      <div class="r-head"><b>DIWALI DHAMAKA</b><span>up to 50% off · 4 offers</span></div>
+      <div class="r-line"><span>3 × Sport Socks (3-pack)</span><span>₹897.00</span></div>
+      <div class="r-line"><span>1 × Tote Bag</span><span>₹149.00</span></div>
+      <div class="r-sep"></div>
+      <div class="r-line disc"><span>Socks 50% off</span><span>−₹319.87</span></div>
+      <div class="r-line disc"><span>₹300 off above ₹999</span><span>−₹300.00</span></div>
+      <div class="r-line disc"><span>10% sitewide</span><span>−₹42.61</span></div>
+      <div class="r-sep"></div>
+      <div class="r-line tot"><span>Shopper pays</span><span>₹383.52</span></div>
+      <div class="r-line"><span>Cost of goods</span><span>₹395.00</span></div>
+      <div class="r-line loss"><span>Margin</span><span>−₹11.48</span></div>
+      <div class="stamp" data-stamp>Below cost</div>
+    </div>
+    <figcaption id="hr-cap">A real cart WorstCart found in 0.7 s: four ordinary offers stack until 3 sock packs and a tote
+      sell for ₹11.48 less than they cost. Medusa charges exactly this.</figcaption>
+  </figure>
 </section>
 
-<main>
-  <section class="input card" id="try">
-    <div class="row-head">
-      <h2>1 · Paste the sale</h2>
-      <div class="chips" id="examples"></div>
-    </div>
-    <textarea id="brief" spellcheck="false"></textarea>
-    <div class="controls">
-      <label>Margin floor <input id="floor" type="number" min="0" max="80" step="1" value="0">%</label>
-      <button id="go" class="primary">Find the worst cart</button>
-      <span class="hint">Store: synthetic demo catalog on a self-hosted Medusa 2.23 checkout. <a href="#" id="show-catalog">See catalog</a></span>
-    </div>
-    <div id="catalog" class="catalog hidden"></div>
-  </section>
+<section class="numbers" aria-label="Headline results" id="heronums"></section>
 
-  <section id="out" class="hidden">
-    <div id="verdict" class="verdict"></div>
-    <div class="card">
-      <h2>2 · What WorstCart read <span class="muted" id="reader"></span></h2>
-      <div id="unread" class="unread hidden"></div>
-      <ul id="promos" class="promos"></ul>
-      <div id="spec" class="spec"></div>
+<section class="how" aria-labelledby="how-h">
+  <h2 id="how-h" class="sr-only">How it works</h2>
+  <ol class="flow" id="flow">
+    <li data-step="read"><span class="ico" aria-hidden="true">✎</span><b>Read</b><span>the sale as you wrote it</span></li>
+    <li data-step="search"><span class="ico" aria-hidden="true">⌕</span><b>Search</b><span>every cart, exactly</span></li>
+    <li data-step="prove"><span class="ico" aria-hidden="true">✓</span><b>Prove</b><span>on a live Medusa checkout</span></li>
+    <li data-step="fix"><span class="ico" aria-hidden="true">⚙</span><b>Fix</b><span>edits re-proved by the same search</span></li>
+    <li data-step="gate"><span class="ico" aria-hidden="true">⛨</span><b>Gate</b><span>agents can't launch what fails</span></li>
+  </ol>
+</section>
+
+<section class="panel tool" id="try" aria-labelledby="try-h" tabindex="-1">
+  <div class="panel-head">
+    <div>
+      <p class="kicker">Step 1</p>
+      <h2 id="try-h">Paste the sale, the way you'd write it</h2>
     </div>
-    <div id="findings"></div>
-    <div class="card" id="fixcard">
-      <h2>4 · Safe fixes <span class="muted">each one re-proved by the same search</span></h2>
-      <div class="replay"><button id="fixbtn">Propose fixes</button>
-        <button id="gatebtn" title="The same create_promotion gate AI agents get over MCP">Try to launch the sale as written</button><span id="gateres"></span></div>
-      <div id="fixes"></div>
+    <div class="chips" id="examples" role="group" aria-label="Example sales"></div>
+  </div>
+  <label class="sr-only" for="brief">Sale brief</label>
+  <textarea id="brief" spellcheck="false" aria-describedby="brief-help"></textarea>
+  <p class="help" id="brief-help">Plain text, Hinglish welcome. Store: a synthetic demo catalog on a self-hosted Medusa 2.23 checkout.
+    <button class="linkish" id="show-catalog" aria-expanded="false" aria-controls="catalog">See the catalog</button></p>
+  <div id="catalog" class="catalog" hidden></div>
+  <div class="controls">
+    <label class="floor">Margin floor
+      <span class="num-in"><input id="floor" type="number" min="0" max="80" step="1" value="0" inputmode="numeric"><span aria-hidden="true">%</span></span>
+    </label>
+    <button id="go" class="btn primary">Find the worst cart</button>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+  </div>
+</section>
+
+<section id="out" hidden aria-label="Results">
+  <div id="verdict" class="verdict" tabindex="-1"></div>
+
+  <div class="panel">
+    <div class="panel-head"><div><p class="kicker">Step 2</p><h2>What WorstCart read <span class="muted small" id="reader"></span></h2></div></div>
+    <div id="unread" class="note warn" hidden></div>
+    <ul id="promos" class="promos"></ul>
+    <div id="spec" class="spec"></div>
+  </div>
+
+  <div id="findings-wrap" hidden>
+    <div class="section-head"><p class="kicker">Step 3</p><h2>The carts that break it</h2>
+      <p class="muted">Each receipt is the smallest cart that breaks one rule. Replay it on the real checkout to see Medusa charge exactly this.</p></div>
+    <div id="findings" class="findings"></div>
+  </div>
+
+  <div class="panel" id="fixcard" hidden>
+    <div class="panel-head"><div><p class="kicker">Step 4</p><h2>Safe fixes, and the gate</h2>
+      <p class="muted">Every fix is re-proved by the same search. The gate is the same <code>create_promotion</code> tool AI agents get over MCP.</p></div></div>
+    <div class="actions">
+      <button class="btn" id="fixbtn">Propose fixes</button>
+      <button class="btn danger" id="gatebtn">Try to launch the sale as written</button>
     </div>
-    <div class="bounds" id="bounds"></div>
-  </section>
+    <div id="gateres" class="gateres" aria-live="polite"></div>
+    <div id="fixes" class="fixes" aria-live="polite"></div>
+  </div>
+  <p class="bounds" id="bounds"></p>
+</section>
 
-  <section class="card" id="agent">
-    <div class="row-head"><h2>An AI agent tries to launch this sale <span class="muted" id="agentmeta"></span></h2>
-      <button id="agentplay">Play the agent run</button></div>
-    <p class="muted small">A real run, not a mock-up: Claude Code working headless, allowed only WorstCart's four MCP tools,
-      against the live Medusa store. Every step below is from the committed transcript.</p>
-    <details class="task"><summary>The owner's instruction to the agent</summary><pre id="agenttask"></pre></details>
-    <ol id="agentsteps" class="steps"></ol>
-    <div id="agentfinal" class="advice hidden"></div>
-  </section>
+<section class="panel" id="agent" aria-labelledby="agent-h">
+  <div class="panel-head">
+    <div><p class="kicker">A real run, not a mock-up</p>
+      <h2 id="agent-h">An AI agent tries to launch that sale</h2>
+      <p class="muted">Claude Code, headless, allowed only WorstCart's four MCP tools, against the live Medusa store. Every step is from the committed transcript. <span id="agentmeta"></span></p></div>
+    <button class="btn primary" id="agentplay">▶ Play the agent run</button>
+  </div>
+  <details class="task"><summary>The owner's instruction to the agent</summary><pre id="agenttask"></pre></details>
+  <ol id="agentsteps" class="timeline" aria-live="polite"></ol>
+  <div id="agentfinal" class="note" hidden></div>
+</section>
 
-  <section class="card" id="bugs">
-    <h2>It found real bugs in a real checkout engine</h2>
-    <p class="muted small">Blind run: random sales and carts on two real Medusa releases; WorstCart knew nothing about any issue.
-      We matched what it found to Medusa's public tracker afterwards. The checks were written knowing these kinds of bugs exist.</p>
-    <table class="lines bugtable">
-      <tr><th>What WorstCart found</th><th>2.22.0</th><th>2.23.2 (latest)</th><th>Public record</th></tr>
-      <tr><td>Buy-get discounts the wrong item (ranks by line total, not unit price)</td><td class="bad">found</td><td class="ok">gone</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17272">#17272</a> fixed</td></tr>
-      <tr><td>Buy-get discounts a product marked non-discountable</td><td class="bad">found</td><td class="ok">gone</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17325">#17325</a> fixed</td></tr>
-      <tr><td>Two buy-gets reuse the same units</td><td class="bad">found</td><td class="ok">gone</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/pull/17134">PR #17134</a> fixed</td></tr>
-      <tr><td>A minimum-spend discount removes itself on the next cart update</td><td class="bad">found</td><td class="bad">still there</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17359">#17359</a> open</td></tr>
-      <tr><td>Totals not rounded to whole paise</td><td class="bad">found</td><td class="bad">still there</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17630">#17630</a> open</td></tr>
-      <tr><td>Buy-get pushes a line below zero after another promotion</td><td>missed</td><td>missed</td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17606">#17606</a> open</td></tr>
-    </table>
-  </section>
+<section class="panel" id="agents" aria-labelledby="agents-h">
+  <div class="panel-head"><div><p class="kicker">For AI agents</p><h2 id="agents-h">Plug the gate into any MCP agent</h2>
+    <p class="muted">Four tools over streamable HTTP. <code>create_promotion</code> re-checks every cart and refuses a failing sale.</p></div></div>
+  <div class="agents-grid">
+    <div class="code-card">
+      <div class="code-head"><span>mcp.json</span><button class="btn xs" id="copy-mcp" data-copy="mcp-snippet">Copy</button></div>
+      <pre id="mcp-snippet"></pre>
+    </div>
+    <ul class="tools-list">
+      <li><code>verify_promotion</code><span>reads a sale and returns the exact failing carts, with bounds</span></li>
+      <li><code>replay_on_checkout</code><span>creates the sale on Medusa and checks out the failing cart</span></li>
+      <li><code>propose_fixes</code><span>edits re-proved by the same search, ranked by shopper savings kept</span></li>
+      <li><code>create_promotion</code><span>the gate: re-checks, checks the caller's <b>Wellknown</b> identity, refuses or creates. Every decision is a signed receipt in Wellknown's format</span></li>
+    </ul>
+  </div>
+  <p class="muted small">Discovery: <a href="/.well-known/agent-card.json">A2A agent card</a> · <a href="/.well-known/worstcart-receipt-key.json">receipt public key</a></p>
+</section>
 
-  <section class="card proof" id="proof">
-    <h2>Why trust it</h2>
-    <div class="stats" id="stats"></div>
-  </section>
+<section class="panel" id="bugs" aria-labelledby="bugs-h">
+  <div class="panel-head"><div><p class="kicker">Blind benchmark</p><h2 id="bugs-h">It found real bugs in a real checkout engine</h2>
+    <p class="muted">Random sales and carts on two real Medusa releases; WorstCart knew nothing about any issue. We matched what it found to Medusa's public tracker afterwards. The checks were written knowing these kinds of bugs exist.</p></div></div>
+  <div class="table-wrap">
+  <table class="bugtable">
+    <caption class="sr-only">Medusa pricing bugs found by WorstCart on two releases</caption>
+    <thead><tr><th scope="col">What WorstCart found</th><th scope="col">2.22.0</th><th scope="col">2.23.2 (latest)</th><th scope="col">Public record</th></tr></thead>
+    <tbody>
+      <tr><td>Buy-get discounts the wrong item (ranks by line total, not unit price)</td><td><span class="pill bad">found</span></td><td><span class="pill ok">fixed</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17272">#17272<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+      <tr><td>Buy-get discounts a product marked non-discountable</td><td><span class="pill bad">found</span></td><td><span class="pill ok">fixed</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17325">#17325<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+      <tr><td>Two buy-gets reuse the same units</td><td><span class="pill bad">found</span></td><td><span class="pill ok">fixed</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/pull/17134">PR #17134<span class="sr-only"> (opens in a new tab)</span></a></td></tr>
+      <tr><td>A minimum-spend discount removes itself on the next cart update</td><td><span class="pill bad">found</span></td><td><span class="pill bad">still there</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17359">#17359<span class="sr-only"> (opens in a new tab)</span></a> open</td></tr>
+      <tr><td>Totals not rounded to whole paise</td><td><span class="pill bad">found</span></td><td><span class="pill bad">still there</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17630">#17630<span class="sr-only"> (opens in a new tab)</span></a> open</td></tr>
+      <tr><td>Buy-get pushes a line below zero after another promotion</td><td><span class="pill">missed</span></td><td><span class="pill">missed</span></td><td><a target="_blank" rel="noopener" href="https://github.com/medusajs/medusa/issues/17606">#17606<span class="sr-only"> (opens in a new tab)</span></a> open</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="panel" id="proof" aria-labelledby="proof-h">
+  <div class="panel-head"><div><p class="kicker">Measured, not claimed</p><h2 id="proof-h">Why trust it</h2></div></div>
+  <div class="stats" id="stats"></div>
+</section>
 </main>
 
 <footer>
-  WorstCart · demo data is synthetic (made-up products, prices and costs) · checks are deterministic; AI only reads the brief and explains fixes ·
-  <a href="https://github.com/medusajs/medusa" target="_blank" rel="noopener">Medusa</a> is MIT-licensed open source
+  <p>WorstCart · demo data is synthetic (made-up products, prices and costs) · the checks are exact and deterministic; AI only reads the brief and explains fixes ·
+  <a href="https://github.com/medusajs/medusa" target="_blank" rel="noopener">Medusa<span class="sr-only"> (opens in a new tab)</span></a> is MIT-licensed open source</p>
 </footer>
-<script src="/static/app.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js?v=4"></script>
 </body>
 </html>

@@ -34,13 +34,38 @@ mcp_app = mcp.streamable_http_app(streamable_http_path="/", stateless_http=True,
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    threading.Thread(target=_warm_examples, daemon=True).start()
     async with mcp.session_manager.run():
         yield
+
+
+def _warm_examples():
+    """Read the page's example sales once at startup so the first click is instant (only if an AI reader is set)."""
+    import re
+    from . import brief as B
+    from .catalog import SYNTHETIC_CATALOG
+    if not B.ai_reader():
+        return
+    js = (WEB / "app.js").read_text()
+    for ex in re.findall(r'"[^"]+": `([^`]+)`', js[: js.find("};")]):
+        try:
+            B.compile_brief(ex, SYNTHETIC_CATALOG)
+        except Exception:
+            pass
 
 
 app = FastAPI(title="WorstCart", lifespan=lifespan)
 app.mount("/mcp", mcp_app)
 app.mount("/static", StaticFiles(directory=WEB), name="static")
+
+
+@app.middleware("http")
+async def revalidate_pages(request: Request, call_next):
+    """The page and its assets always revalidate (ETag), so a redeploy is never hidden behind a stale cache."""
+    resp = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/"):
+        resp.headers["Cache-Control"] = "no-cache"
+    return resp
 
 
 JOBS = threading.BoundedSemaphore(int(os.environ.get("WORSTCART_MAX_JOBS", "2")))

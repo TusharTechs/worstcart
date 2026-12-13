@@ -243,15 +243,26 @@ def compile_with_rules(brief: str, catalog: Catalog) -> CompiledSale:
     return CompiledSale(promotions=promos, spec=spec)
 
 
+_AI_CACHE: dict[tuple, tuple["CompiledSale", str]] = {}
+
+
 def compile_brief(brief: str, catalog: Catalog, use_ai: bool | None = None) -> tuple[list[Promotion], Spec, str]:
     """Returns (promotions, spec, engine) where engine says which reader produced them."""
     which = ai_reader() if use_ai is None else ("claude" if use_ai is True else (use_ai or None))
     if which:
         try:
-            if which == "openai":
-                cs, label = compile_with_openai(brief, catalog), f"openai ({OPENAI_MODEL})"
+            key = (which, brief.strip(), tuple(catalog.handles))
+            if key in _AI_CACHE:                       # same brief, same reader: reuse the reading (deep copy)
+                cs, label = _AI_CACHE[key]
+                cs = cs.model_copy(deep=True)
             else:
-                cs, label = compile_with_claude(brief, catalog), f"claude ({MODEL})"
+                if which == "openai":
+                    cs, label = compile_with_openai(brief, catalog), f"openai ({OPENAI_MODEL})"
+                else:
+                    cs, label = compile_with_claude(brief, catalog), f"claude ({MODEL})"
+                if len(_AI_CACHE) > 256:
+                    _AI_CACHE.clear()
+                _AI_CACHE[key] = (cs.model_copy(deep=True), label)
             promos, spec = to_model(cs, catalog)
             # Fail safe, deterministically: keep only flagged lines that carry an offer term (%, ₹, buy, free, max N);
             # dates and T&C boilerplate are not pricing. A promotion Medusa cannot express is always flagged.
