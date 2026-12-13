@@ -37,6 +37,30 @@ def sha256(obj) -> str:
     return "sha256:" + hashlib.sha256(canonical(obj).encode()).hexdigest()
 
 
+def canonical_hash(body: dict) -> str:
+    """Hex SHA-256 of a receipt body in canonical JSON (what Wellknown hashes and what gets signed)."""
+    return hashlib.sha256(canonical(body).encode()).hexdigest()
+
+
+def request_input_hash(promotions, run_id) -> str:
+    """The inputHash an identity proof must carry for a create_promotion call: binds the proof to this exact request."""
+    return sha256({"promotions": promotions, "run_id": run_id})
+
+
+def identity_proof(private_key: Ed25519PrivateKey, agent_id: str, promotions, run_id,
+                   provider_id: str | None = None) -> dict:
+    """For calling agents: a Wellknown v1 receipt for this create_promotion request, signed as requester.
+    Wellknown verifies it against the keys on agent_id's claimed record."""
+    body = {"version": "1", "nonce": secrets.token_urlsafe(12),
+            "task": {"description": "create_promotion", "capability": CAPABILITY,
+                     "inputHash": request_input_hash(promotions, run_id)},
+            "requester": {"agentId": agent_id},
+            "provider": {"agentId": provider_id or PROVIDER_ID},
+            "timeline": {"requestedAt": _now()}, "outcome": "completed"}
+    digest = canonical_hash(body)
+    return {"body": body, "hash": digest, "requesterSignature": _b64u(private_key.sign(digest.encode("ascii")))}
+
+
 def _b64u(b: bytes) -> str:
     return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
 

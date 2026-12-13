@@ -43,14 +43,26 @@ Its first run ([transcript](study/agent_demo/transcript-run1.json)) found two bu
 
 ## Who may launch a sale: Wellknown identity, checked at decision time
 
-An agent calling `create_promotion` can pass `agent_id`, its [Wellknown](https://wellknown.network) record id or
-handle. WorstCart looks it up live on Wellknown's public index while deciding, and applies the store owner's
-`WORSTCART_AGENT_POLICY`: `verify-if-given` (default: a named identity must be real), `listed` (only agents with
-a Wellknown record), `claimed` (only agents whose ownership is proven), or `off`. If Wellknown can't be reached,
-a named identity is refused rather than guessed. The record id goes into the signed receipt as the requester.
-Checked live ([`results/wellknown-identity.json`](results/wellknown-identity.json)): a made-up id is refused; a real
-listed agent launches a verified fix but not the failing sale; the same agent is refused when the owner requires
-claimed agents; an anonymous caller is refused under `listed`.
+Naming an identity and proving it are different things, and the gate says which one it got.
+
+- **Existence-checked.** The agent passes `agent_id`, its [Wellknown](https://wellknown.network) record id or handle.
+  WorstCart looks it up live on Wellknown's public index while deciding. A made-up id is refused. This proves the
+  record exists, not that the caller is it: anyone can name a public record.
+- **Proven.** The agent also passes `identity_proof`: a Wellknown v1 task receipt for *this* request, signed as
+  requester with its own key (`receipts.identity_proof()` builds one). WorstCart checks the proof is bound to this
+  exact request (`inputHash` of the promotions and run id), fresh (10 minutes) and not replayed, then asks
+  Wellknown's stateless verifier (`POST /api/v1/receipts/verify`) whether the signature matches the keys on the
+  agent's record. Only Wellknown's `requester.verified: true` makes the caller proven.
+
+`WORSTCART_AGENT_POLICY`: `verify-if-given` (default: anything named must exist, any proof sent must verify),
+`listed`, `proven`, or `off`. Anything that can't be checked (Wellknown down, malformed proof) is refused. The
+record id goes into WorstCart's own signed receipt as the requester.
+
+Checked live ([`results/wellknown-identity.json`](results/wellknown-identity.json)): a made-up id is refused; naming
+a real public record passes only as existence-checked, and is refused under `proven`; an impersonation attempt (a
+proof for that public record signed with a key that isn't on it) is refused because Wellknown's verifier answers
+`verified: false`; a proof made for a different request is refused. Not yet shown live: a *passing* proof, which
+needs an agent with its key on a claimed Wellknown record (covered offline in `tests/test_identity.py`).
 
 ## Signed decisions, in Wellknown's receipt format
 
@@ -72,7 +84,7 @@ pins the body to that schema.
 |---|---|---|
 | WorstCart prices carts exactly like Medusa | **1,000 / 1,000** random carts over 50 random sales match live Medusa 2.23.2 (95% CI 99.6–100%) | `python -m worstcart.fidelity` |
 | It finds real engine bugs, not just ours | Blind 480-cart runs on two real releases find **5 of 6** known Medusa pricing bugs: 3 fixed ones vanish on the fixed release, 2 are still open in 2.23.2, 1 missed | [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
-| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (31 tests, CI) |
+| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (32 tests, CI) |
 | It reads a pasted sale correctly, or says it can't | With GPT-5.5 as the reader: **20/20 exactly right, 0 silent misreads** on a fresh blind set written by a separate agent after the last reader change (56 briefs over three sets, scored by pricing equivalence over all 329 carts ≤4 items). Anything it can't map is flagged *needs review*, never called safe. The no-key pattern reader is a labelled fallback (it misread blind briefs on first contact) | [`study/reader_eval`](study/reader_eval/README.md) |
 | It doesn't cry wolf | 48 sales written blind by an AI marketing agent told the owner's rules: 0 break a rule and WorstCart raises 0 false alarms (the study exposed one false-alarm class, now fixed) | [`study/agent_sales`](study/agent_sales/README.md) |
 | "No violation" means something | Every verdict states its bounds: every cart up to 8 items over all product classes, plus a deep search up to 200 items | shown under every result |

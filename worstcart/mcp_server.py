@@ -91,19 +91,25 @@ def replay_on_checkout(run_id: str, check: str = "margin_floor") -> dict:
 @mcp.tool()
 def create_promotion(promotions: list[dict[str, Any]], run_id: Optional[str] = None,
                      margin_floor_pct: Optional[float] = None, max_discount_pct: Optional[float] = None,
-                     agent_id: Optional[str] = None) -> dict:
+                     agent_id: Optional[str] = None, identity_proof: Optional[dict[str, Any]] = None) -> dict:
     """Create promotions on the store. Re-runs verification first and refuses if any merchant or shopper check fails.
     Pass the run_id from verify_promotion so the same owner rules (margin floor, banner promise, minimum spend) apply;
     promotions are exact objects (promotions_json from verify_promotion, or a fix's promotions from propose_fixes).
     agent_id: your Wellknown record id (ag_...) or handle, if you have one. It is looked up live on Wellknown; a
-    name that is not a real record is refused, and the store owner may require a listed or claimed agent.
+    name that is not a real record is refused. Naming a record only proves it exists.
+    identity_proof: to PROVE you are agent_id, send a Wellknown v1 task receipt for this request signed as requester
+    with your record's key: body.requester.agentId = your ag_ id, body.task.inputHash = sha256 of canonical JSON
+    {"promotions": <promotions>, "run_id": <run_id>} ("sha256:<hex>"), fresh timeline.requestedAt, unique nonce,
+    plus requesterSignature (base64url Ed25519 over the hex SHA-256 of the canonical body). WorstCart asks
+    Wellknown's verifier to check it against your record's keys. Store owners may require proven agents.
     Every decision, refusals included, comes with a signed receipt naming you."""
-    return _create(promotions, run_id, margin_floor_pct, max_discount_pct, "mcp-client", agent_id)
+    return _create(promotions, run_id, margin_floor_pct, max_discount_pct, "mcp-client", agent_id, identity_proof)
 
 
-def _create(promotions, run_id, margin_floor_pct, max_discount_pct, requester: str, agent_id: str | None = None) -> dict:
+def _create(promotions, run_id, margin_floor_pct, max_discount_pct, requester: str, agent_id: str | None = None,
+            identity_proof: dict | None = None) -> dict:
     t0 = receipts._now()
-    who = identity.decide(agent_id)
+    who = identity.decide(agent_id, identity_proof, receipts.request_input_hash(promotions, run_id))
     rec = who.get("record") or {}
     if rec.get("handle"):
         requester = rec["handle"]
