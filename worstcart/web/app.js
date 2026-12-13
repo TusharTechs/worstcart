@@ -319,10 +319,10 @@ async function loadStats() {
     if (c) items.push(`<div class="stat reveal"><b>0 orders</b><span>break a rule with WorstCart's verified fix, across 10,000 simulated Diwali orders (${Math.round(c.as_written.share_breaking * 100)}% did as written)</span></div>`);
     $("#stats").innerHTML = items.join("");
     $("#heronums").innerHTML = [
-      c && `<div class="reveal"><b class="bad" data-count="₹${Math.round(c.as_written.per_1000_orders.leak).toLocaleString("en-IN")}">₹0</b><span>per 1,000 orders in discounts the owner's own rules don't allow (simulated Diwali campaign)</span></div>`,
+      c && `<div class="reveal"><b class="bad" data-count="₹${Math.round(c.as_written.per_1000_orders.leak).toLocaleString("en-IN")}">₹0</b><span>per 1,000 orders in discounts the owner's own rules don't allow, in a simulated Diwali campaign</span></div>`,
       f && `<div class="reveal"><b data-count="${f.agree.toLocaleString()} / ${f.n.toLocaleString()}">${f.agree.toLocaleString()} / ${f.n.toLocaleString()}</b><span>random carts priced exactly like the live Medusa checkout</span></div>`,
       b && `<div class="reveal"><b>${esc(b.headline)}</b><span>known Medusa pricing bugs found blind; 2 still open in the latest release</span></div>`,
-      `<div class="reveal"><b>4 MCP tools</b><span>so an AI agent cannot launch a sale that fails, with a signed receipt for every decision</span></div>`,
+      `<div class="reveal"><b>4 MCP tools</b><span>so an agent can't launch a sale that fails a check, and every decision is signed</span></div>`,
     ].filter(Boolean).join("");
     observeReveals();
   } catch (e) { $("#proof").hidden = true; }

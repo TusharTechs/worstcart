@@ -1,3 +1,5 @@
+<p><img src="docs/brand/logo.svg" alt="WorstCart" width="300"></p>
+
 # WorstCart
 
 > **Judges, 3 minutes:** open the demo, press **Find the worst cart** (the Diwali sale is preloaded) →
