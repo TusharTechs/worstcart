@@ -1,0 +1,14 @@
+{
+  "name": "WorstCart (synthetic demo store)",
+  "build": {
+    "dockerfile": "../deploy/single/Dockerfile",
+    "context": ".."
+  },
+  "overrideCommand": false,
+  "containerUser": "node",
+  "forwardPorts": [7860],
+  "portsAttributes": {
+    "7860": { "label": "WorstCart", "onAutoForward": "openBrowser" }
+  },
+  "hostRequirements": { "cpus": 4, "memory": "8gb" }
+}
