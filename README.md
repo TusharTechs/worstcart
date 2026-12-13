@@ -72,8 +72,8 @@ pins the body to that schema.
 |---|---|---|
 | WorstCart prices carts exactly like Medusa | **1,000 / 1,000** random carts over 50 random sales match live Medusa 2.23.2 (95% CI 99.6–100%) | `python -m worstcart.fidelity` |
 | It finds real engine bugs, not just ours | Blind 480-cart runs on two real releases find **5 of 6** known Medusa pricing bugs: 3 fixed ones vanish on the fixed release, 2 are still open in 2.23.2, 1 missed | [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
-| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (29 tests, CI) |
-| It won't silently misread a pasted sale | The built-in reader reads 8/20 labelled briefs and 7/16 **held-out** briefs (written blind by a separate agent) exactly; every other brief is flagged *needs review* and never called safe. Scored by pricing equivalence over all 329 carts ≤4 items. Held-out silent misreads: **1 of 16** on first run, 0 after a general fix (the set has now been seen) | [`study/reader_eval`](study/reader_eval/run.py) |
+| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (31 tests, CI) |
+| It reads a pasted sale correctly, or says it can't | With GPT-5.5 as the reader: **20/20 exactly right, 0 silent misreads** on a fresh blind set written by a separate agent after the last reader change (56 briefs over three sets, scored by pricing equivalence over all 329 carts ≤4 items). Anything it can't map is flagged *needs review*, never called safe. The no-key pattern reader is a labelled fallback (it misread blind briefs on first contact) | [`study/reader_eval`](study/reader_eval/README.md) |
 | It doesn't cry wolf | 48 sales written blind by an AI marketing agent told the owner's rules: 0 break a rule and WorstCart raises 0 false alarms (the study exposed one false-alarm class, now fixed) | [`study/agent_sales`](study/agent_sales/README.md) |
 | "No violation" means something | Every verdict states its bounds: every cart up to 8 items over all product classes, plus a deep search up to 200 items | shown under every result |
 
@@ -123,6 +123,10 @@ docker compose up -d --build
 ```
 Open `http://<host>:8080`. First boot seeds the synthetic store and creates a random-password admin; the
 password lives only in the private `shared` volume. Medusa, Postgres and Redis publish no ports.
+
+**AI reader (optional, recommended for pasted sales):** put `OPENAI_API_KEY` (reader defaults to `gpt-5.5`) or
+`ANTHROPIC_API_KEY` in `.env`. Only product titles, handles, prices and collections are sent, never unit costs.
+Without a key the labelled pattern-reader fallback is used.
 
 **Development:**
 ```bash

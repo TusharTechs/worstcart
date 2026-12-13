@@ -1,0 +1,347 @@
+{
+ "reader": "openai",
+ "set": "heldout",
+ "silent_misreads": 0,
+ "correct_but_flagged": 12,
+ "engines": [
+  "openai (gpt-5.5)"
+ ],
+ "cases": 16,
+ "correct": 12,
+ "carts_compared_per_case": 329,
+ "seconds": 147.5,
+ "rows": [
+  {
+   "id": "H01",
+   "title": "Monsoon sitewide 20%",
+   "engine": "openai (gpt-5.5)",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Valid 1–15 July 2026",
+    "T&C apply"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": false,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "MONSOON20: 20% off on classic-tee, sport-socks-3, zip-hoodie, runner-sneakers, canvas-cap, tote-bag (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 20.0,
+   "seconds": 9.76
+  },
+  {
+   "id": "H02",
+   "title": "Flat 300 above 1499",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Offer valid till 31st Aug or while stocks last",
+    "Cannot be exchanged for cash"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "SAVE300: ₹300 off on the order when items ≥ ₹1499 (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 9.25
+  },
+  {
+   "id": "H03",
+   "title": "Hoodie 25% capped 2 units",
+   "engine": "openai (gpt-5.5)",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Sale ends Sunday midnight"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": false,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "ZIPHOODIE25: 25% off on zip-hoodie (each, max 2 units)"
+   ],
+   "got_max_discount_pct": 25.0,
+   "seconds": 6.83
+  },
+  {
+   "id": "H04",
+   "title": "Tee BOGO",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Valid this weekend only"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "BOGOCLASSICTEE: buy 1 of [classic-tee], get 1 of [classic-tee] free"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 10.31
+  },
+  {
+   "id": "H05",
+   "title": "Diwali sneakers + order fixed (Hinglish)",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Offer 20 Oct se 3 Nov tak",
+    "T&C apply"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "RUNNER40: 40% off on runner-sneakers (each, max 10 units)",
+    "ORDER100OVER999: ₹100 off on the order when items ≥ ₹999 (across)"
+   ],
+   "got_max_discount_pct": 40.0,
+   "seconds": 10.77
+  },
+  {
+   "id": "H06",
+   "title": "Accessories multi-offer line",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Prices valid 5–12 Sept."
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "SOCKS30: 30% off on sport-socks-3 (each, max 10 units)",
+    "CAP20: 20% off on canvas-cap (each, max 10 units)",
+    "TOTE40OFF: ₹40 off on tote-bag (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 30.0,
+   "seconds": 7.54
+  },
+  {
+   "id": "H07",
+   "title": "Buy 2 socks, cap half off",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Offer valid till 30 Sept."
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "SOCKS2CAP50: buy 2 of [sport-socks-3], get 1 of [canvas-cap] 50% off"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 6.49
+  },
+  {
+   "id": "H08",
+   "title": "Sneakers 15% above 3000",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Valid on prepaid and COD orders",
+    "Offer ends 15 Oct"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "FOOTWEAR15: 15% off on runner-sneakers when items ≥ ₹3000 (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 8.2
+  },
+  {
+   "id": "H09",
+   "title": "EOSS tee + hoodie (Hinglish)",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Jaldi karo, stock limited hai!"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "CLASSICTEE50: 50% off on classic-tee (each, max 10 units)",
+    "ZIPHOODIE30: 30% off on zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 50.0,
+   "seconds": 9.85
+  },
+  {
+   "id": "H10",
+   "title": "Free tote above 2499",
+   "engine": "openai (gpt-5.5)",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Offer valid 1–7 Dec 2026"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": false,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "FREETOTE2499: 100% off on tote-bag when items ≥ ₹2499 (each, max 1 units)"
+   ],
+   "got_max_discount_pct": 100.0,
+   "seconds": 10.54
+  },
+  {
+   "id": "H11",
+   "title": "Welcome 150 noisy T&C",
+   "engine": "openai (gpt-5.5)",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Offer valid 1–30 Nov 2026.",
+    "Brand reserves the right to modify or withdraw the offer without notice."
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": false,
+   "first_difference": null,
+   "got": [
+    "WELCOME150: ₹150 off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 9.24
+  },
+  {
+   "id": "H12",
+   "title": "Buy 3 tees get 4th free",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Valid till stocks last."
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "BUY3GET4THTEEFREE: buy 3 of [classic-tee], get 1 of [classic-tee] free"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 7.09
+  },
+  {
+   "id": "H13",
+   "title": "Mega weekend stacked, max 60",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Sat–Sun only, 13–14 Dec"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "ZIPHOODIE60: 60% off on zip-hoodie (each, max 10 units)",
+    "RUNNERS500OFF: ₹500 off on runner-sneakers (each, max 10 units)",
+    "EXTRA5ABOVE4000: 5% off on the order when items ≥ ₹4000 (across)"
+   ],
+   "got_max_discount_pct": 60.0,
+   "seconds": 11.7
+  },
+  {
+   "id": "H14",
+   "title": "Hoodie gets free socks",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Offer valid till 31 Jan 2027."
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "WINTERHOODIESOCKSFREE: buy 1 of [zip-hoodie], get 1 of [sport-socks-3] free"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 10.68
+  },
+  {
+   "id": "H15",
+   "title": "Cap fixed off capped 3 (Hinglish)",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Offer sirf is hafte"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "CANVASCAP100: ₹100 off on canvas-cap (each, max 3 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 7.52
+  },
+  {
+   "id": "H16",
+   "title": "Accessories above 799 + apparel 15",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Valid 1–10 Jan 2027"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "ACCESSORIES20MIN799: 20% off on sport-socks-3, canvas-cap, tote-bag when items ≥ ₹799 (each, max 10 units)",
+    "APPAREL15: 15% off on classic-tee, zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 20.0,
+   "seconds": 11.74
+  }
+ ]
+}

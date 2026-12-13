@@ -63,7 +63,7 @@ function render(run) {
     v.className = "verdict ok";
     v.innerHTML = `No merchant or shopper violation within bounds.<small>${esc(run.bounds)}${eng.length ? " · engine notes below" : ""}</small>`;
   }
-  $("#reader").textContent = `(read by ${run.reader})`;
+  $("#reader").textContent = `(read by ${run.reader}${String(run.reader).startsWith("pattern") ? ": a best-effort fallback, check the promotions below match your sale" : ""})`;
   const ur = (run.reading && run.reading.unread) || [];
   $("#unread").innerHTML = ur.length ? `<b>Not fully read</b> (any offer, amount or limit on these lines is not represented exactly below):<ul>${ur.map((l) => `<li>“${esc(l)}”</li>`).join("")}</ul>` : "";
   $("#unread").classList.toggle("hidden", !ur.length);

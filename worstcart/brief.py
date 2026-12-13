@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 from .model import Catalog, Promotion, Spec
 
 MODEL = os.environ.get("WORSTCART_MODEL", "claude-opus-5-5")
-OPENAI_MODEL = os.environ.get("WORSTCART_OPENAI_MODEL", "")   # set to a model your OpenAI key can use
+OPENAI_MODEL = os.environ.get("WORSTCART_OPENAI_MODEL", "gpt-5.5")   # scored in study/reader_eval
 
 
 class PromoOut(BaseModel):
@@ -38,7 +38,7 @@ class PromoOut(BaseModel):
 
 class SpecOut(BaseModel):
     margin_floor_pct: Optional[float] = Field(None, description="Minimum order margin % if the brief states one")
-    max_discount_pct: Optional[float] = Field(None, description="Banner promise 'up to X% off' / 'never more than X%'")
+    max_discount_pct: Optional[float] = Field(None, description="A stated ceiling on the discount: 'up to X% off', 'max X%', 'never more than X%'. Leave empty for a plain 'X% off' or 'flat X% off', which states a discount, not a ceiling")
     min_spend_after_discount: bool = Field(False, description="True if a minimum-spend offer is promised on the amount actually paid")
     promises: list[str] = Field(default_factory=list, description="Shopper-facing promises quoted from the banner")
     assumptions: list[str] = Field(default_factory=list, description="Anything ambiguous you had to assume")
@@ -157,7 +157,11 @@ def _match_products(text: str, catalog: Catalog) -> Optional[list[str]]:
 _ATOMS = [r"\d+(?:\.\d+)?\s*%", r"(?:₹|rs\.?|inr)\s*\d[\d,]*(?:\.\d+)?", r"\d[\d,]*\s*(?:rs|inr|rupees)\b",
            r"\bbuy\b", r"\bfree\b",
            r"\b(?:max(?:imum)?|at most|up to|limit(?:ed)? to)\s+(?:of\s+)?\d+\s*(?!%|\d)(?:units?|pcs|pieces|items|packs?|pairs?|[a-z]+)"]
-_CAUTION = re.compile(r"\b(?:never|max(?:imum)?|at most|not more than|no more than|up to|except|excluding|else|other than|but not)\b")
+_CAUTION = re.compile(r"\b(?:never|max(?:imum)?|at most|(?:not |no )?more than|ever|up to|except|excluding|else|other than|but not)\b")
+# Wording the pattern reader cannot be trusted with: store-wide scope, "every"/"har" quantities, combos.
+_STOREWIDE = re.compile(r"\b(?:store|sitewide|site-wide|everything|sab kuch|sabhi|sab pe|all products|entire|poore|pure|whole)\b")
+_EVERY = re.compile(r"\b(?:every|each|per|har|jitne|any|all)\b")
+_COMBO = re.compile(r"\b(?:combo|with|lo|pao|paao|along with|when you buy|on purchase of)\b")
 
 
 def _atoms(line: str) -> int:
@@ -227,9 +231,13 @@ def compile_with_rules(brief: str, catalog: Catalog) -> CompiledSale:
         used = (spec.max_discount_pct != max0) + (spec.margin_floor_pct != margin0)
         for p in made:
             used += 2 if p.type == "buyget" else 1 + (p.min_item_subtotal is not None)
-        ambiguous = (made and _CAUTION.search(low)) or any(
-            p.method == "fixed" and p.target == "items" and p.max_quantity == 1 and re.search(r"\b(?:every|each|per)\b", low)
-            for p in made)
+        allowed = {q.handle for q in catalog.products if q.discountable}
+        ambiguous = bool(made) and bool(
+            _CAUTION.search(low)
+            or any(p.method == "fixed" and p.target == "items" and p.max_quantity == 1 and _EVERY.search(low) for p in made)
+            or (_STOREWIDE.search(low) and any(p.target == "items" and not allowed <= set(p.target_products or []) for p in made))
+            or (_COMBO.search(low) and any(p.type != "buyget" and len(p.target_products or []) >= 2 for p in made))
+            or len({(p.method, p.value) for p in made}) < len(made))
         if _atoms(line) > used or ambiguous:
             spec.unread.append(line)
     return CompiledSale(promotions=promos, spec=spec)
@@ -245,6 +253,15 @@ def compile_brief(brief: str, catalog: Catalog, use_ai: bool | None = None) -> t
             else:
                 cs, label = compile_with_claude(brief, catalog), f"claude ({MODEL})"
             promos, spec = to_model(cs, catalog)
+            # Fail safe, deterministically: keep only flagged lines that carry an offer term (%, ₹, buy, free, max N);
+            # dates and T&C boilerplate are not pricing. A promotion Medusa cannot express is always flagged.
+            spec.unread = [u for u in spec.unread if _atoms(u)]
+            # An order-level discount "on" every discountable product is simply store-wide: same price on every cart.
+            allowed = {p.handle for p in catalog.products if p.discountable}
+            for p in promos:
+                if p.target == "order" and p.target_handles and allowed <= set(p.target_handles):
+                    p.target_handles = None
+            spec.unread += [f"{p.name}: {m}" for p in promos for m in p.medusa_problems()]
             return promos, spec, label
         except Exception as e:  # fall back, but say so
             cs = compile_with_rules(brief, catalog)

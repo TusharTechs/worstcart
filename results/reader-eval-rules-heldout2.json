@@ -1,0 +1,512 @@
+{
+ "reader": "rules",
+ "set": "heldout2",
+ "silent_misreads": 0,
+ "correct_but_flagged": 1,
+ "engines": [
+  "pattern reader"
+ ],
+ "cases": 20,
+ "correct": 4,
+ "carts_compared_per_case": 329,
+ "seconds": 0.0,
+ "rows": [
+  {
+   "id": "N01",
+   "title": "Flat 15% sitewide (Hinglish WhatsApp)",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "🎉 Poore store pe FLAT 15% OFF 😍 Tees, hoodies, sneakers, sab kuch!"
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "sport-socks-3": 1
+    },
+    "expected_total": 254.15,
+    "got_total": 299.0
+   },
+   "got": [
+    "PCT150: 15% off on classic-tee, zip-hoodie, runner-sneakers (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N02",
+   "title": "₹200 off above ₹1,299",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "FLAT200: ₹200 off on the order when items ≥ ₹1299 (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "N03",
+   "title": "All accessories 25% off",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT250: 25% off on sport-socks-3, canvas-cap, tote-bag, gift-wrap (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "N04",
+   "title": "Buy 2 tees get 1 free",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "👕👕➕👕 = 🔥 Buy 2 Classic Tees, get the 3rd FREE!",
+    "Free tee auto-added discount at checkout.",
+    "Max 1 free tee per order."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 3
+    },
+    "expected_total": 998.0,
+    "got_total": 1497.0
+   },
+   "got": [],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N05",
+   "title": "₹700 off sneakers, max 2 pairs",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Runner Sneakers ab ₹700 sasta 👟💨 Har pair pe ₹700 off, lekin ek order mein max 2 pairs pe hi milega."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 0.0
+   },
+   "got": [
+    "FLAT700: ₹700 off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N06",
+   "title": "'Up to 50%' banner with stackable hoodie deal + cart coupon",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "PLUS extra ₹300 off on carts of ₹1,999+ (code WARM300)"
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 199.0
+   },
+   "got": [
+    "PCT450: 45% off on zip-hoodie (each, max 10 units)",
+    "FLAT300: ₹300 off on the order (across)"
+   ],
+   "got_max_discount_pct": 50.0,
+   "seconds": 0.0
+  },
+  {
+   "id": "N07",
+   "title": "Two offers on one line: caps % + socks ₹ off",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Caps pe 20% off 🧢 | Socks 3-pack pe ₹50 off har pack 🧦 — dono offers saath mein valid!"
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "sport-socks-3": 1
+    },
+    "expected_total": 249.0,
+    "got_total": 239.2
+   },
+   "got": [
+    "PCT200: 20% off on sport-socks-3, canvas-cap (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N08",
+   "title": "Free tote above ₹1,999",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "🎁 FREE Tote Bag on all orders above ₹1,999!",
+    "1 free tote per order.",
+    "Gift wrap ₹49 extra (no discount)."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "tote-bag": 1,
+     "zip-hoodie": 1
+    },
+    "expected_total": 1999.0,
+    "got_total": 2148.0
+   },
+   "got": [],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N09",
+   "title": "Buy sneakers get a cap free",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "New drop alert 🚨 Kharido Runner Sneakers aur pao ek Canvas Cap bilkul FREE 🧢✨ Cap cart mein add karna mat bhoolna!"
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "runner-sneakers": 1,
+     "canvas-cap": 1
+    },
+    "expected_total": 3499.0,
+    "got_total": 3898.0
+   },
+   "got": [],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N10",
+   "title": "Apparel 30% with explicit ceiling",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Note from finance: no order should ever get more than 30% off in total, please."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": false,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 349.3,
+    "got_total": 244.51
+   },
+   "got": [
+    "PCT300: 30% off on classic-tee, zip-hoodie (each, max 10 units)",
+    "PCT301: 30% off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N11",
+   "title": "Tee at ₹349, max 3 per order",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Classic Tee sirf ₹349 mein (MRP ₹499) 😱 ₹150 off har tee pe!"
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 2
+    },
+    "expected_total": 698.0,
+    "got_total": 848.0
+   },
+   "got": [
+    "FLAT150: ₹150 off on classic-tee (each, max 1 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N12",
+   "title": "Buy any 3 accessories get 1 free (ambiguous which is free)",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "🛍️ Buy ANY 3 accessories, get 1 FREE!",
+    "Socks, caps, totes — mix & match 🤩 *Free item of equal or lesser value."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "sport-socks-3": 4
+    },
+    "expected_total": 897.0,
+    "got_total": 1196.0
+   },
+   "got": [],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N13",
+   "title": "'Up to 40%' banner where coupon stacking exceeds it",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "👟 Runner Sneakers 30% off"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT300: 30% off on runner-sneakers (each, max 10 units)",
+    "PCT251: 25% off on zip-hoodie (each, max 10 units)",
+    "FLAT500: ₹500 off on the order when items ≥ ₹3000 (across)"
+   ],
+   "got_max_discount_pct": 40.0,
+   "seconds": 0.01
+  },
+  {
+   "id": "N14",
+   "title": "20% on tees & hoodies above ₹999 (ambiguous threshold scope)",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Tees aur hoodies pe 20% off, ₹999 se upar ki shopping pe 🙌 Code: LAYERUP."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 399.2
+   },
+   "got": [
+    "PCT200: 20% off on classic-tee, zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N15",
+   "title": "₹60 off every accessory",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Har accessory pe flat ₹60 off 🤑 Socks, cap, tote — jitne chaho utne lo!"
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "sport-socks-3": 2
+    },
+    "expected_total": 478.0,
+    "got_total": 538.0
+   },
+   "got": [
+    "FLAT60: ₹60 off on sport-socks-3, canvas-cap, tote-bag (each, max 1 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N16",
+   "title": "12% sitewide with ₹1,500 minimum",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "📢 Payday Sale (1–3 Jan 2027): 12% off everything when you spend ₹1,500 or more.",
+    "Free shipping above ₹999 as always."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 439.12
+   },
+   "got": [
+    "PCT120: 12% off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N17",
+   "title": "Buy hoodie get tee half price",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Combo deal 🔥 Zip Hoodie lo, Classic Tee 50% off pao!"
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "classic-tee": 1
+    },
+    "expected_total": 499.0,
+    "got_total": 249.5
+   },
+   "got": [
+    "PCT500: 50% off on classic-tee, zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "N18",
+   "title": "'Extra' 15% off sneakers (ambiguous 'extra')",
+   "engine": "pattern reader",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "PCT150: 15% off on runner-sneakers (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.01
+  },
+  {
+   "id": "N19",
+   "title": "Caps & totes 'up to 25%'",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Canvas Cap 25% off, Tote Bag 15% off."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "tote-bag": 1
+    },
+    "expected_total": 126.65,
+    "got_total": 111.75
+   },
+   "got": [
+    "PCT250: 25% off on canvas-cap, tote-bag (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 25.0,
+   "seconds": 0.0
+  },
+  {
+   "id": "N20",
+   "title": "12.12-style sale: sitewide % + free socks with sneakers",
+   "engine": "pattern reader",
+   "correct": false,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "12.12 SALE 🎊 Sitewide 10% OFF + FREE Sport Socks (3-pack) with every Runner Sneakers order!",
+    "🧦👟 1 free socks pack per order.",
+    "Gift wrap ₹49, not discounted."
+   ],
+   "promotions_equivalent": false,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": {
+    "cart": {
+     "runner-sneakers": 1,
+     "sport-socks-3": 1
+    },
+    "expected_total": 3149.1,
+    "got_total": 3418.2
+   },
+   "got": [
+    "PCT100: 10% off on the order (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 0.0
+  }
+ ]
+}

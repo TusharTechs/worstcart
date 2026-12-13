@@ -30,7 +30,7 @@
     "B2G1: buy 2 of [classic-tee, canvas-cap], get 1 of [tote-bag] free"
    ],
    "got_max_discount_pct": 50.0,
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "id": "R02",
@@ -50,7 +50,7 @@
     "FLAT200: ₹200 off on the order when items ≥ ₹1499 (across)"
    ],
    "got_max_discount_pct": 40.0,
-   "seconds": 0.03
+   "seconds": 0.02
   },
   {
    "id": "R03",

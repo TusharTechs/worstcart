@@ -27,7 +27,7 @@
     "PCT200: 20% off on the order (across)"
    ],
    "got_max_discount_pct": null,
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "id": "H02",
@@ -250,7 +250,7 @@
     "FLAT150: ₹150 off on the order (across)"
    ],
    "got_max_discount_pct": null,
-   "seconds": 0.02
+   "seconds": 0.01
   },
   {
    "id": "H12",
@@ -319,8 +319,8 @@
    "medusa_valid": true,
    "first_difference": {
     "cart": {
-     "zip-hoodie": 1,
-     "sport-socks-3": 1
+     "sport-socks-3": 1,
+     "zip-hoodie": 1
     },
     "expected_total": 1999.0,
     "got_total": 2298.0

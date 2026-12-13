@@ -19,10 +19,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-# Optional keys live in the gitignored .env.local (KEY=VALUE lines); nothing from it is printed.
-_envf = ROOT / ".env.local"
-if _envf.exists():
-    import os
+# Optional keys live in the gitignored .env.local or .env (KEY=VALUE lines); nothing from them is printed.
+import os  # noqa: E402
+for _envf in (ROOT / ".env.local", ROOT / ".env"):
+    if not _envf.exists():
+        continue
     for line in _envf.read_text().splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
             k, v = line.split("=", 1)

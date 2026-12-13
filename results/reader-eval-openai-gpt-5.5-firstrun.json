@@ -1,0 +1,391 @@
+{
+ "reader": "openai",
+ "set": "cases",
+ "silent_misreads": 0,
+ "correct_but_flagged": 3,
+ "engines": [
+  "openai (gpt-5.5)"
+ ],
+ "cases": 20,
+ "correct": 20,
+ "carts_compared_per_case": 329,
+ "seconds": 152.2,
+ "rows": [
+  {
+   "id": "R01",
+   "title": "Diwali demo",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "DIWALI10SITEWIDE: 10% off on classic-tee, sport-socks-3, zip-hoodie, runner-sneakers, canvas-cap, tote-bag (each, max 10 units)",
+    "DIWALI300ABOVE999: ₹300 off on the order when items ≥ ₹999 (across)",
+    "SOCKS50: 50% off on sport-socks-3 (each, max 10 units)",
+    "BUY2TEESCAPSGETTOTE: buy 2 of [classic-tee, canvas-cap], get 1 of [tote-bag] free"
+   ],
+   "got_max_discount_pct": 50.0,
+   "seconds": 14.7
+  },
+  {
+   "id": "R02",
+   "title": "Weekend B2G1",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "WEEKEND ONLY"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "B2G1TEEFREE: buy 2 of [classic-tee], get 1 of [classic-tee] free",
+    "SITEWIDE15: 15% off on the order (across)",
+    "ORDER200ABOVE1499: ₹200 off on the order when items ≥ ₹1499 (across)"
+   ],
+   "got_max_discount_pct": 40.0,
+   "seconds": 15.29
+  },
+  {
+   "id": "R03",
+   "title": "Two categories",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "HOODIESSNEAKERS20: 20% off on zip-hoodie, runner-sneakers (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 20.0,
+   "seconds": 5.76
+  },
+  {
+   "id": "R04",
+   "title": "Hinglish",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "CAPS30: 30% off on canvas-cap (each, max 10 units)",
+    "ORDER250OVER1999: ₹250 off on the order when items ≥ ₹1999 (across)"
+   ],
+   "got_max_discount_pct": 35.0,
+   "seconds": 9.74
+  },
+  {
+   "id": "R05",
+   "title": "T&C noise",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Offer valid till 31 Oct while stocks last."
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "SNEAKERS25: 25% off on runner-sneakers (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 7.73
+  },
+  {
+   "id": "R06",
+   "title": "Buy 3 get 1",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "BUY3SOCKSGET1: buy 3 of [sport-socks-3], get 1 of [sport-socks-3] free"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 6.04
+  },
+  {
+   "id": "R07",
+   "title": "Fixed per item",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "ZIPHOODIE100OFF: ₹100 off on zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 4.91
+  },
+  {
+   "id": "R08",
+   "title": "Spend threshold %",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "SPEND2500GET10: 10% off on the order when items ≥ ₹2500 (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 5.21
+  },
+  {
+   "id": "R09",
+   "title": "Collection by name",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "MONSOONAPPAREL15: 15% off on classic-tee, zip-hoodie (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 3.4
+  },
+  {
+   "id": "R10",
+   "title": "Two item levels",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "CAPS60: 60% off on canvas-cap (each, max 10 units)",
+    "TOTES40: 40% off on tote-bag (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 60.0,
+   "seconds": 5.4
+  },
+  {
+   "id": "R11",
+   "title": "Cross buy-get",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "BUY2CAPSSOCKSTOTE50: buy 2 of [canvas-cap, sport-socks-3], get 1 of [tote-bag] 50% off"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 6.92
+  },
+  {
+   "id": "R12",
+   "title": "Flat plus sitewide",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "ORDER500OVER3000: ₹500 off on the order when items ≥ ₹3000 (across)",
+    "SITEWIDE5: 5% off on classic-tee, sport-socks-3, zip-hoodie, runner-sneakers, canvas-cap, tote-bag (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 10.47
+  },
+  {
+   "id": "R13",
+   "title": "Everything else",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "REPUBLIC26SNEAKERS: 26% off on runner-sneakers (each, max 10 units)",
+    "REPUBLIC10ELSE: 10% off on classic-tee, sport-socks-3, zip-hoodie, canvas-cap, tote-bag (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 6.71
+  },
+  {
+   "id": "R14",
+   "title": "Capped quantity",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "SOCKPACK50: ₹50 off on sport-socks-3 (each, max 4 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 6.86
+  },
+  {
+   "id": "R15",
+   "title": "Single item %",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": true,
+   "silent_misread": false,
+   "unread": [
+    "Students"
+   ],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "STUDENTTEES12: 12% off on classic-tee (each, max 10 units)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 7.74
+  },
+  {
+   "id": "R16",
+   "title": "Cross product free",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "BUYHOODIEGETCAPFREE: buy 1 of [zip-hoodie], get 1 of [canvas-cap] free"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 4.73
+  },
+  {
+   "id": "R17",
+   "title": "Only a threshold",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "ORDER150: ₹150 off on the order when items ≥ ₹999 (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 8.35
+  },
+  {
+   "id": "R18",
+   "title": "Item % with minimum",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "TOTESCAPS30799: 30% off on tote-bag, canvas-cap when items ≥ ₹799 (each, max 10 units)"
+   ],
+   "got_max_discount_pct": 30.0,
+   "seconds": 7.12
+  },
+  {
+   "id": "R19",
+   "title": "Stacked order offers",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "SITEWIDE18: 18% off on classic-tee, sport-socks-3, zip-hoodie, runner-sneakers, canvas-cap, tote-bag (each, max 10 units)",
+    "EXTRA100ABOVE1199: ₹100 off on the order when items ≥ ₹1199 (across)"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 9.59
+  },
+  {
+   "id": "R20",
+   "title": "Second pair",
+   "engine": "openai (gpt-5.5)",
+   "correct": true,
+   "flagged_for_review": false,
+   "silent_misread": false,
+   "unread": [],
+   "promotions_equivalent": true,
+   "banner_matches": true,
+   "medusa_valid": true,
+   "first_difference": null,
+   "got": [
+    "BUY1SNEAKERGET120OFF: buy 1 of [runner-sneakers], get 1 of [runner-sneakers] 20% off"
+   ],
+   "got_max_discount_pct": null,
+   "seconds": 5.55
+  }
+ ]
+}

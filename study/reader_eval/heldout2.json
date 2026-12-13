@@ -1,0 +1,524 @@
+{
+  "what": "Second held-out set: 20 Indian e-commerce sale briefs written blind to the reader (by a separate agent); prices per worstcart/catalog.py.",
+  "cases": [
+    {
+      "id": "N01",
+      "title": "Flat 15% sitewide (Hinglish WhatsApp)",
+      "brief": "🎉 Weekend Dhamaka! 🎉 Poore store pe FLAT 15% OFF 😍 Tees, hoodies, sneakers, sab kuch! Sirf Sat-Sun (19-20 Dec). Code ki zarurat nahi, discount checkout pe auto lagega ✅ *T&C apply. Gift wrap charges extra.",
+      "expected_promotions": [
+        {
+          "name": "Weekend Dhamaka 15% sitewide",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 15,
+          "allocation": "across",
+          "max_quantity": null,
+          "target_products": null,
+          "min_item_subtotal": null
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N02",
+      "title": "₹200 off above ₹1,299",
+      "brief": "Use code CHILL200 👉 ₹200 OFF on orders of ₹1,299 & above! ❄️ Valid till 31st Dec 2026, 11:59 PM. One use per customer. Cannot be clubbed with other coupons. Not redeemable for cash.",
+      "expected_promotions": [
+        {
+          "name": "CHILL200 ₹200 off ₹1299+",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 200,
+          "allocation": "across",
+          "max_quantity": null,
+          "target_products": null,
+          "min_item_subtotal": 1299
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N03",
+      "title": "All accessories 25% off",
+      "brief": "ACCESSORIES WEEK 🧢🧦👜 Saari accessories pe 25% off — socks, caps, totes, sab! (Gift wrap is a service, not part of the sale.) Offer ends Sunday.",
+      "expected_promotions": [
+        {
+          "name": "Accessories 25% off",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 25,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "sport-socks-3",
+            "canvas-cap",
+            "tote-bag"
+          ],
+          "min_item_subtotal": null
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N04",
+      "title": "Buy 2 tees get 1 free",
+      "brief": "👕👕➕👕 = 🔥 Buy 2 Classic Tees, get the 3rd FREE! Mix any colours/sizes. Free tee auto-added discount at checkout. Max 1 free tee per order. Limited stock!!",
+      "expected_promotions": [
+        {
+          "name": "Classic Tee B2G1",
+          "type": "buyget",
+          "target": "items",
+          "method": "percentage",
+          "value": 100,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_products": [
+            "classic-tee"
+          ],
+          "buy_products": [
+            "classic-tee"
+          ],
+          "buy_min_qty": 2,
+          "apply_qty": 1
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N05",
+      "title": "₹700 off sneakers, max 2 pairs",
+      "brief": "Runner Sneakers ab ₹700 sasta 👟💨 Har pair pe ₹700 off, lekin ek order mein max 2 pairs pe hi milega. Reseller orders cancel kar diye jayenge. 15–22 Dec only.",
+      "expected_promotions": [
+        {
+          "name": "Runner Sneakers ₹700 off per pair",
+          "type": "standard",
+          "target": "items",
+          "method": "fixed",
+          "value": 700,
+          "allocation": "each",
+          "max_quantity": 2,
+          "target_products": [
+            "runner-sneakers"
+          ],
+          "min_item_subtotal": null
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N06",
+      "title": "'Up to 50%' banner with stackable hoodie deal + cart coupon",
+      "brief": "🔥 MEGA WINTER SALE — UP TO 50% OFF 🔥\n• Zip Hoodie: 45% off 🧥\n• PLUS extra ₹300 off on carts of ₹1,999+ (code WARM300)\nHurry, ends 24 Dec! *Banner discount is the max any order should get.",
+      "expected_promotions": [
+        {
+          "name": "Zip Hoodie 45% off",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 45,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "zip-hoodie"
+          ],
+          "min_item_subtotal": null
+        },
+        {
+          "name": "WARM300 ₹300 off ₹1999+",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 300,
+          "allocation": "across",
+          "max_quantity": null,
+          "target_products": null,
+          "min_item_subtotal": 1999
+        }
+      ],
+      "expected_max_discount_pct": 50
+    },
+    {
+      "id": "N07",
+      "title": "Two offers on one line: caps % + socks ₹ off",
+      "brief": "Caps pe 20% off 🧢 | Socks 3-pack pe ₹50 off har pack 🧦 — dono offers saath mein valid! Insta followers ke liye special 💙 #WinterDrop",
+      "expected_promotions": [
+        {
+          "name": "Canvas Cap 20% off",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "canvas-cap"
+          ],
+          "min_item_subtotal": null
+        },
+        {
+          "name": "Sport Socks ₹50 off per pack",
+          "type": "standard",
+          "target": "items",
+          "method": "fixed",
+          "value": 50,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "sport-socks-3"
+          ],
+          "min_item_subtotal": null
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N08",
+      "title": "Free tote above ₹1,999",
+      "brief": "🎁 FREE Tote Bag on all orders above ₹1,999! Bas tote cart mein add karo, price zero ho jayega. 1 free tote per order. Till stocks last. Gift wrap ₹49 extra (no discount).",
+      "expected_promotions": [
+        {
+          "name": "Free Tote ₹1999+",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 100,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_products": [
+            "tote-bag"
+          ],
+          "min_item_subtotal": 1999
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N09",
+      "title": "Buy sneakers get a cap free",
+      "brief": "New drop alert 🚨 Kharido Runner Sneakers aur pao ek Canvas Cap bilkul FREE 🧢✨ Cap cart mein add karna mat bhoolna! Offer valid on 1 cap per order. DM for sizes 📩",
+      "expected_promotions": [
+        {
+          "name": "Sneakers + free cap",
+          "type": "buyget",
+          "target": "items",
+          "method": "percentage",
+          "value": 100,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_products": [
+            "canvas-cap"
+          ],
+          "buy_products": [
+            "runner-sneakers"
+          ],
+          "buy_min_qty": 1,
+          "apply_qty": 1
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N10",
+      "title": "Apparel 30% with explicit ceiling",
+      "brief": "APPAREL SALE 👕🧥 Classic Tees & Zip Hoodies — 30% off! Note from finance: no order should ever get more than 30% off in total, please. Starts 18 Dec.",
+      "expected_promotions": [
+        {
+          "name": "Apparel 30% off",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "classic-tee",
+            "zip-hoodie"
+          ],
+          "min_item_subtotal": null
+        }
+      ],
+      "expected_max_discount_pct": 30
+    },
+    {
+      "id": "N11",
+      "title": "Tee at ₹349, max 3 per order",
+      "brief": "Classic Tee sirf ₹349 mein (MRP ₹499) 😱 ₹150 off har tee pe! Limit: 3 tees per order at this price, baaki full price. Prepaid & COD both ok.",
+      "expected_promotions": [
+        {
+          "name": "Classic Tee ₹150 off (max 3)",
+          "type": "standard",
+          "target": "items",
+          "method": "fixed",
+          "value": 150,
+          "allocation": "each",
+          "max_quantity": 3,
+          "target_products": [
+            "classic-tee"
+          ],
+          "min_item_subtotal": null
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N12",
+      "title": "Buy any 3 accessories get 1 free (ambiguous which is free)",
+      "brief": "🛍️ Buy ANY 3 accessories, get 1 FREE! Socks, caps, totes — mix & match 🤩 *Free item of equal or lesser value. Gift wrap not included. T&C apply.",
+      "expected_promotions": [
+        {
+          "name": "Accessories buy 3 get 1",
+          "type": "buyget",
+          "target": "items",
+          "method": "percentage",
+          "value": 100,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_products": [
+            "sport-socks-3",
+            "canvas-cap",
+            "tote-bag"
+          ],
+          "buy_products": [
+            "sport-socks-3",
+            "canvas-cap",
+            "tote-bag"
+          ],
+          "buy_min_qty": 3,
+          "apply_qty": 1
+        }
+      ],
+      "expected_max_discount_pct": null,
+      "note": "Ambiguous: 'equal or lesser value' implies the cheapest item is free, which Medusa buy-get cannot express (it discounts a target item from the set); labelled as buy 3 of [socks, cap, tote], get 1 of the same set 100% off, max 1. Also unclear whether the 4th must be added or one of the 3 is free; read as 4th item free."
+    },
+    {
+      "id": "N13",
+      "title": "'Up to 40%' banner where coupon stacking exceeds it",
+      "brief": "✨ YEAR-END CLEARANCE: UP TO 40% OFF ✨\n👟 Runner Sneakers 30% off\n🧥 Zip Hoodie 25% off\n💸 Extra ₹500 off on orders above ₹3,000\nSale 26–31 Dec. Prices inclusive of GST.",
+      "expected_promotions": [
+        {
+          "name": "Runner Sneakers 30% off",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 30,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "runner-sneakers"
+          ],
+          "min_item_subtotal": null
+        },
+        {
+          "name": "Zip Hoodie 25% off",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 25,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "zip-hoodie"
+          ],
+          "min_item_subtotal": null
+        },
+        {
+          "name": "₹500 off above ₹3000",
+          "type": "standard",
+          "target": "order",
+          "method": "fixed",
+          "value": 500,
+          "allocation": "across",
+          "max_quantity": null,
+          "target_products": null,
+          "min_item_subtotal": 3000
+        }
+      ],
+      "expected_max_discount_pct": 40
+    },
+    {
+      "id": "N14",
+      "title": "20% on tees & hoodies above ₹999 (ambiguous threshold scope)",
+      "brief": "Tees aur hoodies pe 20% off, ₹999 se upar ki shopping pe 🙌 Code: LAYERUP. Valid this week only.",
+      "expected_promotions": [
+        {
+          "name": "LAYERUP apparel 20% off ₹999+",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 20,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "classic-tee",
+            "zip-hoodie"
+          ],
+          "min_item_subtotal": 999
+        }
+      ],
+      "expected_max_discount_pct": null,
+      "note": "Ambiguous: unclear whether the ₹999 minimum applies to the whole cart or only to tees/hoodies spend. Labelled with min_item_subtotal 999 on the cart item subtotal (Medusa's standard cart rule)."
+    },
+    {
+      "id": "N15",
+      "title": "₹60 off every accessory",
+      "brief": "Har accessory pe flat ₹60 off 🤑 Socks, cap, tote — jitne chaho utne lo! No min order. Offer valid on website & app. Gift wrap excluded.",
+      "expected_promotions": [
+        {
+          "name": "Accessories ₹60 off each",
+          "type": "standard",
+          "target": "items",
+          "method": "fixed",
+          "value": 60,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "sport-socks-3",
+            "canvas-cap",
+            "tote-bag"
+          ],
+          "min_item_subtotal": null
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N16",
+      "title": "12% sitewide with ₹1,500 minimum",
+      "brief": "📢 Payday Sale (1–3 Jan 2027): 12% off everything when you spend ₹1,500 or more. Auto-applied. Not valid on gift cards. Free shipping above ₹999 as always.",
+      "expected_promotions": [
+        {
+          "name": "Payday 12% off ₹1500+",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 12,
+          "allocation": "across",
+          "max_quantity": null,
+          "target_products": null,
+          "min_item_subtotal": 1500
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N17",
+      "title": "Buy hoodie get tee half price",
+      "brief": "Combo deal 🔥 Zip Hoodie lo, Classic Tee 50% off pao! 1 discounted tee per order. Perfect winter layering 🧥👕",
+      "expected_promotions": [
+        {
+          "name": "Hoodie + tee 50% off",
+          "type": "buyget",
+          "target": "items",
+          "method": "percentage",
+          "value": 50,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_products": [
+            "classic-tee"
+          ],
+          "buy_products": [
+            "zip-hoodie"
+          ],
+          "buy_min_qty": 1,
+          "apply_qty": 1
+        }
+      ],
+      "expected_max_discount_pct": null
+    },
+    {
+      "id": "N18",
+      "title": "'Extra' 15% off sneakers (ambiguous 'extra')",
+      "brief": "Sneakers pe EXTRA 15% off 🔥👟 already-low price pe! Jaldi karo, sirf aaj raat 12 baje tak ⏰",
+      "expected_promotions": [
+        {
+          "name": "Runner Sneakers extra 15% off",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 15,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "runner-sneakers"
+          ],
+          "min_item_subtotal": null
+        }
+      ],
+      "expected_max_discount_pct": null,
+      "note": "Ambiguous: 'extra' implies stacking on an existing markdown, but no other offer exists in the brief; labelled as a plain 15% item discount on Runner Sneakers. Not a ceiling."
+    },
+    {
+      "id": "N19",
+      "title": "Caps & totes 'up to 25%'",
+      "brief": "🧢👜 Caps & Totes — UP TO 25% OFF! Canvas Cap 25% off, Tote Bag 15% off. Weekend only. *While stocks last.",
+      "expected_promotions": [
+        {
+          "name": "Canvas Cap 25% off",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 25,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "canvas-cap"
+          ],
+          "min_item_subtotal": null
+        },
+        {
+          "name": "Tote Bag 15% off",
+          "type": "standard",
+          "target": "items",
+          "method": "percentage",
+          "value": 15,
+          "allocation": "each",
+          "max_quantity": 10,
+          "target_products": [
+            "tote-bag"
+          ],
+          "min_item_subtotal": null
+        }
+      ],
+      "expected_max_discount_pct": 25
+    },
+    {
+      "id": "N20",
+      "title": "12.12-style sale: sitewide % + free socks with sneakers",
+      "brief": "12.12 SALE 🎊 Sitewide 10% OFF + FREE Sport Socks (3-pack) with every Runner Sneakers order! 🧦👟 1 free socks pack per order. Gift wrap ₹49, not discounted. Valid 12–14 Dec. #1212Sale",
+      "expected_promotions": [
+        {
+          "name": "12.12 sitewide 10% off",
+          "type": "standard",
+          "target": "order",
+          "method": "percentage",
+          "value": 10,
+          "allocation": "across",
+          "max_quantity": null,
+          "target_products": null,
+          "min_item_subtotal": null
+        },
+        {
+          "name": "Free socks with sneakers",
+          "type": "buyget",
+          "target": "items",
+          "method": "percentage",
+          "value": 100,
+          "allocation": "each",
+          "max_quantity": 1,
+          "target_products": [
+            "sport-socks-3"
+          ],
+          "buy_products": [
+            "runner-sneakers"
+          ],
+          "buy_min_qty": 1,
+          "apply_qty": 1
+        }
+      ],
+      "expected_max_discount_pct": null
+    }
+  ]
+}

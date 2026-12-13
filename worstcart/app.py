@@ -13,8 +13,17 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import service
-from .mcp_server import mcp
+# Optional AI-reader keys from the gitignored .env.local / .env (KEY=VALUE); real environment variables win.
+for _f in (Path(__file__).resolve().parent.parent / ".env.local", Path(__file__).resolve().parent.parent / ".env"):
+    if _f.is_file():
+        for _l in _f.read_text().splitlines():
+            if "=" in _l and not _l.lstrip().startswith("#"):
+                _k, _v = _l.split("=", 1)
+                if _k.strip() in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "WORSTCART_OPENAI_MODEL", "WORSTCART_READER"):
+                    os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+
+from . import service  # noqa: E402
+from .mcp_server import mcp  # noqa: E402
 
 WEB = Path(__file__).parent / "web"
 RESULTS = Path(__file__).resolve().parent.parent / "results"

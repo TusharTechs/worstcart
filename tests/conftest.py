@@ -3,7 +3,10 @@ import os
 
 import pytest
 
-from worstcart.catalog import SYNTHETIC_CATALOG
+# Tests never call an AI provider, even if a developer has keys in .env: force the offline reader.
+os.environ["WORSTCART_READER"] = "rules"
+
+from worstcart.catalog import SYNTHETIC_CATALOG  # noqa: E402
 
 
 @pytest.fixture
