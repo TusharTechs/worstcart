@@ -16,13 +16,15 @@
   <img alt="Agent Stack 48" src="https://img.shields.io/badge/Agent%20Stack%2048-Tools%20%26%20Toolkits-c8201a">
 </p>
 
-<p align="center"><a href="https://codespaces.new/TusharTechs/worstcart?quickstart=1"><img alt="Open in GitHub Codespaces" src="https://github.com/codespaces/badge.svg"></a></p>
+<p align="center">
+  <a href="https://worstcart.vercel.app/"><img alt="Try the live WorstCart demo" src="https://img.shields.io/badge/Try_the_live_demo-c8201a?style=for-the-badge&amp;logo=vercel&amp;logoColor=white"></a>
+</p>
 
 | | |
 |---|---|
 | 🎬 **Demo video (2:59)** | [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) |
 | 📊 **Pitch deck** | [`pitch/WorstCart-deck.pdf`](pitch/WorstCart-deck.pdf) |
-| 🖥️ **Live demo** | [**Open in GitHub Codespaces**](https://codespaces.new/TusharTechs/worstcart?quickstart=1): a private copy of the full app (store included) in your browser, ready in about 5 minutes. Or [run it locally](#run-it-locally) with one Docker command |
+| 🖥️ **Live demo** | [**Try WorstCart on Vercel**](https://worstcart.vercel.app/) · [Private Codespace](https://codespaces.new/TusharTechs/worstcart?quickstart=1) · [Run locally](#run-it-locally) |
 | 🤖 **Recorded agent run** | [`study/agent_demo/transcript.json`](study/agent_demo/transcript.json) (Claude Code, WorstCart's MCP tools only) |
 | 🪪 **Wellknown record** | [wellknown.network/agents/worstcart](https://wellknown.network/agents/worstcart) (claimed, `ag_88g5jcrdp7f6`) |
 | 🔬 **Evidence** | [`results/`](results/) · [Why trust it](#why-trust-it) · [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
@@ -56,7 +58,7 @@ in discounts those rules don't allow. With WorstCart's verified fix, 0 orders br
 
 ## Judges: the 3-minute path
 
-Start the app ([open in Codespaces](https://codespaces.new/TusharTechs/worstcart?quickstart=1) or [run it locally](#run-it-locally)), then:
+[Open the public demo](https://worstcart.vercel.app/) or [run it locally](#run-it-locally). The public demo uses the built-in pattern reader and a temporary synthetic store. The first Medusa replay may take several seconds while the store starts. Allow about a minute for the full fix search.
 
 1. **Test the Diwali sale.** Three blocking findings, each with its smallest failing cart and a printed receipt.
 2. **Replay on Medusa** on the first receipt. The real Medusa checkout prices that exact cart: *matches WorstCart to the paisa*.
@@ -64,7 +66,7 @@ Start the app ([open in Codespaces](https://codespaces.new/TusharTechs/worstcart
    written**, with an Ed25519-signed receipt you can verify, then edit one character and watch it fail.
 4. **Find a verified fix.** Each fix passes the same full search as the original. The **same basket, before and
    after**: margin −₹11.48 → +₹187.60. Press **Replay after on Medusa** to price the repaired side live.
-5. **Re-run in a BoxLite micro-VM** (or on Sandcovery). A fresh machine with its own kernel and network off gives a
+5. **Optional local step.** Re-run in a BoxLite micro-VM or on Sandcovery. A fresh machine with its own kernel and network off gives a
    bit-identical result.
 6. **Watch an agent repair a sale.** Step through the committed Claude Code run.
 
@@ -249,13 +251,13 @@ holds the sale, the repair, the basket, the expected totals and margins, the pol
 **Local URLs.** The app serves plain HTTP at `http://localhost:8081/` (HTTPS is not configured locally, so
 `https://localhost:8081` fails). The MCP endpoint is `<origin>/mcp/` with a trailing slash; the page builds its
 `mcp.json` snippet from the address it was opened at. Discovery: `<origin>/.well-known/agent-card.json` and
-`<origin>/.well-known/worstcart-receipt-key.json`. There is no public deployment.
+`<origin>/.well-known/worstcart-receipt-key.json`. The [hosted MCP endpoint](https://worstcart.vercel.app/mcp/) uses the temporary demo store.
 
 **Live, recorded and simulated evidence**
 
 | Evidence | Kind |
 |---|---|
-| Replay of a receipt or a repaired basket on Medusa 2.23.2 | live, local, on demand |
+| Replay of a receipt or a repaired basket on Medusa 2.23.2 | live on Vercel or locally, on demand |
 | Gate refusal with zero store writes, signature check, edited-copy check | live in the UI; offline in `tests/test_policy.py` |
 | Agent run (7 MCP calls) | recorded: [`study/agent_demo/transcript.json`](study/agent_demo/transcript.json) |
 | ₹28,886 per 1,000 orders | simulated campaign, re-run reproduces it exactly |
@@ -300,11 +302,18 @@ Local (stdio): `python -m worstcart.mcp_server`, or open this repo in Claude Cod
 Remote: streamable HTTP at `/mcp/` on the web app. Sales Medusa could not create (for example an order-level
 discount limited to some products) are rejected up front with the reason.
 
+## Public demo
+
+[WorstCart on Vercel](https://worstcart.vercel.app/) runs FastAPI, Medusa and PostgreSQL in a container.
+The synthetic store resets when the instance shuts down. Each run ID includes encrypted inputs so a fresh
+instance can repeat the search for up to an hour. Use only demo data. The hosted deployment has its own
+receipt key and uses no paid AI or sandbox APIs.
+
 ## Run it locally
 
-**Fastest, nothing to install:** [open it in GitHub Codespaces](https://codespaces.new/TusharTechs/worstcart?quickstart=1).
+For a private copy, [open WorstCart in GitHub Codespaces](https://codespaces.new/TusharTechs/worstcart?quickstart=1).
 GitHub builds the same all-in-one image below in your own account (about 5 minutes the first time) and opens the
-app on port 7860. It runs privately in your codespace; nothing is hosted publicly.
+app on port 7860. This copy runs privately in your codespace.
 
 On your own machine (macOS, Linux and Windows), two ways:
 
