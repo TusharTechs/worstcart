@@ -86,9 +86,10 @@ pins the body to that schema.
 |---|---|---|
 | WorstCart prices carts exactly like Medusa | **1,000 / 1,000** random carts over 50 random sales match live Medusa 2.23.2 (95% CI 99.6–100%) | `python -m worstcart.fidelity` |
 | It finds real engine bugs, not just ours | Blind 480-cart runs on two real releases find **5 of 6** known Medusa pricing bugs: 3 fixed ones vanish on the fixed release, 2 are still open in 2.23.2, 1 missed | [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
-| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (32 tests, CI) |
+| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (39 tests, CI) |
 | It reads a pasted sale correctly, or says it can't | With GPT-5.5 as the reader: **20/20 exactly right, 0 silent misreads** on a fresh blind set written by a separate agent after the last reader change (56 briefs over three sets, scored by pricing equivalence over all 329 carts ≤4 items). Anything it can't map is flagged *needs review*, never called safe. The no-key pattern reader is a labelled fallback (it misread blind briefs on first contact) | [`study/reader_eval`](study/reader_eval/README.md) |
 | It doesn't cry wolf | 48 sales written blind by an AI marketing agent told the owner's rules: 0 break a rule and WorstCart raises 0 false alarms (the study exposed one false-alarm class, now fixed) | [`study/agent_sales`](study/agent_sales/README.md) |
+| The verdict doesn't depend on this machine | Each demo sale's exact search re-run on a fresh **Sandcovery** sandbox (Amazon EC2, Linux x86_64, Python 3.9) gives a **bit-identical result digest** to the dev machine (macOS arm64, Python 3.12): 3 of 3 sales, every sandbox destroyed afterwards | [`study/sandbox/run.py`](study/sandbox/run.py) · [`results/sandcovery-recheck.json`](results/sandcovery-recheck.json) |
 | "No violation" means something | Every verdict states its bounds: every cart up to 8 items over all product classes, plus a deep search up to 200 items | shown under every result |
 
 ## How it works
@@ -108,13 +109,27 @@ pins the body to that schema.
 5. **Fix it.** Candidate edits (remove, lower, add a minimum, cap quantity, exclude a product) are searched and
    each survivor is re-verified. Fixes are ranked by how much everyday-basket discount they keep.
 
+## Clean-room re-check on Sandcovery
+
+A verdict that only one laptop has ever produced is a weak thing to block a sale on. **Re-run on a clean machine**
+(web app) or `verify_promotion(..., clean_room=true)` (MCP) asks [Sandcovery](https://www.sandcovery.com) for an
+ephemeral sandbox, uploads only the eight standard-library files of the search core
+([`worstcart/recheck.py`](worstcart/recheck.py)) and the sale, runs the exact search there and compares the result
+digest (verdict, carts searched, each finding's worst and smallest cart and exact totals) with the local run. The
+sandbox installs and downloads nothing, holds no store keys, and is destroyed when the check ends (Sandcovery
+destroys it after 5 minutes regardless). Over MCP the re-check result is part of the signed receipt.
+
+Live, 3 of 3 demo sales matched on Amazon EC2 through Sandcovery in 18–54 s each. WorstCart asks for a sandbox with
+outbound network blocked first; EC2 refused that mode, so the run used the provider default and says so in its
+output. Code: [`worstcart/sandbox.py`](worstcart/sandbox.py); offline tests: [`tests/test_sandbox.py`](tests/test_sandbox.py).
+
 ## For AI agents (MCP)
 
 WorstCart is an MCP server, so an agent can check a sale before it launches it.
 
 | Tool | What it does |
 |---|---|
-| `verify_promotion` | brief or promotions → verdict, smallest and worst carts |
+| `verify_promotion` | brief or promotions → verdict, smallest and worst carts; `clean_room=true` also re-runs it on a fresh Sandcovery sandbox |
 | `propose_fixes` | verified, ranked edits for a failed run |
 | `replay_on_checkout` | price the failing cart on live Medusa |
 | `create_promotion` | creates the promotions **only if** verification passes; otherwise returns the blocking cart |
@@ -158,6 +173,8 @@ uv sync && uv run uvicorn worstcart.app:app --port 8080         # from the repo 
 - Verdicts are exact inside their stated bounds, not proofs over every possible cart.
 - The pattern reader handles common brief phrasings; unusual wording needs the Claude reader or exact promotions.
 - The demo store, products, prices and costs are **synthetic** (made up). No real merchant data is used.
+- The clean-room re-check proves the search is reproducible on another machine, not that the model of Medusa is right;
+  the live Medusa replay and the 1,000-cart fidelity run cover that.
 
 ## Licences
 

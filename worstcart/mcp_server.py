@@ -52,14 +52,17 @@ def _compact(run: dict) -> dict:
 
 @mcp.tool()
 def verify_promotion(brief: Optional[str] = None, promotions: Optional[list[dict[str, Any]]] = None,
-                     margin_floor_pct: Optional[float] = None, max_discount_pct: Optional[float] = None) -> dict:
+                     margin_floor_pct: Optional[float] = None, max_discount_pct: Optional[float] = None,
+                     clean_room: bool = False) -> dict:
     """Check a sale before launch. Give either a plain-language sale brief (banner copy, T&Cs, discount list)
     or exact promotions (WorstCart promotion objects). Returns VIOLATION with the exact carts, or
-    'NO VIOLATION within bounds' with the bounds searched. Includes a signed receipt of the decision."""
-    return _verify(brief, promotions, margin_floor_pct, max_discount_pct, "mcp-client")
+    'NO VIOLATION within bounds' with the bounds searched. Includes a signed receipt of the decision.
+    clean_room=true also re-runs the exact search on a fresh Sandcovery sandbox (about 20 s) and reports whether
+    its result digest matches, so the verdict does not rest on this one machine; the receipt covers that result."""
+    return _verify(brief, promotions, margin_floor_pct, max_discount_pct, "mcp-client", clean_room)
 
 
-def _verify(brief, promotions, margin_floor_pct, max_discount_pct, requester: str) -> dict:
+def _verify(brief, promotions, margin_floor_pct, max_discount_pct, requester: str, clean_room: bool = False) -> dict:
     t0 = receipts._now()
     spec = {"margin_floor_pct": margin_floor_pct, "max_discount_pct": max_discount_pct}
     task_input = {"brief": brief, "promotions": promotions, "rules": spec}
@@ -72,7 +75,10 @@ def _verify(brief, promotions, margin_floor_pct, max_discount_pct, requester: st
         return _signed({"verdict": "INVALID", "problems": e.problems,
                         "hint": "Medusa would refuse to create this sale as written; fix these and verify again."},
                        "verify_promotion", task_input, requester, t0)
-    return _signed(_compact(run), "verify_promotion", task_input, requester, t0)
+    out = _compact(run)
+    if clean_room:
+        out["clean_room"] = service.clean_room_view(service.clean_room(run_id=run["run_id"]))
+    return _signed(out, "verify_promotion", task_input, requester, t0)
 
 
 @mcp.tool()

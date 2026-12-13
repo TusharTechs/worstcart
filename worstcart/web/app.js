@@ -176,7 +176,7 @@ function render(run) {
   $("#findings").innerHTML = html;
   run.findings.forEach((pair, i) => { wireFinding(pair, i); animatePrint($(`#f${i} .receipt`)); });
   $("#fixcard").hidden = !bad.length;
-  $("#fixes").innerHTML = ""; $("#gateres").innerHTML = "";
+  $("#fixes").innerHTML = ""; $("#gateres").innerHTML = ""; $("#cleanres").innerHTML = "";
   $("#bounds").textContent = `Verdict scope: ${run.bounds}. ${run.classes} product classes.`;
   DONE.clear(); markDone("read"); markDone("search");
   if (!bad.length) flow(["read", "search"], null);
@@ -448,6 +448,37 @@ $("#brief").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) &&
 $("#go").onclick = check;
 $("#fixbtn").onclick = fixes;
 $("#gatebtn").onclick = (e) => launch(null, $("#gateres"), e.currentTarget);
+$("#cleanbtn").onclick = (e) => cleanRoom(e.currentTarget);
+
+function osName(p) {
+  const os = p.startsWith("macOS") ? "macOS " + (p.split("-")[1] || "") : p.split("-")[0];
+  const arch = /x86_64|amd64/i.test(p) ? "x86_64" : /arm64|aarch64/i.test(p) ? "arm64" : "";
+  return `${os.trim()}${/amzn/.test(p) ? " (Amazon Linux)" : ""} · ${arch}`;
+}
+async function cleanRoom(btn) {
+  if (!RUN) return;
+  const out = $("#cleanres"), t0 = Date.now();
+  busy(btn, true, "Creating a sandbox on Sandcovery…");
+  const tick = setInterval(() => {
+    const s = Math.round((Date.now() - t0) / 1000);
+    btn.lastChild.textContent = s < 8 ? ` Creating a sandbox on Sandcovery… ${s}s` : s < 12 ? ` Uploading the search core… ${s}s` : ` Running ${RUN.evaluations.toLocaleString("en-IN")} carts on the clean machine… ${s}s`;
+  }, 500);
+  try {
+    const r = await api("/api/clean-room", { run_id: RUN.run_id });
+    if (!r.available) { out.innerHTML = `<p class="note">Clean-room re-check is off on this server (${esc(r.reason || "no Sandcovery key")}).</p>`; return; }
+    if (r.error) { out.innerHTML = `<p class="note warn">Sandcovery could not finish the re-check: ${esc(r.error)}</p>`; return; }
+    const side = (who, m) => `<div class="cr-side"><span class="cr-who">${who}</span>
+      <dl><dt>Machine</dt><dd>${esc(osName(m.platform))}</dd><dt>Python</dt><dd>${esc(m.python)}</dd>
+      <dt>Carts</dt><dd>${m.evaluations.toLocaleString("en-IN")} in ${m.search_seconds}s</dd><dt>Verdict</dt><dd>${esc(m.verdict)}</dd></dl>
+      <code class="cr-digest">${esc(m.digest.slice(0, 23))}…</code></div>`;
+    out.innerHTML = `<div class="cr ${r.match ? "ok" : "bad"} enter">
+      <div class="cr-grid">${side("This machine", r.local)}<span class="cr-eq" aria-hidden="true">${r.match ? "=" : "≠"}</span>${side(`Sandcovery · ${esc(r.slug)}`, r.sandbox)}</div>
+      <p class="cr-line"><span class="tick ${r.match ? "ok" : "bad"}">${r.match ? "✓" : "✗"}</span> ${r.match ? "Same result, bit for bit, on a machine WorstCart had never touched." : "The clean machine disagreed. Don't trust this verdict until that is explained."}
+      <span class="muted">Sandbox ${esc(r.sandbox_id.slice(0, 16))}… ${r.destroyed ? "destroyed" : "expires in 5 min"} · ${r.seconds.total}s · outbound network: ${esc(r.egress === "deny_all" ? "blocked" : "provider default (nothing downloaded)")}</span></p></div>`;
+  } catch (err) {
+    out.innerHTML = `<p class="note warn">${esc(err.message)}</p>`;
+  } finally { clearInterval(tick); busy(btn, false); }
+}
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-launch]");
   if (b && FIXES[b.dataset.launch]) launch(FIXES[b.dataset.launch].promotions, $(`[data-launchres="${b.dataset.launch}"]`), b);

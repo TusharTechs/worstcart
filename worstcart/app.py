@@ -199,6 +199,30 @@ def replay_cart(body: ReplayCartIn):
     return service.replay(body.promotions, body.cart)
 
 
+_SANDBOX_LOCK = threading.Lock()
+_SANDBOX_STARTS: list[float] = []
+SANDBOX_PER_HOUR = int(os.environ.get("WORSTCART_SANDBOX_PER_HOUR", "20"))   # each one spends Sandcovery credits
+
+
+@app.post("/api/clean-room")
+def clean_room(body: FixIn):
+    """Re-run this sale's exact search on a fresh Sandcovery sandbox; one at a time, capped per hour."""
+    import time
+    if body.run_id not in service.RUNS:
+        raise HTTPException(404, "Run expired; check the sale again")
+    now = time.time()
+    _SANDBOX_STARTS[:] = [t for t in _SANDBOX_STARTS if now - t < 3600]
+    if len(_SANDBOX_STARTS) >= SANDBOX_PER_HOUR:
+        raise HTTPException(429, "Clean-room re-checks are capped per hour on this demo; try again later")
+    if not _SANDBOX_LOCK.acquire(blocking=False):
+        raise HTTPException(429, "A clean-room re-check is already running; try again in a few seconds")
+    try:
+        _SANDBOX_STARTS.append(now)
+        return service.clean_room(run_id=body.run_id)
+    finally:
+        _SANDBOX_LOCK.release()
+
+
 @app.post("/api/fixes")
 def fixes(body: FixIn):
     if body.run_id not in service.RUNS:

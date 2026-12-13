@@ -10,7 +10,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23c8201a'/%3E%3Cpath d='M7 11h6l5.6 20.5L24.5 19l5.9 12.5L36 11' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18.6' cy='38' r='3.4' fill='%23fff'/%3E%3Ccircle cx='30.4' cy='38' r='3.4' fill='%23111'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="/static/style.css?v=6">
+  <link rel="stylesheet" href="/static/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#try">Skip to the tool</a>
@@ -112,6 +112,13 @@
         <div id="findings" class="findings"></div>
       </div>
 
+      <div class="block" id="cleanroom">
+        <h2 class="h3">Don't take this laptop's word for it</h2>
+        <p class="sub">Re-run the exact search on a fresh cloud machine through <b>Sandcovery</b>. Only the search code (8 standard-library files) and this sale are sent; nothing is installed, and the sandbox is destroyed afterwards.</p>
+        <div class="actions"><button class="btn" id="cleanbtn">Re-run on a clean machine</button></div>
+        <div id="cleanres" class="cleanres" aria-live="polite"></div>
+      </div>
+
       <div class="block" id="fixcard" hidden>
         <h2 class="h3">Safe fixes, and the gate</h2>
         <p class="sub">Every fix is re-proved by the same search. The gate is the same <code>create_promotion</code> tool agents call over MCP.</p>
@@ -201,6 +208,6 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/static/app.js?v=6"></script>
+<script src="/static/app.js?v=7"></script>
 </body>
 </html>

@@ -13,8 +13,10 @@ from .brief import compile_brief
 from .catalog import SYNTHETIC_CATALOG
 from .fixes import explain, propose
 from .invariants import KIND_LABEL, rupees
+from .codec import promo_from_dict, spec_from_dict  # noqa: F401  (re-exported)
 from .model import Promotion, Spec
 from .search import search
+from . import sandbox
 
 CATALOG = SYNTHETIC_CATALOG
 RUNS: dict[str, dict] = {}
@@ -41,32 +43,10 @@ def promo_to_dict(p: Promotion) -> dict:
     return d
 
 
-def promo_from_dict(d: dict) -> Promotion:
-    d = {k: v for k, v in d.items() if k in Promotion.__dataclass_fields__}
-    d["value"] = Fraction(str(d.get("value", 0)))
-    for k in ("min_item_subtotal", "promised_min"):
-        if d.get(k) is not None:
-            d[k] = Fraction(str(d[k]))
-    if d.get("promised_min") is None and d.get("min_item_subtotal") is not None and d.get("promise"):
-        m = re.search(r"(?:above|over|of at least|minimum(?: order)?(?: of)?)\s*(?:₹|rs\.?|inr)\s*([\d,]+)", d["promise"], re.I)
-        if m:   # the amount the shopper was promised, read from the offer's own words
-            d["promised_min"] = Fraction(m.group(1).replace(",", ""))
-    return Promotion(**d)
-
-
 def spec_to_dict(s: Spec) -> dict:
     return {"margin_floor_pct": _num(s.margin_floor_pct), "no_below_cost_line": s.no_below_cost_line,
             "max_discount_pct": _num(s.max_discount_pct), "min_spend_after_discount": s.min_spend_after_discount,
             "whole_paise": s.whole_paise, "notes": s.notes}
-
-
-def spec_from_dict(d: dict | None) -> Spec:
-    d = d or {}
-    return Spec(margin_floor_pct=Fraction(str(d["margin_floor_pct"])) if d.get("margin_floor_pct") is not None else Fraction(0),
-                no_below_cost_line=bool(d.get("no_below_cost_line", False)),
-                max_discount_pct=Fraction(str(d["max_discount_pct"])) if d.get("max_discount_pct") is not None else None,
-                min_spend_after_discount=bool(d.get("min_spend_after_discount", False)),
-                whole_paise=bool(d.get("whole_paise", True)), notes=list(d.get("notes", [])))
 
 
 def cart_view(cart: dict, pc=None) -> list[dict]:
@@ -182,3 +162,25 @@ def replay_finding(run_id: str, kind: str, which: str = "smallest") -> dict:
     cost = sum(CATALOG[h].cost * q for h, q in f["cart"].items())
     res["engine_margin"] = float(Fraction(str(res["engine_total"])) - cost)
     return res
+
+
+def clean_room(run_id: str | None = None, promotions: list[dict] | None = None, spec: dict | None = None) -> dict:
+    """Re-run the exact search on a fresh Sandcovery sandbox and compare digests with this machine's run."""
+    if run_id:
+        res = RUNS[run_id]["result"]
+        promotions, spec = res["promotions"], res["spec"]
+    try:
+        return sandbox.recheck_in_sandbox(promotions or [], spec)
+    except sandbox.SandboxError as e:
+        return {"available": True, "error": str(e)}
+
+
+def clean_room_view(r: dict) -> dict:
+    """What an agent or a receipt needs from a clean-room re-check."""
+    if not r.get("available") or r.get("error"):
+        return {k: r.get(k) for k in ("available", "reason", "error") if r.get(k) is not None}
+    return {"match": r["match"], "sandbox": f"Sandcovery {r['slug']} ({r['sandbox']['platform']}, Python "
+            f"{r['sandbox']['python']})", "sandbox_id": r["sandbox_id"], "digest": r["sandbox"]["digest"],
+            "local_digest": r["local"]["digest"], "egress": r["egress"], "destroyed": r.get("destroyed"),
+            "seconds": r["seconds"]["total"]}
+

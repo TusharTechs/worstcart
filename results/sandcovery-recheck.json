@@ -1,0 +1,144 @@
+{
+ "what": "Each demo sale's exact search re-run on a fresh Sandcovery sandbox; WorstCart compares the result digest (verdict, carts searched, every finding's worst and smallest cart and exact totals).",
+ "checked_at": "2026-12-13T07:56:37+00:00",
+ "uploaded_files": [
+  "__init__.py",
+  "model.py",
+  "catalog.py",
+  "medusa_profile.py",
+  "invariants.py",
+  "search.py",
+  "codec.py",
+  "recheck.py"
+ ],
+ "note": "Sandcovery routed to Amazon EC2, which cannot block outbound network (deny_all was asked for first and refused), so the sandbox ran with the provider default; the job downloads and installs nothing.",
+ "all_match": true,
+ "rows": [
+  {
+   "sale": "Diwali sale",
+   "verdict": "VIOLATION",
+   "match": true,
+   "destroyed": true,
+   "provider": "ec2",
+   "slug": "ec2/2x4",
+   "egress": "allow_all",
+   "egress_attempts": [
+    {
+     "egress": "deny_all",
+     "http": 422,
+     "error": "unsupported"
+    },
+    {
+     "egress": "provider default",
+     "http": 201,
+     "error": null
+    }
+   ],
+   "sandbox_id": "sbx_01a26e65-e1c6-7516-860a-2db99b519c1b",
+   "local": {
+    "digest": "sha256:11b502a1aadc688b6f7f8964a1e3165ee61b3ab3121e83cfb87a8586be4e0d88",
+    "python": "3.12.15",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "search_seconds": 0.655,
+    "verdict": "VIOLATION",
+    "evaluations": 13480
+   },
+   "sandbox": {
+    "digest": "sha256:11b502a1aadc688b6f7f8964a1e3165ee61b3ab3121e83cfb87a8586be4e0d88",
+    "python": "3.9.25",
+    "platform": "Linux-6.1.192-240.417.amzn2023.x86_64-x86_64-with-glibc2.34",
+    "search_seconds": 2.257,
+    "verdict": "VIOLATION",
+    "evaluations": 13480
+   },
+   "seconds": {
+    "to_running": 7.3,
+    "total": 20.5
+   }
+  },
+  {
+   "sale": "Weekend B2G1",
+   "verdict": "VIOLATION",
+   "match": true,
+   "destroyed": true,
+   "provider": "ec2",
+   "slug": "ec2/2x4",
+   "egress": "allow_all",
+   "egress_attempts": [
+    {
+     "egress": "deny_all",
+     "http": 422,
+     "error": "unsupported"
+    },
+    {
+     "egress": "provider default",
+     "http": 201,
+     "error": null
+    }
+   ],
+   "sandbox_id": "sbx_01a26e66-3d24-7180-8938-9293b739d7f6",
+   "local": {
+    "digest": "sha256:648dde1115f8b211a0c0f18ce0c445e252ab2beb3d7d59ef120e0bc18e7fbbf6",
+    "python": "3.12.15",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "search_seconds": 0.583,
+    "verdict": "VIOLATION",
+    "evaluations": 13445
+   },
+   "sandbox": {
+    "digest": "sha256:648dde1115f8b211a0c0f18ce0c445e252ab2beb3d7d59ef120e0bc18e7fbbf6",
+    "python": "3.9.25",
+    "platform": "Linux-6.1.192-240.417.amzn2023.x86_64-x86_64-with-glibc2.34",
+    "search_seconds": 2.225,
+    "verdict": "VIOLATION",
+    "evaluations": 13445
+   },
+   "seconds": {
+    "to_running": 38.9,
+    "total": 53.9
+   }
+  },
+  {
+   "sale": "Careful sale",
+   "verdict": "VIOLATION",
+   "match": true,
+   "destroyed": true,
+   "provider": "ec2",
+   "slug": "ec2/2x4",
+   "egress": "allow_all",
+   "egress_attempts": [
+    {
+     "egress": "deny_all",
+     "http": 422,
+     "error": "unsupported"
+    },
+    {
+     "egress": "provider default",
+     "http": 201,
+     "error": null
+    }
+   ],
+   "sandbox_id": "sbx_01a26e67-18a0-7245-a017-a4ff4a8a9e0d",
+   "local": {
+    "digest": "sha256:2dc01c84c27f7c291eb8a2c80b232081798049f3a712a2076031d91041e82596",
+    "python": "3.12.15",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "search_seconds": 0.422,
+    "verdict": "VIOLATION",
+    "evaluations": 13454
+   },
+   "sandbox": {
+    "digest": "sha256:2dc01c84c27f7c291eb8a2c80b232081798049f3a712a2076031d91041e82596",
+    "python": "3.9.25",
+    "platform": "Linux-6.1.192-240.417.amzn2023.x86_64-x86_64-with-glibc2.34",
+    "search_seconds": 1.486,
+    "verdict": "VIOLATION",
+    "evaluations": 13454
+   },
+   "seconds": {
+    "to_running": 6.8,
+    "total": 17.6
+   }
+  }
+ ]
+}
