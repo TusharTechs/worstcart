@@ -396,7 +396,7 @@ async function playAgent() {
     typing.replaceWith(li);
     await sleep(REDUCED ? 0 : 500);
   }
-  $("#agentfinal").innerHTML = `<b>What the agent told the owner:</b>` + md(AGENT.final);
+  $("#agentfinal").innerHTML = `<b>What the agent told the owner:</b>` + md(AGENT.final).replace(/✅/g, `<span class="tick ok" aria-label="yes">✓</span>`).replace(/❌/g, `<span class="tick bad" aria-label="no">✗</span>`);
   $("#agentfinal").hidden = false; $("#agentfinal").classList.add("enter");
   btn.disabled = false; btn.textContent = "↻ Play again";
 }
@@ -424,7 +424,7 @@ function chrome() {
     }), { rootMargin: "-45% 0px -50% 0px" });
     map.forEach((_, id) => { const s = document.getElementById(id); if (s) nio.observe(s); });
   }
-  $$("#agent, #agents, #bugs, #proof, .how").forEach((p) => p.classList.add("reveal"));
+  
   observeReveals();
   // never leave content hidden if the observer is slow (background tab, old browser)
   setTimeout(() => $$(".reveal:not(.in)").forEach((e) => { e.classList.add("in"); $$("[data-count]", e).forEach((n) => n.textContent = n.dataset.count); }), 3000);
