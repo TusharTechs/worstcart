@@ -1,38 +1,112 @@
-<p><img src="docs/brand/logo.svg" alt="WorstCart" width="300"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-reverse.svg">
+    <img src="docs/brand/logo.svg" alt="WorstCart" width="320">
+  </picture>
+</p>
 
-# WorstCart
+<h3 align="center">Find the one cart that makes your sale lose money, prove it on a real checkout,<br>and stop an AI agent from launching that sale.</h3>
 
-> **Judges, 3 minutes:** open the demo, press **Find the worst cart** (the Diwali sale is preloaded) →
-> **Replay on the real checkout** (live Medusa charges what WorstCart predicted) → **Try to launch the sale as
-> written** (refused, with the losing cart and a signed receipt) → **Propose fixes** → **Launch this fix through
-> the gate** (created) → **Play the agent run** (a real Claude Code agent hitting the same gate).
-> Video: [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) · Deck: [`pitch/WorstCart-deck.pdf`](pitch/WorstCart-deck.pdf)
+<p align="center">
+  <a href="https://github.com/TusharTechs/worstcart/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/TusharTechs/worstcart/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab">
+  <img alt="MCP server" src="https://img.shields.io/badge/MCP-4%20tools-111111">
+  <img alt="Medusa 2.23.2" src="https://img.shields.io/badge/Medusa-2.23.2-7c3aed">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-c8201a"></a>
+  <img alt="Agent Stack 48" src="https://img.shields.io/badge/Agent%20Stack%2048-Tools%20%26%20Toolkits-c8201a">
+</p>
 
-**Find the cart where your sale loses money or breaks its promise, then prove it on a real checkout.**
+| | |
+|---|---|
+| 🎬 **Demo video (2:59)** | [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) |
+| 📊 **Pitch deck** | [`pitch/WorstCart-deck.pdf`](pitch/WorstCart-deck.pdf) |
+| 🖥️ **Live demo** | Not hosted publicly. Runs locally in one command: [Run it locally](#run-it-locally) |
+| 🤖 **Recorded agent run** | [`study/agent_demo/transcript.json`](study/agent_demo/transcript.json) (Claude Code, WorstCart's MCP tools only) |
+| 🪪 **Wellknown record** | [wellknown.network/agents/worstcart](https://wellknown.network/agents/worstcart) (claimed, `ag_88g5jcrdp7f6`) |
+| 🔬 **Evidence** | [`results/`](results/) · [Why trust it](#why-trust-it) · [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
+| 🧩 **MCP setup** | [For AI agents](#for-ai-agents-mcp) · [`.mcp.json`](.mcp.json) |
+| 🏁 **Hackathon** | [AGENT STACK 48 · AI Agents & Tools](https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon) · Tools & Toolkits track |
 
-Merchants (and now AI agents) stack discounts: "10% off everything", "₹300 off above ₹999", "socks 50% off",
-"buy 2 get 1 free". Each rule looks fine alone. Together they create carts nobody tested. WorstCart searches
-them and returns the **exact cart**: what it is, what the shopper pays, and how much you lose.
+---
 
-Paste the demo Diwali sale and in under a second you get:
+## The problem, in one cart
 
-- **3 sock packs + 1 tote** → the shopper pays ₹383.52 for goods that cost ₹395: **₹11.48 below cost**.
-- **1 tee + 2 sock packs** → the "₹300 off above ₹999" offer pays out on a ₹521.79 order.
-- **1 sock pack** → 55% off on a banner that promised "up to 50%".
+Merchants, and now AI agents, stack discounts. Each rule looks fine on its own. Together they create carts nobody
+tested. The demo Diwali sale has four ordinary offers:
 
-Press **Replay on the real checkout**: WorstCart creates the same promotions on a live Medusa 2.23.2 store,
-checks out that cart through Medusa's own Store API, and shows the charged total next to its prediction (they
-match to 13 decimal places). Then **Propose fixes** returns ranked edits, each re-proved by the same search, for
-example *"Remove FLAT300 + exclude socks from the 10% sitewide offer: keeps 64% of the shopper discount on all baskets of up to 3 items, passes the same full check as the original."* The page then prices the losing basket again under that fix (₹383.52 → ₹582.60, margin −₹11.48 → +₹187.60) and can replay that side on Medusa too.
+> *10% off everything sitewide · Flat ₹300 off on orders above ₹999 · Socks 50% off · Buy 2 tees or caps, get 1 tote free*
 
-Over a whole campaign it adds up: on 10,000 simulated Diwali orders (stated basket assumptions, synthetic
-catalog), **21% of orders break one of the owner's rules** and **₹28,886 per 1,000 orders** goes out in discounts
-those rules don't allow (mostly the ₹300 offer paying out on orders under ₹999; below-cost loss alone is ₹12) (₹19.6k–₹39.5k across basket-size assumptions). With WorstCart's verified fix, 0 orders break a rule and
-shoppers still save ₹231 per order on average. 40 of 40 sampled orders re-priced on live Medusa agree.
+| 3 × Sport Socks (3-pack) + 1 × Tote Bag | |
+|---|---:|
+| Items | ₹1,046.00 |
+| ₹300 off above ₹999 | −₹300.00 |
+| Socks 50% off | −₹319.87 |
+| 10% sitewide | −₹42.61 |
+| **Shopper pays** | **₹383.52** |
+| Cost of goods | ₹395.00 |
+| **Margin** | **−₹11.48** |
+
+Medusa applies the ₹300 first (it sorts by raw value), then 50% off the socks, then 10%. WorstCart finds this cart
+in 0.7 s, and the live Medusa 2.23.2 checkout charges exactly this. Over 10,000 simulated orders (synthetic
+catalog, stated basket assumptions), **21% of orders break one of the owner's rules**: **₹28,886 per 1,000 orders**
+in discounts those rules don't allow. With WorstCart's verified fix, 0 orders break a rule.
 [`study/campaign/run.py`](study/campaign/run.py) · [`results/campaign.json`](results/campaign.json)
 
-**Watch it:** [`pitch/WorstCart-demo.mp4`](pitch/WorstCart-demo.mp4) (2:59, product shots captured from the running app) ·
-**Deck:** [`pitch/WorstCart-deck.pdf`](pitch/WorstCart-deck.pdf)
+## Judges: the 3-minute path
+
+Start the app ([Run it locally](#run-it-locally)), then:
+
+1. **Test the Diwali sale.** Three blocking findings, each with its smallest failing cart and a printed receipt.
+2. **Replay on Medusa** on the first receipt. The real Medusa checkout prices that exact cart: *matches WorstCart to the paisa*.
+3. **Test launch in demo.** The same `create_promotion` gate AI agents call over MCP refuses the sale: **0 promotions
+   written**, with an Ed25519-signed receipt you can verify, then edit one character and watch it fail.
+4. **Find a verified fix.** Each fix passes the same full search as the original. The **same basket, before and
+   after**: margin −₹11.48 → +₹187.60. Press **Replay after on Medusa** to price the repaired side live.
+5. **Re-run in a BoxLite micro-VM** (or on Sandcovery). A fresh machine with its own kernel and network off gives a
+   bit-identical result.
+6. **Watch an agent repair a sale.** Step through the committed Claude Code run.
+
+## What makes it different
+
+- **It finds the cart, not a vibe.** Exhaustive over every cart up to 8 items (13,480 carts for the Diwali sale),
+  a sampled deep scan up to 200 items, exact fractions, and every verdict states those bounds.
+- **It proves the cart on the real engine.** Not a simulation of a simulation: the losing cart is checked out
+  through Medusa's own Admin and Store APIs, and **1,000 / 1,000** random carts price identically to live Medusa.
+- **It finds real engine bugs.** A random run on Medusa 2.22.0 and 2.23.2 matched **5 of 6** known Medusa pricing
+  bugs from the public tracker, 2 of them still present in 2.23.2.
+- **It repairs, and shows the repair.** Fixes are re-verified at the same policy, ranked by how much shopper
+  discount they keep (64% for the best), and shown on the same basket before and after.
+- **It is a gate agents can't talk past.** Four MCP tools; `create_promotion` re-checks every cart and refuses a
+  failing sale. Callers can be required to prove who they are with **Wellknown**, and every decision is a
+  **signed receipt** in Wellknown's format.
+- **Don't trust one laptop.** The same search re-runs on a fresh **Sandcovery** cloud sandbox and in a **BoxLite**
+  micro-VM with network off; both must return the same digest, bit for bit.
+- **Honest by construction.** Live, recorded and simulated evidence are labelled as such; the demo store and its
+  numbers are synthetic; limits are [stated plainly](#limits-stated-plainly).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U["Merchant<br/>(web app)"] --> API
+    A["AI agent<br/>(Claude Code, any MCP client)"] -->|MCP: stdio or /mcp/| MCP
+    subgraph WC["WorstCart (Python, FastAPI)"]
+        API["Web API"] --> R
+        MCP["MCP server<br/>4 tools"] --> R
+        R["Reader<br/>GPT-5.5 / Claude / pattern"] --> S
+        S["Search<br/>exact Medusa 2.23 model<br/>≤8 items exhaustive, ≤200 deep"] --> F["Fixes<br/>re-verified at the same policy"]
+        S --> G["Gate<br/>create_promotion"]
+        G --> RC["Ed25519 receipt<br/>(Wellknown v1 format)"]
+    end
+    S -->|replay the exact cart| M[("Medusa 2.23.2<br/>Admin + Store API<br/>Postgres, Redis")]
+    G -->|create only if it passes| M
+    G -->|who is calling?| WK["Wellknown<br/>index + receipt verifier"]
+    S -->|same 8 files + the sale| SC["Sandcovery<br/>fresh cloud sandbox"]
+    S -->|same 8 files + the sale| BL["BoxLite<br/>local micro-VM, network off"]
+```
+
+The search core (`worstcart/recheck.py` and the 7 files it imports) uses only the Python standard library, which
+is what lets it run unchanged on a clean machine.
 
 ## Watch an agent repair a sale (recorded)
 
@@ -101,9 +175,9 @@ pins the body to that schema.
 
 ## How it works
 
-1. **Read the sale.** A built-in pattern reader turns the brief into exact promotion objects and the promises to
-   check; with an Anthropic key set, Claude does it instead (structured outputs; not yet exercised in our runs).
-   Agents can skip this and pass exact promotions. Unit costs are never sent to an AI.
+1. **Read the sale.** With an OpenAI key set, GPT-5.5 turns the brief into exact promotion objects and the
+   promises to check (with an Anthropic key, Claude does; without a key, a labelled pattern reader). Anything it
+   can't map is flagged *needs review*. Agents can skip this and pass exact promotions. Unit costs are never sent to an AI.
 2. **Model the checkout exactly.** `worstcart/medusa_profile.py` re-implements Medusa's promotion order,
    allocation and buy-get logic in exact fractions, including its quirks (a ₹300 fixed discount runs before a
    50% one because Medusa sorts by raw value; totals aren't rounded to paise).
@@ -224,32 +298,108 @@ Local (stdio): `python -m worstcart.mcp_server`, or open this repo in Claude Cod
 Remote: streamable HTTP at `/mcp/` on the web app. Sales Medusa could not create (for example an order-level
 discount limited to some products) are rejected up front with the reason.
 
-## Run it
+## Run it locally
 
-**One container (any single-container host, serves on `$PORT`, default 7860):**
+Works on macOS, Linux and Windows. Two ways:
+
+### A. One Docker command (recommended, any OS)
+
+Needs [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows and macOS) or Docker Engine (Linux).
+The image contains everything: Postgres, the Medusa 2.23.2 store seeded with the synthetic catalog, and WorstCart.
+
 ```bash
-docker build -f deploy/single/Dockerfile -t worstcart . && docker run -p 7860:7860 worstcart
+git clone https://github.com/TusharTechs/worstcart.git
+cd worstcart
+docker build -f deploy/single/Dockerfile -t worstcart .
+docker run --rm -p 7860:7860 worstcart
 ```
 
-**Everything in Docker Compose (one VM):**
-```bash
-cp .env.example .env    # replace each value, e.g. openssl rand -hex 32
-docker compose up -d --build
-```
-Open `http://<host>:8080`. First boot seeds the synthetic store and creates a random-password admin; the
-password lives only in the private `shared` volume. Medusa, Postgres and Redis publish no ports.
+Open **http://localhost:7860** (first start takes a minute while the store seeds). No API key is needed: the
+labelled pattern reader handles the example sales. To use the AI reader, add `-e OPENAI_API_KEY=...` (GPT-5.5)
+or `-e ANTHROPIC_API_KEY=...` to `docker run`; running a check then spends that provider's credits.
 
-**AI reader (optional, recommended for pasted sales):** put `OPENAI_API_KEY` (reader defaults to `gpt-5.5`) or
-`ANTHROPIC_API_KEY` in `.env`. Only product titles, handles, prices and collections are sent, never unit costs.
-Without a key the labelled pattern-reader fallback is used.
+To run Medusa, Postgres and Redis as separate services instead: `cp .env.example .env`, replace each value, then
+`docker compose up -d --build` and open `http://localhost:8080`.
 
-**Development:**
+### B. From source (for development)
+
+Needs Python 3.11+ with [uv](https://docs.astral.sh/uv/), Node.js 20+, and Docker for Postgres and Redis.
+
 ```bash
+git clone https://github.com/TusharTechs/worstcart.git && cd worstcart
+uv sync                                                         # Python dependencies into .venv
 docker compose -f docker-compose.dev.yml up -d                  # Postgres + Redis
 cd medusa && yarn install && npx medusa db:migrate && npx medusa exec ./src/scripts/seed-worstcart.ts
-npx medusa user -e admin@worstcart.local -p <a-password>        # add admin_email/admin_password to medusa/.worstcart-store.json
-npx medusa develop                                              # port 9000
-uv sync && uv run uvicorn worstcart.app:app --port 8080         # from the repo root
+npx medusa user -e admin@worstcart.local -p <a-password>        # then add admin_email/admin_password to medusa/.worstcart-store.json
+npx medusa develop                                              # Medusa on port 9000; keep it running
+```
+
+In a second terminal, from the repo root:
+
+```bash
+uv run uvicorn worstcart.app:app --port 8081                    # open http://localhost:8081
+uv run pytest -q                                                # 69 tests, no Medusa and no AI needed
+```
+
+On Windows, run the same commands in PowerShell or WSL; `uv run` replaces the `.venv/bin/python` paths used elsewhere
+in this README. Without Medusa running, everything except the live replay and the gate's store writes still works.
+
+**Optional extras**
+
+- **BoxLite re-check:** `uv pip install boxlite` (macOS on Apple silicon, or Linux with KVM). Adds the
+  *Re-run in a BoxLite micro-VM* button; no account or key.
+- **Sandcovery re-check:** set `SANDCOVERY_API_KEY` in `.env`.
+- **MCP in Claude Code:** open the repo; [`.mcp.json`](.mcp.json) registers the server. Any other MCP client:
+  `python -m worstcart.mcp_server` (stdio) or `http://localhost:8081/mcp/` (streamable HTTP).
+
+## AI tools and technologies used
+
+| Tool | How WorstCart uses it |
+|---|---|
+| **OpenAI GPT-5.5** | Default AI reader: turns a pasted sale into exact promotions and the promises to check; scored 20/20 on held-out briefs ([`study/reader_eval`](study/reader_eval/README.md)) |
+| **Anthropic Claude** | Alternative reader (`ANTHROPIC_API_KEY`), and plain-language explanations of verified fixes |
+| **Claude Code** | The agent in the recorded MCP run, limited to WorstCart's four tools; also used to build WorstCart |
+| **Model Context Protocol** | `verify_promotion`, `replay_on_checkout`, `propose_fixes`, `create_promotion` over stdio and streamable HTTP (MCP Python SDK) |
+| **Medusa 2.23.2** | The real, self-hosted checkout every finding is replayed on (MIT) |
+| **Wellknown** | Caller identity at decision time (index lookup and receipt verifier), receipt format, WorstCart's claimed record |
+| **Sandcovery** | Clean-room re-check on a fresh cloud sandbox |
+| **BoxLite** | Clean-room re-check in a local micro-VM with outbound network off |
+| **Python, FastAPI, `fractions`** | The engine and API; money is exact fractions, rounded only for display |
+| **Ed25519 (`cryptography`)** | Signed decision receipts, verifiable at `/api/receipts/verify` |
+| **Docker, Postgres, Redis, uv, pytest, GitHub Actions** | Packaging, the store's services, tooling and CI |
+
+AI never decides money: the reader only turns text into promotions (and flags what it can't map), and fix
+explanations are written from numbers the deterministic engine already verified. Unit costs are never sent to an AI.
+
+## Project structure
+
+```
+worstcart/
+├── worstcart/              # the product
+│   ├── model.py            #   promotions, catalog, money (exact fractions)
+│   ├── medusa_profile.py   #   exact model of Medusa 2.23's promotion engine
+│   ├── search.py           #   cart search: exhaustive ≤8 items + deep scan ≤200
+│   ├── invariants.py       #   the rules a cart can break (margin, minimum spend, banner cap, …)
+│   ├── fixes.py            #   candidate edits, re-verified at the same policy
+│   ├── referee.py          #   replays carts on live Medusa (Admin + Store API)
+│   ├── service.py          #   one verification policy for checks, fixes, compare and the gate
+│   ├── mcp_server.py       #   the four MCP tools
+│   ├── receipts.py         #   Ed25519 receipts in Wellknown's v1 format
+│   ├── identity.py         #   Wellknown caller identity
+│   ├── recheck.py, codec.py#   standard-library search core used by the clean-room re-checks
+│   ├── sandbox.py          #   Sandcovery re-check
+│   ├── boxlite_box.py      #   BoxLite micro-VM re-check
+│   ├── brief.py            #   AI and pattern readers
+│   ├── app.py              #   FastAPI app and API
+│   └── web/                #   the web app (HTML, CSS, JS)
+├── medusa/                 # self-hosted Medusa 2.23.2 store + synthetic catalog seed
+├── tests/                  # 69 tests, including a Diwali regression fixture
+├── study/                  # reproducible studies: campaign, reader eval, agent run, identity, clean room
+├── bench/                  # known-Medusa-bug benchmark and answer key
+├── results/                # committed outputs of every study
+├── deploy/single/          # all-in-one Docker image
+├── docs/                   # brand assets, demo script, evidence notes
+└── pitch/                  # demo video, deck, cover
 ```
 
 ## Limits (stated plainly)
@@ -265,7 +415,9 @@ uv sync && uv run uvicorn worstcart.app:app --port 8080         # from the repo 
 - The clean-room re-check proves the search is reproducible on another machine, not that the model of Medusa is right;
   the live Medusa replay and the 1,000-cart fidelity run cover that.
 
-## Licences
+## Licence
 
-WorstCart code: MIT. Medusa (`medusa/`, from `medusajs/medusa-starter-default`) is MIT-licensed by Medusa.
-WorstCart is not affiliated with or endorsed by Medusa.
+WorstCart is released under the [MIT licence](LICENSE). Medusa (`medusa/`, from `medusajs/medusa-starter-default`)
+is MIT-licensed by Medusa; BoxLite is Apache-2.0; the wordmark font, Archivo, is under the SIL Open Font License.
+WorstCart is not affiliated with or endorsed by Medusa, Wellknown, Sandcovery or BoxLite. The demo store, its
+products, prices and costs are synthetic.
