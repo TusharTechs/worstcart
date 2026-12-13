@@ -41,7 +41,7 @@ MANIFEST = {
     "skills": [
         {"name": "verify_promotion", "description": "Search every cart for one that breaks the owner's rules."},
         {"name": "replay_on_checkout", "description": "Re-price the worst cart on a live Medusa checkout."},
-        {"name": "propose_fixes", "description": "Suggest changes and re-prove each with the same search."},
+        {"name": "propose_fixes", "description": "Suggest changes and check each with the same full search as the original."},
         {"name": "create_promotion", "description": "Gate: create the sale only if it passes; signed receipt."},
     ],
 }

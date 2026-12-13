@@ -66,8 +66,12 @@ record id goes into WorstCart's own signed receipt as the requester.
 Checked live ([`results/wellknown-identity.json`](results/wellknown-identity.json)): a made-up id is refused; naming
 a real public record passes only as existence-checked, and is refused under `proven`; an impersonation attempt (a
 proof for that public record signed with a key that isn't on it) is refused because Wellknown's verifier answers
-`verified: false`; a proof made for a different request is refused. Not yet shown live: a *passing* proof, which
-needs an agent with its key on a claimed Wellknown record (covered offline in `tests/test_identity.py`).
+`verified: false`; a proof made for a different request is refused. Not yet shown live: a *passing* proof. WorstCart's
+own record is now claimed ([wellknown.network/agents/worstcart](https://wellknown.network/agents/worstcart), id
+`ag_88g5jcrdp7f6`, proven by a `.wellknown-verify` file in this repository; log in
+[`results/wellknown-claim.json`](results/wellknown-claim.json)), but Wellknown's API does not accept public keys for a
+record, so the key still has to be attached on the owner page; until then the passing case is covered offline in
+`tests/test_identity.py`.
 
 ## Signed decisions, in Wellknown's receipt format
 
@@ -78,9 +82,9 @@ Anyone can check one with the public key at `/.well-known/worstcart-receipt-key.
 WorstCart also serves an A2A agent card at `/.well-known/agent-card.json` for agent indexes.
 
 Interop, checked live against Wellknown's stateless verifier ([`results/wellknown-interop.json`](results/wellknown-interop.json)):
-Wellknown computes the **same hash** for a WorstCart receipt. It does not yet mark the signature verified, because
-WorstCart has no claimed Wellknown record with a key on file (that needs a public domain); ids are `ag_unlisted`
-until then. The first attempt also taught us Wellknown drops fields outside its schema before hashing; a test now
+Wellknown computes the **same hash** for a WorstCart receipt. Receipts now name WorstCart's claimed record
+(`ag_88g5jcrdp7f6`, from [`wellknown.json`](wellknown.json)); Wellknown will mark the signature verified once the
+receipt key from `/.well-known/worstcart-receipt-key.json` is attached to that record. The first attempt also taught us Wellknown drops fields outside its schema before hashing; a test now
 pins the body to that schema.
 
 ## Why trust it
@@ -89,10 +93,10 @@ pins the body to that schema.
 |---|---|---|
 | WorstCart prices carts exactly like Medusa | **1,000 / 1,000** random carts over 50 random sales match live Medusa 2.23.2 (95% CI 99.6–100%) | `python -m worstcart.fidelity` |
 | It finds real engine bugs, not just ours | Random 480-cart runs per release (seed 7; the run is not told about any issue) on 2.22.0 and 2.23.2 match **5 of 6** known Medusa pricing bugs: 3 fixed ones vanish on the fixed release, 2 are still present in 2.23.2 (their issues were open when checked), 1 missed | [`bench/ANSWER_KEY.md`](bench/ANSWER_KEY.md) |
-| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (68 tests, CI) |
+| The search's shortcut is sound | Searching product *classes* gives the same answer as brute force over every product on 120 random catalogs | `pytest` (69 tests, CI) |
 | It reads a pasted sale correctly, or says it can't | With GPT-5.5 as the reader: **20/20 exactly right, 0 silent misreads** on a fresh blind set written by a separate agent after the last reader change (56 briefs over three sets, scored by pricing equivalence over all 329 carts ≤4 items). Anything it can't map is flagged *needs review*, never called safe. The no-key pattern reader is a labelled fallback (it misread blind briefs on first contact) | [`study/reader_eval`](study/reader_eval/README.md) |
 | It doesn't cry wolf | 48 sales written blind by an AI marketing agent told the owner's rules: 0 break a rule and WorstCart raises 0 false alarms (the study exposed one false-alarm class, now fixed) | [`study/agent_sales`](study/agent_sales/README.md) |
-| The verdict doesn't depend on this machine | Each demo sale's exact search re-run on a fresh **Sandcovery** sandbox (Amazon EC2, Linux x86_64, Python 3.9) gives a **bit-identical result digest** to the dev machine (macOS arm64, Python 3.12): 3 of 3 sales, every sandbox destroyed afterwards | [`study/sandbox/run.py`](study/sandbox/run.py) · [`results/sandcovery-recheck.json`](results/sandcovery-recheck.json) |
+| The verdict doesn't depend on this machine | Each demo sale's exact search re-run on a fresh **Sandcovery** sandbox (Amazon EC2, Linux x86_64, Python 3.9) gives a **bit-identical result digest** to the dev machine (macOS arm64, Python 3.12): 3 of 3 sales, every sandbox destroyed afterwards. The same 3 sales in fresh local **BoxLite** micro-VMs (own Linux 6.12 kernel, Python 3.12.16, outbound network off and probed) also match bit for bit, every box removed | [`study/sandbox/run.py`](study/sandbox/run.py) · [`results/sandcovery-recheck.json`](results/sandcovery-recheck.json) · [`study/sandbox/boxlite_run.py`](study/sandbox/boxlite_run.py) · [`results/boxlite-recheck.json`](results/boxlite-recheck.json) |
 | "No violation" means something | Every verdict states its bounds: every cart up to 8 items over all product classes, plus a deep search up to 200 items | shown under every result |
 
 ## How it works
@@ -158,7 +162,7 @@ pins the body to that schema.
 **Reproduce**
 
 ```bash
-.venv/bin/python -m pytest -q                                    # 68 offline tests, no Medusa, no AI
+.venv/bin/python -m pytest -q                                    # 69 tests, no Medusa, no AI (the BoxLite one boots a VM; skipped without boxlite)
 .venv/bin/python -m pytest -q tests/test_regression_fixture.py   # the Diwali basket: violation, then the repair
 .venv/bin/python study/campaign/run.py                           # ₹28,886 per 1,000 orders (simulated)
 ```
@@ -181,7 +185,7 @@ holds the sale, the repair, the basket, the expected totals and margins, the pol
 | ₹28,886 per 1,000 orders | simulated campaign, re-run reproduces it exactly |
 | 1,000/1,000 fidelity, 5 of 6 bugs, 20/20 briefs | recorded runs in `results/` |
 
-## Clean-room re-check on Sandcovery
+## Clean-room re-check on Sandcovery and BoxLite
 
 A verdict that only one laptop has ever produced is a weak thing to block a sale on. **Re-run on a clean machine**
 (web app) or `verify_promotion(..., clean_room=true)` (MCP) asks [Sandcovery](https://www.sandcovery.com) for an
@@ -194,6 +198,16 @@ destroys it after 5 minutes regardless). Over MCP the re-check result is part of
 Live, 3 of 3 demo sales matched on Amazon EC2 through Sandcovery in 18–54 s each. WorstCart asks for a sandbox with
 outbound network blocked first; EC2 refused that mode, so the run used the provider default and says so in its
 output. Code: [`worstcart/sandbox.py`](worstcart/sandbox.py); offline tests: [`tests/test_sandbox.py`](tests/test_sandbox.py).
+
+**Re-run in a BoxLite micro-VM** does the same on this machine with [BoxLite](https://github.com/boxlite-ai/boxlite)
+(Apache-2.0, `pip install boxlite`, no account or key): a fresh hardware-isolated micro-VM with its own Linux kernel
+boots the official `python:3.12-slim` image with **outbound networking disabled**, gets the same eight files and the
+sale, runs the search, and is removed. Each run also tries a TCP connection from inside the box and records that it
+failed, so "network off" is checked rather than assumed. Live, 3 of 3 demo sales matched bit for bit (Linux 6.12.87,
+Python 3.12.16, about 5 s per box after the first image pull). Code: [`worstcart/boxlite_box.py`](worstcart/boxlite_box.py);
+run: [`study/sandbox/boxlite_run.py`](study/sandbox/boxlite_run.py); test: [`tests/test_boxlite.py`](tests/test_boxlite.py)
+(boots a real VM; skipped where boxlite isn't installed). BoxLite lets one process use its home folder at a time, so a
+second process next to the running app sets `WORSTCART_BOXLITE_HOME` (the test uses its own).
 
 ## For AI agents (MCP)
 

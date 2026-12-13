@@ -1,0 +1,112 @@
+{
+ "what": "Each demo sale's exact search re-run in a fresh BoxLite micro-VM (its own Linux kernel) on this machine with outbound networking disabled; WorstCart compares the result digest (verdict, carts searched, every finding's worst and smallest cart and exact totals).",
+ "checked_at": "2026-12-13T12:03:47+00:00",
+ "boxlite_version": "0.16.4",
+ "uploaded_files": [
+  "__init__.py",
+  "model.py",
+  "catalog.py",
+  "medusa_profile.py",
+  "invariants.py",
+  "search.py",
+  "codec.py",
+  "recheck.py"
+ ],
+ "note": "The host pulled the official python:3.12-slim image; inside the box nothing is installed or downloaded, and a TCP connection attempt from inside the box is part of each run (network_probe).",
+ "all_match": true,
+ "rows": [
+  {
+   "sale": "Diwali sale",
+   "verdict": "VIOLATION",
+   "match": true,
+   "image": "python:3.12-slim",
+   "outbound_network": "disabled",
+   "network_probe": "blocked: OSError",
+   "kernel": "Linux 6.12.87",
+   "box_id": "WGiv3lKaIrr7",
+   "removed": true,
+   "local": {
+    "digest": "sha256:e6f67c7b2581237450be0c3f0968dc12952190d35165d789534a96837d3d0173",
+    "python": "3.12.15",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "search_seconds": 0.64,
+    "verdict": "VIOLATION",
+    "evaluations": 13480
+   },
+   "box": {
+    "digest": "sha256:e6f67c7b2581237450be0c3f0968dc12952190d35165d789534a96837d3d0173",
+    "python": "3.12.16",
+    "platform": "Linux-6.12.87-aarch64-with-glibc2.41",
+    "search_seconds": 0.715,
+    "verdict": "VIOLATION",
+    "evaluations": 13480
+   },
+   "seconds": {
+    "to_running": 11.3,
+    "total": 12.2
+   }
+  },
+  {
+   "sale": "Weekend B2G1",
+   "verdict": "VIOLATION",
+   "match": true,
+   "image": "python:3.12-slim",
+   "outbound_network": "disabled",
+   "network_probe": "blocked: OSError",
+   "kernel": "Linux 6.12.87",
+   "box_id": "eqM6xUiXbvO6",
+   "removed": true,
+   "local": {
+    "digest": "sha256:2b32e2ff8fbac91f16fad72a49dc4b822995abd6409881ffd31f6836940e0bd3",
+    "python": "3.12.15",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "search_seconds": 0.576,
+    "verdict": "VIOLATION",
+    "evaluations": 13445
+   },
+   "box": {
+    "digest": "sha256:2b32e2ff8fbac91f16fad72a49dc4b822995abd6409881ffd31f6836940e0bd3",
+    "python": "3.12.16",
+    "platform": "Linux-6.12.87-aarch64-with-glibc2.41",
+    "search_seconds": 0.652,
+    "verdict": "VIOLATION",
+    "evaluations": 13445
+   },
+   "seconds": {
+    "to_running": 4.1,
+    "total": 5.0
+   }
+  },
+  {
+   "sale": "Careful sale",
+   "verdict": "VIOLATION",
+   "match": true,
+   "image": "python:3.12-slim",
+   "outbound_network": "disabled",
+   "network_probe": "blocked: OSError",
+   "kernel": "Linux 6.12.87",
+   "box_id": "T0DYOcG1wVFA",
+   "removed": true,
+   "local": {
+    "digest": "sha256:3b90701ac178fe80c5b9040577d756e5277db98cc4ffb174e6984f1e4e398be5",
+    "python": "3.12.15",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "search_seconds": 0.42,
+    "verdict": "VIOLATION",
+    "evaluations": 13454
+   },
+   "box": {
+    "digest": "sha256:3b90701ac178fe80c5b9040577d756e5277db98cc4ffb174e6984f1e4e398be5",
+    "python": "3.12.16",
+    "platform": "Linux-6.12.87-aarch64-with-glibc2.41",
+    "search_seconds": 0.471,
+    "verdict": "VIOLATION",
+    "evaluations": 13454
+   },
+   "seconds": {
+    "to_running": 4.2,
+    "total": 4.9
+   }
+  }
+ ]
+}

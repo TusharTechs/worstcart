@@ -123,8 +123,8 @@
 
       <div class="block" id="cleanroom">
         <h2 class="h3">Don't take this laptop's word for it</h2>
-        <p class="sub">Re-run the exact search on a fresh cloud machine through <b>Sandcovery</b>. Only the search code (8 standard-library files) and this sale are sent; nothing is installed, and the sandbox is destroyed afterwards.</p>
-        <div class="actions"><button class="btn" id="cleanbtn">Re-run on a clean machine</button></div>
+        <p class="sub">Re-run the exact search on a fresh cloud machine through <b>Sandcovery</b>, or in a <b>BoxLite</b> micro-VM with its own Linux kernel and outbound network off. Only the search code (8 standard-library files) and this sale go in; nothing is installed, and the machine is removed afterwards.</p>
+        <div class="actions"><button class="btn" id="cleanbtn">Re-run on Sandcovery (cloud)</button><button class="btn" id="boxbtn">Re-run in a BoxLite micro-VM</button></div>
         <div id="cleanres" class="cleanres" aria-live="polite"></div>
       </div>
 
@@ -216,6 +216,6 @@
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/static/app.js?v=8"></script>
+<script src="/static/app.js?v=9"></script>
 </body>
 </html>

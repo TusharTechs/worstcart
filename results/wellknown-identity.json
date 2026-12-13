@@ -1,7 +1,7 @@
 {
  "what": "Live check of WorstCart's create_promotion gate deciding caller identity with Wellknown: the public index (GET /api/v1/agents/{id}) and the stateless verifier (POST /api/v1/receipts/verify). The demo sale fails WorstCart's checks, so nothing was created on the store.",
- "checked_at": "2026-12-13T06:24:01+00:00",
- "note": "The positive 'proven' case needs a Wellknown record WorstCart has claimed with its key on record; that claim is an owner step not yet done. The path is covered offline in tests/test_identity.py.",
+ "checked_at": "2026-12-13T11:57:58+00:00",
+ "note": "The positive case uses WorstCart's own claimed record ag_88g5jcrdp7f6; it passes only once the public key is attached to that record.",
  "rows": [
   {
    "case": "made-up id",
@@ -89,6 +89,27 @@
    "receipt_requester": {
     "agentId": "ag_qvq4cp95p7nz",
     "name": "mcp-postgres-server"
+   },
+   "receipt_valid": true
+  },
+  {
+   "case": "claimed record, proof signed with the key attached to it",
+   "policy": "proven",
+   "agent_id": "ag_88g5jcrdp7f6",
+   "proof_sent": true,
+   "identity_allowed": false,
+   "assurance": "existence-checked",
+   "identity_reason": "identity proof for worstcart (ag_88g5jcrdp7f6) failed: Wellknown did not verify the requester signature (0 key(s) on record)",
+   "wellknown_verifier_said": {
+    "keysOnRecord": 0,
+    "signaturePresent": true,
+    "verified": false
+   },
+   "created": false,
+   "verdict": "NOT AUTHORISED",
+   "receipt_requester": {
+    "agentId": "ag_88g5jcrdp7f6",
+    "name": "worstcart"
    },
    "receipt_valid": true
   }

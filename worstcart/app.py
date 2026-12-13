@@ -286,6 +286,19 @@ def clean_room(body: FixIn):
         _SANDBOX_LOCK.release()
 
 
+@app.post("/api/clean-room-box")
+def clean_room_box(body: FixIn):
+    """Re-run this sale's exact search in a fresh local BoxLite micro-VM; one at a time."""
+    if body.run_id not in service.RUNS:
+        raise HTTPException(404, "Run expired; check the sale again")
+    if not _SANDBOX_LOCK.acquire(blocking=False):
+        raise HTTPException(429, "A clean-room re-check is already running; try again in a few seconds")
+    try:
+        return service.clean_room_box(run_id=body.run_id)
+    finally:
+        _SANDBOX_LOCK.release()
+
+
 @app.post("/api/fixes")
 def fixes(body: FixIn):
     if body.run_id not in service.RUNS:

@@ -1,0 +1,144 @@
+[
+  {
+    "step": "submit",
+    "http": 400,
+    "response": {
+      "error": {
+        "code": "invalid_request",
+        "message": "Request validation failed.",
+        "details": [
+          {
+            "path": "manifest.endpoints",
+            "message": "Too small: expected array to have >=1 items"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "step": "submit",
+    "http": 200,
+    "response": {
+      "status": "accepted",
+      "agent": {
+        "id": "ag_88g5jcrdp7f6",
+        "handle": "worstcart",
+        "url": "https://wellknown.network/agents/worstcart"
+      },
+      "provenance": "self_submission",
+      "verified": false,
+      "claimUrl": "https://wellknown.network/agents/worstcart/claim",
+      "note": "Record created from your submission. It is labelled unverified until the publisher proves control via a claim.",
+      "observed": {
+        "status": "live",
+        "statusReason": "Responded 0s ago.",
+        "probed": 1,
+        "ok": 1
+      }
+    }
+  },
+  {
+    "step": "claim",
+    "http": 200,
+    "response": {
+      "claim": {
+        "id": "cl_82q2uxc664uw",
+        "agent": {
+          "id": "ag_88g5jcrdp7f6",
+          "handle": "worstcart",
+          "url": "https://wellknown.network/agents/worstcart"
+        },
+        "method": "repo_file",
+        "target": "github.com/tushartechs/worstcart",
+        "status": "pending",
+        "attempts": 0,
+        "lastError": null,
+        "expiresAt": "2026-12-20T11:56:09.573Z",
+        "instructions": {
+          "title": "Commit a verification file to github.com/tushartechs/worstcart",
+          "steps": [
+            "Add a file named .wellknown-verify at the repository root on the default branch",
+            "Its content must include wellknown-verify=wk-43ezNrb2nLNI7vNxqHk2voUO",
+            "Push, then verify"
+          ],
+          "snippet": "wellknown-verify=wk-43ezNrb2nLNI7vNxqHk2voUO"
+        },
+        "verify": {
+          "url": "https://wellknown.network/api/v1/claims/cl_82q2uxc664uw/verify",
+          "method": "POST",
+          "authorization": "<redacted>"
+        }
+      },
+      "note": "Publish the proof exactly as instructed, then POST to verify.url with the Authorization shown. Verified anonymous claims return an owner API key once.",
+      "owner": {
+        "identity": "new",
+        "note": "This claim has no API key with it, so once verified it starts a new owner with a key of its own. If you already hold an owner key from an earlier claim, start this claim again with that key as `Authorization: Bearer wk_live_\u2026`, so the record joins your others."
+      }
+    }
+  },
+  {
+    "step": "verify",
+    "http": 200,
+    "response": {
+      "verified": true,
+      "claim": {
+        "id": "cl_82q2uxc664uw",
+        "agent": {
+          "id": "ag_88g5jcrdp7f6",
+          "handle": "worstcart",
+          "url": "https://wellknown.network/agents/worstcart"
+        },
+        "method": "repo_file",
+        "target": "github.com/tushartechs/worstcart",
+        "status": "verified",
+        "attempts": 1,
+        "lastError": null,
+        "expiresAt": "2026-12-20T11:56:09.573Z",
+        "instructions": {
+          "title": "Commit a verification file to github.com/tushartechs/worstcart",
+          "steps": [
+            "Add a file named .wellknown-verify at the repository root on the default branch",
+            "Its content must include wellknown-verify=wk-43ezNrb2nLNI7vNxqHk2voUO",
+            "Push, then verify"
+          ],
+          "snippet": "wellknown-verify=wk-43ezNrb2nLNI7vNxqHk2voUO"
+        },
+        "verify": {
+          "url": "https://wellknown.network/api/v1/claims/cl_82q2uxc664uw/verify",
+          "method": "POST",
+          "authorization": "<redacted>"
+        }
+      },
+      "apiKey": {
+        "plaintext": "<redacted>",
+        "prefix": "wk_live_DTKO",
+        "scopes": [
+          "read",
+          "submit",
+          "owner"
+        ],
+        "note": "Shown once. Use as `Authorization: Bearer \u2026` to edit this record (PATCH /api/v1/agents/{id}) and raise rate limits."
+      }
+    }
+  },
+  {
+    "step": "keys",
+    "http": 400,
+    "response": {
+      "error": {
+        "code": "invalid_request",
+        "message": ": Unrecognized key: \"keys\""
+      }
+    }
+  },
+  {
+    "step": "keys",
+    "http": 400,
+    "response": {
+      "error": {
+        "code": "invalid_request",
+        "message": ": Unrecognized key: \"publicKeys\""
+      }
+    }
+  }
+]

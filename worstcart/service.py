@@ -303,6 +303,16 @@ def clean_room(run_id: str | None = None, promotions: list[dict] | None = None, 
         return {"available": True, "error": str(e)}
 
 
+def clean_room_box(run_id: str) -> dict:
+    """Re-run the exact search in a fresh local BoxLite micro-VM (outbound network off) and compare digests."""
+    from . import boxlite_box
+    res = RUNS[run_id]["result"]
+    try:
+        return boxlite_box.recheck_in_box(res["promotions"], res["spec"])
+    except Exception as e:  # noqa: BLE001  (the VM runtime can fail on hosts without virtualization)
+        return {"available": True, "error": f"{type(e).__name__}: {str(e)[:300]}"}
+
+
 def clean_room_view(r: dict) -> dict:
     """What an agent or a receipt needs from a clean-room re-check."""
     if not r.get("available") or r.get("error"):

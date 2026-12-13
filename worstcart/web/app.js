@@ -598,11 +598,38 @@ $("#brief").addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) &&
 $("#go").onclick = check;
 $("#fixbtn").onclick = fixes;
 $("#cleanbtn").onclick = (e) => cleanRoom(e.currentTarget);
+$("#boxbtn").onclick = (e) => boxRoom(e.currentTarget);
 
 function osName(p) {
   const os = p.startsWith("macOS") ? "macOS " + (p.split("-")[1] || "") : p.split("-")[0];
   const arch = /x86_64|amd64/i.test(p) ? "x86_64" : /arm64|aarch64/i.test(p) ? "arm64" : "";
   return `${os.trim()}${/amzn/.test(p) ? " (Amazon Linux)" : ""} · ${arch}`;
+}
+const crSide = (who, m) => `<div class="cr-side"><span class="cr-who">${who}</span>
+  <dl><dt>Machine</dt><dd>${esc(osName(m.platform))}</dd><dt>Python</dt><dd>${esc(m.python)}</dd>
+  <dt>Carts</dt><dd>${m.evaluations.toLocaleString("en-IN")} in ${m.search_seconds}s</dd><dt>Verdict</dt><dd>${esc(m.verdict)}</dd></dl>
+  <code class="cr-digest">${esc(m.digest.slice(0, 23))}…</code></div>`;
+async function boxRoom(btn) {
+  if (!RUN) return;
+  const out = $("#cleanres"), t0 = Date.now(), t = tok();
+  busy(btn, true, "Booting a BoxLite micro-VM…");
+  const tick = setInterval(() => {
+    const s = Math.round((Date.now() - t0) / 1000);
+    btn.lastChild.textContent = s < 4 ? ` Booting a BoxLite micro-VM… ${s}s` : ` Running ${RUN.evaluations.toLocaleString("en-IN")} carts in the VM… ${s}s`;
+  }, 500);
+  try {
+    const r = await api("/api/clean-room-box", { run_id: RUN.run_id });
+    if (!live(t)) return;
+    if (!r.available) { out.innerHTML = `<p class="note">BoxLite re-check is off on this server (${esc(r.reason || "boxlite not installed")}).</p>`; return; }
+    if (r.error) { out.innerHTML = `<p class="note warn">BoxLite could not finish the re-check: ${esc(r.error)}</p>`; return; }
+    const blocked = /^blocked/.test(r.network_probe || "");
+    out.innerHTML = `<div class="cr ${r.match ? "ok" : "bad"} enter">
+      <div class="cr-grid">${crSide("This machine", r.local)}<span class="cr-eq" aria-hidden="true">${r.match ? "=" : "≠"}</span>${crSide(`BoxLite micro-VM · ${esc(r.kernel)}`, r.box)}</div>
+      <p class="cr-line"><span class="tick ${r.match ? "ok" : "bad"}">${r.match ? "✓" : "✗"}</span> ${r.match ? "Same result, bit for bit, in a fresh VM with its own kernel." : "The micro-VM disagreed. Don't trust this verdict until that is explained."}
+      <span class="muted">Box ${esc(r.box_id)} ${r.removed ? "removed" : "still listed"} · ${r.seconds.total}s · image ${esc(r.image)} · outbound network: ${blocked ? "off (a connection attempt from inside failed)" : esc(r.network_probe)}</span></p></div>`;
+  } catch (err) {
+    out.innerHTML = `<p class="note warn">${esc(err.message)}</p>`;
+  } finally { clearInterval(tick); busy(btn, false); }
 }
 async function cleanRoom(btn) {
   if (!RUN) return;
